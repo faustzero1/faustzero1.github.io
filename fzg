@@ -1,0 +1,183 @@
+#!/bin/sh
+# SPDX-License-Identifier: AGPL-3.0-only
+# fzg: the FaustZero.One site generator. POSIX sh + lowdown. Same sandwich as ssg
+# (_header.html + content + _footer.html), plus the post index, Atom feed and sitemap.
+#
+#   fzg new "Title" [Tag]   start a post (opens $EDITOR)
+#   fzg seed "idea"         drop a one-line idea into _src/seeds.md
+#   fzg build               render everything into the repo root
+#   fzg serve               build, then preview on http://127.0.0.1:8000 (PORT=8080 to change)
+#   fzg ship ["message"]    build, commit, push
+#
+# Posts live in _src/post/*.md. Files named WIP-* or _* are drafts and never published.
+set -eu
+
+SRC=_src
+SITE_URL=${SITE_URL:-https://faustzero.one}
+SITE_TITLE='FaustZero.One'
+AUTHOR='Fauzi Ramadaniza'
+
+die() { printf 'fzg: %s\n' "$*" >&2; exit 1; }
+
+# html-escape stdin
+esc() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's/"/\&quot;/g'; }
+
+# meta FILE -> "date<TAB>category<TAB>title"
+# Reads your 2022 format: "# [Note] Title" on line 1, then "Date-published:" (or "Date:") and "Tags:".
+meta() {
+	awk -v f="$1" '
+	NR == 1 && /^# / { t = substr($0, 3) }
+	/^Date(-published)?:/ && d == "" { d = $2; d = substr(d, 1, 10) }
+	/^Tags:/ && g == "" { g = $2; sub(/^#/, "", g) }
+	END {
+		if (d == "") {
+			n = f; sub(/.*\//, "", n)
+			if (match(n, /[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/)) d = substr(n, RSTART, RLENGTH)
+			else if (match(n, /[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]/)) { d = substr(n, RSTART, RLENGTH); d = substr(d,1,4) "-" substr(d,5,2) "-" substr(d,7,2) }
+		}
+		c = g
+		if (match(t, /^\[[^]]+\] */)) { c = substr(t, 2, RLENGTH - 1); sub(/\].*/, "", c); t = substr(t, RLENGTH + 1) }
+		sub(/[ \t]+$/, "", t)
+		if (t == "") t = "Untitled"
+		if (d == "") d = "0000-00-00"
+		printf "%s\t%s\t%s\n", d, c, t
+	}' "$1"
+}
+
+# page TITLE ROOT CURRENT BODYFILE OUTFILE: wrap a body in the header and footer
+page() {
+	_t=$(printf '%s' "$1" | esc | sed 's/[&|\\]/\\&/g')
+	sed -e "s|@TITLE@|$_t|g" -e "s|@ROOT@|$2|g" \
+		-e "s|data-p=\"$3\"|aria-current=\"page\"|" -e 's| data-p="[^"]*"||g' \
+		"$SRC/_header.html" > "$5"
+	cat "$4" >> "$5"
+	sed -e "s|@ROOT@|$2|g" "$SRC/_footer.html" >> "$5"
+}
+
+# inject MARKER LISTFILE < in > out: replace a "<!-- @MARKER@ -->" line with a file
+inject() { awk -v m="<!-- @$1@ -->" -v f="$2" 'index($0, m) { while ((getline l < f) > 0) print l; next } { print }'; }
+
+build() {
+	command -v lowdown >/dev/null || die 'lowdown not found. Install it: doas apk add lowdown'
+	[ -f "$SRC/_header.html" ] || die "run me from the repo root (no $SRC/_header.html here)"
+	tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT INT TERM
+	mkdir -p post; rm -f post/*.html
+	: > "$tmp/index.tsv"; n=0
+
+	for f in "$SRC"/post/*.md; do
+		[ -e "$f" ] || continue
+		b=${f##*/}; b=${b%.md}
+		case $b in WIP-*|_*) continue ;; esac
+		m=$(meta "$f")
+		d=$(printf '%s' "$m" | cut -f1); c=$(printf '%s' "$m" | cut -f2); t=$(printf '%s' "$m" | cut -f3)
+		printf '%s\t%s\t%s\t%s\n' "$d" "$b" "$c" "$t" >> "$tmp/index.tsv"
+		{
+			printf '<div class="wrap"><article class="read">\n'
+			case $d in 20[01][0-9]-*|202[0-5]-*)
+				printf '<p class="archived">// archived from fz1.space, written %s. kept as-is.</p>\n' "$d" ;;
+			esac
+			lowdown -thtml --html-no-skiphtml --html-no-escapehtml "$f" |
+				sed 's|<h2\([^>]*\)>\(0x[0-9A-Fa-f]*\.\)|<h2\1><span class="hex">\2</span>|'
+			printf '<p class="back"><a href="../POST.html">&lt;&lt; RETURN TO LOGS</a></p>\n</article></div>\n'
+		} > "$tmp/body"
+		page "$t | FAUSTZERO.ONE" "../" POST "$tmp/body" "post/$b.html"
+		n=$((n + 1))
+	done
+
+	sort -r "$tmp/index.tsv" > "$tmp/sorted"
+	row='{ printf "<li><time datetime=\"%s\">%s</time><a href=\"post/%s.html\">%s</a><span class=\"cat\">%s</span></li>\n", $1, $1, $2, e($4), e($3) }'
+	fns='function e(s) { gsub(/&/, "\\&amp;", s); gsub(/</, "\\&lt;", s); gsub(/>/, "\\&gt;", s); return s }'
+	awk -F'\t' "$fns"' { y = substr($1, 1, 4); if (y != py) { if (py != "") print "</ul>"; print "<h2 class=\"yr\"><span class=\"hex\">" y "</span></h2>"; print "<ul class=\"logs\">"; py = y } }'"$row"' END { if (py != "") print "</ul>" }' "$tmp/sorted" > "$tmp/all"
+	head -n 3 "$tmp/sorted" | awk -F'\t' "$fns"' BEGIN { print "<ul class=\"logs\">" } '"$row"' END { print "</ul>" }' > "$tmp/latest"
+
+	for p in "$SRC"/*.html; do
+		b=${p##*/}; b=${b%.html}
+		case $b in _*) continue ;; esac
+		t=$(sed -n '1s/^<!-- title: \(.*\) -->$/\1/p' "$p"); [ -n "$t" ] || t=$b
+		sed '1{/^<!-- title: /d;}' "$p" | inject POSTS "$tmp/all" | inject LATEST "$tmp/latest" > "$tmp/body"
+		page "$t" "" "$b" "$tmp/body" "$b.html"
+	done
+
+	# Atom feed, newest 20
+	up=$(head -n 1 "$tmp/sorted" | cut -f1)
+	{
+		printf '<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
+		printf '<title>%s</title>\n<link href="%s/"/>\n<link rel="self" href="%s/atom.xml"/>\n<id>%s/</id>\n<updated>%sT00:00:00Z</updated>\n<author><name>%s</name></author>\n' \
+			"$SITE_TITLE" "$SITE_URL" "$SITE_URL" "$SITE_URL" "$up" "$AUTHOR"
+		head -n 20 "$tmp/sorted" | awk -F'\t' -v u="$SITE_URL" "$fns"' { printf "<entry><title>%s</title><link href=\"%s/post/%s.html\"/><id>%s/post/%s.html</id><updated>%sT00:00:00Z</updated><category term=\"%s\"/></entry>\n", e($4), u, $2, u, $2, $1, e($3) }'
+		printf '</feed>\n'
+	} > atom.xml
+
+	# sitemap
+	{
+		printf '<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+		for p in "$SRC"/*.html; do b=${p##*/}; case $b in _*) continue ;; esac; printf '<url><loc>%s/%s</loc></url>\n' "$SITE_URL" "$b"; done
+		awk -F'\t' -v u="$SITE_URL" '{ printf "<url><loc>%s/post/%s.html</loc><lastmod>%s</lastmod></url>\n", u, $2, $1 }' "$tmp/sorted"
+		printf '</urlset>\n'
+	} > sitemap.xml
+
+	printf '[fzg] %s posts, %s pages, atom.xml, sitemap.xml\n' "$n" "$(ls "$SRC"/*.html | grep -vc '/_')"
+}
+
+new() {
+	[ $# -ge 1 ] || die 'usage: fzg new "Title" [Tag]'
+	t=$1; tag=${2:-Log}; d=$(date +%Y-%m-%d)
+	slug=$(printf '%s' "$t" | tr 'A-Z' 'a-z' | sed -e 's/[^a-z0-9][^a-z0-9]*/-/g' -e 's/^-//' -e 's/-$//')
+	f="$SRC/post/$d-$slug.md"
+	[ -e "$f" ] && die "already exists: $f"
+	mkdir -p "$SRC/post"
+	cat > "$f" <<EOF
+# [$tag] $t
+
+\`\`\`
+Date-published: $d
+Tags: #$tag
+\`\`\`
+
+---
+
+EOF
+	printf '%s\n' "$f"
+	exec ${EDITOR:-vi} "$f"
+}
+
+seed() {
+	[ $# -ge 1 ] || die 'usage: fzg seed "one-line idea"'
+	printf -- '- [ ] %s (%s)\n' "$*" "$(date +%Y-%m-%d)" >> "$SRC/seeds.md"
+	printf 'seeded. %s ideas waiting.\n' "$(grep -c '^- \[ \]' "$SRC/seeds.md")"
+}
+
+serve() {
+	build
+	# 127.0.0.1 only exists when the loopback interface is up. If it is down, binding fails
+	# ("Address not available") and browsers hang on localhost.
+	if [ -r /sys/class/net/lo/flags ] && [ $(( $(cat /sys/class/net/lo/flags) & 1 )) -eq 0 ]; then
+		die 'loopback (lo) is down, so 127.0.0.1 does not exist. Fix now: doas ip link set lo up
+     fix for good: doas rc-update add loopback boot'
+	fi
+	port=${PORT:-8000}; url="http://127.0.0.1:$port/"
+	printf 'preview: %s  (Ctrl+C to stop)\n' "$url"
+	printf 'check from another terminal: wget -qO- %s | head -3\n' "$url"
+	if command -v busybox >/dev/null && busybox --list | grep -qx httpd; then exec busybox httpd -f -p "127.0.0.1:$port" -h .
+	elif command -v busybox-extras >/dev/null; then exec busybox-extras httpd -f -p "127.0.0.1:$port" -h .
+	elif command -v python3 >/dev/null; then exec python3 -m http.server "$port" --bind 127.0.0.1
+	else die 'no web server found. Install one: doas apk add busybox-extras'; fi
+}
+
+ship() {
+	build
+	git add -A
+	git commit -q -m "${1:-post: $(date +%Y-%m-%d)}" || die 'nothing to commit'
+	git push
+	printf 'shipped. live after Pages picks it up.\n'
+}
+
+cmd=${1:-help}; [ $# -gt 0 ] && shift
+case $cmd in
+	new) new "$@" ;;
+	seed) seed "$@" ;;
+	build) build ;;
+	serve) serve ;;
+	ship) ship "$@" ;;
+	*) sed -n '3,12s/^# \{0,1\}//p' "$0" ;;
+esac

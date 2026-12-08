@@ -1,0 +1,169 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* FaustZero.One v2026.10: v1 tokens + v1 components + the signature footer. Zero JS. */
+@font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--void:#000;--raised:#111;--rule:#333;--dim:#666;--ash:#8a8a8a;--fg:#eee;--faust-red:#ff0011;--on-red:#000;--ok:#8ca47e;
+--font-mono:"Courier New",Courier,"Liberation Mono",monospace;--font-term:"JetBrains Mono","DejaVu Sans Mono",monospace;
+--space-1:.5rem;--space-2:1rem;--space-3:1.5rem;--space-4:2rem;--radius-none:0;--radius-dot:50%;--border-hair:1px;--border-rail:2px;
+--measure-body:70ch;--opacity-rule:.5;--opacity-seal:.6}
+html{background:var(--void)}body{margin:0;min-height:100vh;display:flex;flex-direction:column}
+.fz { background: var(--void); color: var(--fg); font: 16px/1.4 var(--font-mono); -webkit-font-smoothing: none; }
+.fz *, .fz *::before, .fz *::after { box-sizing: border-box; }
+.fz ::selection { background: var(--faust-red); color: var(--on-red); }
+.fz p { margin: 0 0 var(--space-2); }
+.fz-page { max-width: var(--measure-body); margin: 0 auto; padding: var(--space-3); }
+.fz-rule { border: 0; border-bottom: var(--border-hair) solid var(--dim); opacity: var(--opacity-rule); margin: var(--space-4) 0; }
+
+/* Link: underline in dim, hover inverts to red */
+.fz-link, .fz a:not(.fz-cmd) { color: var(--fg); text-decoration: none; border-bottom: var(--border-hair) solid var(--dim); transition: 0.1s; }
+.fz-link:hover, .fz a:not(.fz-cmd):hover, .fz-link.is-hover { background: var(--faust-red); color: var(--on-red); border-color: var(--faust-red); }
+.fz a:focus-visible, .fz-link:focus-visible { outline: var(--border-rail) solid var(--fg); outline-offset: 2px; }
+
+/* SysHeader */
+.fz-sys { border-left: var(--border-rail) solid var(--faust-red); padding-left: var(--space-2); white-space: pre-wrap; }
+.fz-sys h1, .fz-title { font-weight: 700; text-transform: uppercase; letter-spacing: -0.05em; font-size: 1.2rem; line-height: 1.2; margin: 0 0 var(--space-1); }
+.fz-st { color: var(--faust-red); font-weight: 700; }
+.fz-cm { color: var(--dim); }
+
+/* NavPath */
+.fz-nav { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.fz-nav a[aria-current="page"] { border-bottom: var(--border-rail) solid var(--faust-red); }
+@media (max-width: 600px) { .fz-nav { flex-direction: column; gap: var(--space-1); } .fz-page { padding: var(--space-2); } }
+
+/* PostHeader */
+.fz-meta { color: var(--ash); font-size: 0.85rem; }
+.fz-hex { font-weight: 700; text-transform: uppercase; letter-spacing: -0.05em; font-size: 1.2rem; line-height: 1.2; margin: var(--space-4) 0 var(--space-1); }
+.fz-hex b { color: var(--faust-red); }
+
+/* BootLog: OpenRC-style status list */
+.fz-boot { font: 14px/1.5 var(--font-term); margin: 0; padding: 0; list-style: none; }
+.fz-boot li { display: flex; gap: var(--space-1); }
+.fz-boot li::before { content: " *"; color: var(--ok); font-weight: 700; white-space: pre; }
+.fz-boot .fz-boot-name { flex: 1; overflow: hidden; white-space: nowrap; }
+.fz-boot .fz-boot-name::after { content: " ........................................................................"; color: var(--rule); }
+.fz-boot .s-ok { color: var(--ok); font-weight: 700; }
+.fz-boot .s-run { color: var(--fg); font-weight: 700; }
+.fz-boot .s-fail { color: var(--faust-red); font-weight: 700; }
+.fz-boot li.is-fail::before { content: " !!"; color: var(--faust-red); }
+
+/* Footer */
+.fz-footer { font-size: 0.85rem; color: var(--ash); padding-top: var(--space-4); }
+.fz-footer p { margin: 0 0 var(--space-2); }
+.fz-seal { margin-top: var(--space-2); opacity: var(--opacity-seal); font-size: 0.8rem; }
+
+/* TagBar: dwm bar */
+.fz-bar { display: flex; align-items: center; gap: 0; font: 700 12px/1 var(--font-term); letter-spacing: 0.04em; color: var(--ash); background: var(--void); border-bottom: var(--border-hair) solid var(--rule); min-height: 28px; }
+.fz-bar .tag { padding: 8px 12px 6px; color: var(--ash); border-bottom: var(--border-rail) solid transparent; }
+.fz-bar .tag.is-active { color: var(--fg); background: var(--raised); border-bottom-color: var(--faust-red); }
+.fz-bar .tag.is-active b { color: var(--faust-red); }
+.fz-bar .spacer { flex: 1; }
+.fz-bar .stat { padding: 8px 12px 6px; }
+.fz-bar .dot { width: 7px; height: 7px; border-radius: var(--radius-dot); background: var(--faust-red); align-self: center; margin-right: 6px; }
+
+/* Pane: a tiled window */
+.fz-pane { border: var(--border-hair) solid var(--dim); background: var(--void); font: 14px/1.5 var(--font-term); }
+.fz-pane.is-active { border: var(--border-rail) solid var(--faust-red); }
+.fz-pane-title { font: 700 11px/1.2 var(--font-term); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ash); padding: 8px 12px; border-bottom: var(--border-hair) solid var(--rule); }
+.fz-pane.is-active .fz-pane-title { color: var(--faust-red); }
+.fz-pane-body { padding: 12px; white-space: pre; overflow: auto; }
+.fz-pane-body .p { color: var(--faust-red); }
+.fz-pane-body .c { color: var(--ash); }
+
+/* ModeLine: vim status line */
+.fz-mode { display: flex; font: 700 12px/1 var(--font-term); letter-spacing: 0.04em; color: var(--ash); background: var(--raised); border-top: var(--border-hair) solid var(--rule); }
+.fz-mode > span { padding: 6px 12px; }
+.fz-mode .mode { background: var(--faust-red); color: var(--on-red); }
+.fz-mode .mode.insert { background: var(--fg); color: var(--void); }
+.fz-mode .file { color: var(--fg); }
+.fz-mode .spacer { flex: 1; padding: 0; }
+
+/* CommandButton */
+.fz-cmd { display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-width: 210px; padding: 14px 16px; background: var(--fg); color: var(--void); font: 700 12px/1 var(--font-term); letter-spacing: 0.06em; text-transform: uppercase; border: 0; border-radius: var(--radius-none); cursor: pointer; text-decoration: none; transition: 0.1s; }
+.fz-cmd:hover, .fz-cmd.is-hover { background: var(--faust-red); color: var(--on-red); }
+.fz-cmd:focus-visible { outline: var(--border-rail) solid var(--fg); outline-offset: 3px; }
+.fz-cmd.ghost { background: transparent; color: var(--fg); border: var(--border-hair) solid var(--dim); }
+.fz-cmd.ghost:hover, .fz-cmd.ghost.is-hover { border-color: var(--faust-red); color: var(--faust-red); background: transparent; }
+
+
+/* ── signature footer: the fz1.space manifesto, then the ridge, wordmark and motto, centered ── */
+.sig{margin-top:auto;padding-top:var(--space-2);color:var(--ash);font-size:13px;line-height:1.5}
+.sig p{margin:0 0 .7rem}
+.sig kbd{font:700 12px var(--font-term);color:var(--fg);border:var(--border-hair) solid var(--fg);padding:0 .3rem}
+.lockup{text-align:center;padding:var(--space-3) 0 var(--space-1)}
+.lockup img{display:block;width:min(100%,560px);margin:0 auto}
+.lockup .wm{margin:.9rem 0 .35rem;font:700 18px/1 var(--font-term);letter-spacing:.35em;color:var(--faust-red);padding-left:.35em}
+.lockup .mt{margin:0;font:400 13px/1.4 var(--font-term);color:var(--ash)}
+.home-main p{margin:0 0 .5rem}
+
+
+/* ── page shell: footer sits at the bottom of every page ── */
+.fz-page{flex:1;display:flex;flex-direction:column;width:100%}
+.fz-hex b,.hex{text-transform:none}
+.fz main{min-width:0}
+.fz h3{font-size:1rem;text-transform:uppercase;margin:var(--space-3) 0 var(--space-1)}
+.fz h3 .fz-st{text-transform:none}
+.fz ul{padding-left:1.4rem}.fz li{margin:.25rem 0}
+
+/* ── POST index, generated by fzg: "# ./post/DATE :: TITLE  [cat]" ── */
+.yr{font-weight:700;text-transform:uppercase;letter-spacing:-.05em;font-size:1.2rem;margin:var(--space-4) 0 var(--space-1);padding-bottom:.4rem;border-bottom:var(--border-hair) dashed var(--dim)}
+.yr .hex{color:var(--faust-red)}.yr::before{content:"[ "}.yr::after{content:" - ACTIVE ]"}
+.logs{list-style:none;margin:var(--space-2) 0;padding:0}
+.logs li{margin:.4rem 0}
+.logs li::before{content:"# ";color:var(--ash)}
+.logs time{color:var(--faust-red);font-weight:700}.logs time::before{content:"./post/"}
+.logs time::after{content:" ::";color:var(--ash);font-weight:400}
+.logs a{margin-left:1ch}
+.logs .cat{color:var(--ash);font-size:.85rem;margin-left:1ch}.logs .cat::before{content:"["}.logs .cat::after{content:"]"}
+
+/* ── articles rendered from Markdown by fzg ── */
+article .archived{color:var(--ash);font-size:.85rem;margin:0 0 var(--space-2)}
+article h1{font-weight:700;text-transform:uppercase;letter-spacing:-.05em;font-size:1.2rem;line-height:1.25;margin:0 0 var(--space-2);padding-left:var(--space-2);border-left:var(--border-rail) solid var(--faust-red)}
+article h2{font-weight:700;text-transform:uppercase;letter-spacing:-.05em;font-size:1.2rem;line-height:1.2;margin:var(--space-4) 0 var(--space-1)}
+article h2 .hex{color:var(--faust-red)}
+article p{margin:0 0 var(--space-2);line-height:1.55}
+article pre{background:var(--raised);border-left:var(--border-rail) solid var(--dim);padding:.8rem 1rem;overflow-x:auto;font:400 14px/1.5 var(--font-term);margin:0 0 var(--space-2)}
+article code{font:700 .92em var(--font-term)}article pre code{font-weight:400}
+article blockquote{margin:0 0 var(--space-2);padding-left:var(--space-2);border-left:var(--border-hair) solid var(--dim)}
+article table{border-collapse:collapse;display:block;overflow-x:auto;margin:0 0 var(--space-2)}
+article th,article td{border:var(--border-hair) solid var(--rule);padding:.35rem .6rem;text-align:left}
+article hr{border:0;border-top:var(--border-hair) solid var(--dim);opacity:var(--opacity-rule);margin:var(--space-4) 0}
+article img{max-width:100%}
+article .back{margin-top:var(--space-4)}
+article, .fz-boot, .chan, .sig{overflow-wrap:anywhere}
+
+/* ── PROJECT ── */
+.proj{margin:var(--space-3) 0;padding-bottom:var(--space-2);border-bottom:var(--border-hair) dashed var(--rule)}
+.proj h3{margin:0 0 .4rem}.proj .st{font:700 13px var(--font-term)}
+.proj .stack{color:var(--ash);font:400 13px var(--font-term)}
+
+/* ── ABOUT ── */
+.op{display:flex;gap:var(--space-3);align-items:flex-start;margin-bottom:var(--space-2)}
+.op img{width:132px;height:132px;object-fit:cover;filter:grayscale(1) contrast(1.2);border:var(--border-hair) solid var(--dim);flex:none}
+.cfg{display:grid;grid-template-columns:12ch minmax(0,1fr);gap:.35rem 1rem;border:var(--border-hair) solid var(--dim);padding:var(--space-2);margin:var(--space-2) 0}
+.cfg dt{color:var(--faust-red);font-weight:700}.cfg dd{margin:0}
+
+/* ── CONTACT ── */
+.chan{list-style:none;padding:0;margin:var(--space-2) 0}
+.chan li{display:grid;grid-template-columns:12ch minmax(0,1fr);gap:1rem;padding:.5rem 0;border-bottom:var(--border-hair) dashed var(--rule)}
+.chan .k{color:var(--faust-red);font-weight:700}
+
+@media(max-width:600px){.op{flex-direction:column}.cfg,.chan li{grid-template-columns:1fr;gap:.15rem}.logs .cat{display:none}}
+
+/* desktop homepage: the whole page, footer included, fills one screen.
+   Whitespace scales with screen height (--g): 40px gaps on 1080px screens, 24px on 900px, 14px on short laptops.
+   Tall screens breathe like v2026.01, short ones tighten; no single empty band, no cramped top. */
+@media (min-width:900px){
+  .fz:has(.home-main){--g:clamp(14px,calc(10.9vh - 74px),40px)}
+  .fz:has(.home-main) .fz-page{min-height:100vh;padding-top:clamp(12px,calc(4vh - 12px),28px);padding-bottom:clamp(8px,calc(3vh - 12px),20px)}
+  .fz:has(.home-main) .fz-rule{margin:var(--g) 0}
+  .fz:has(.home-main) .home-main .logs{margin:calc(var(--g) * .5) 0 0}
+  .fz:has(.home-main) .home-main .logs li{margin:.2rem 0}
+  .fz:has(.home-main) .sig{padding-top:0}
+  .fz:has(.home-main) .sig p{margin-bottom:clamp(.35rem,calc(1.6vh - .5rem),.75rem)}
+  .fz:has(.home-main) .lockup{padding-top:var(--g)}
+  .fz:has(.home-main) .lockup img{width:min(100%,clamp(340px,calc(60vh - 100px),500px))}
+}
+@media (min-width:900px) and (max-height:820px){
+  .fz:has(.home-main) .sig{font-size:12.5px;line-height:1.42}
+  .fz:has(.home-main) .lockup .wm{margin:.55rem 0 .25rem;font-size:16px}
+}

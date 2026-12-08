@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>FaustZero.One</title>
+<link href="https://faustzero.one/"/>
+<link rel="self" href="https://faustzero.one/atom.xml"/>
+<id>https://faustzero.one/</id>
+<updated>2026-01-21T00:00:00Z</updated>
+<author><name>Fauzi Ramadaniza</name></author>
+<entry><title>THE BURDEN OF BEING AWAKE</title><link href="https://faustzero.one/post/2026-01-21-the-burden-of-being-awake.html"/><id>https://faustzero.one/post/2026-01-21-the-burden-of-being-awake.html</id><updated>2026-01-21T00:00:00Z</updated><category term="Philosophy"/></entry>
+<entry><title>SYSTEM REBOOT: THE AWAKENING</title><link href="https://faustzero.one/post/2026-01-19-system-reboot-the-awakening.html"/><id>https://faustzero.one/post/2026-01-19-system-reboot-the-awakening.html</id><updated>2026-01-19T00:00:00Z</updated><category term="Life"/></entry>
+<entry><title>RIP KISS LINUX WEBSITE</title><link href="https://faustzero.one/post/2026-01-19-rip-kiss-linux-website.html"/><id>https://faustzero.one/post/2026-01-19-rip-kiss-linux-website.html</id><updated>2026-01-19T00:00:00Z</updated><category term="Tech"/></entry>
+<entry><title>I decide to buy my personal domain (fz1.space)</title><link href="https://faustzero.one/post/FZ1-20221002-01x0.html"/><id>https://faustzero.one/post/FZ1-20221002-01x0.html</id><updated>2022-10-02T00:00:00Z</updated><category term="Info"/></entry>
+<entry><title>Touch typing - Learn to type Quickly and Efficiently with TypingClub</title><link href="https://faustzero.one/post/FZ1-20220925-02x0.html"/><id>https://faustzero.one/post/FZ1-20220925-02x0.html</id><updated>2022-09-25T00:00:00Z</updated><category term="Resource"/></entry>
+<entry><title>ThinkPad Buyer Guide</title><link href="https://faustzero.one/post/FZ1-20220915-01x0.html"/><id>https://faustzero.one/post/FZ1-20220915-01x0.html</id><updated>2022-09-15T00:00:00Z</updated><category term="Resource"/></entry>
+<entry><title>Why this website is White and Black and Very Dark Grey</title><link href="https://faustzero.one/post/FZ1-20220914-03x0.html"/><id>https://faustzero.one/post/FZ1-20220914-03x0.html</id><updated>2022-09-14T00:00:00Z</updated><category term="Info"/></entry>
+<entry><title>Things that every man should be and do it</title><link href="https://faustzero.one/post/FZ1-20220914-02x0.html"/><id>https://faustzero.one/post/FZ1-20220914-02x0.html</id><updated>2022-09-14T00:00:00Z</updated><category term="Note"/></entry>
+<entry><title>My Resources Reference</title><link href="https://faustzero.one/post/FZ1-20220914-01x0.html"/><id>https://faustzero.one/post/FZ1-20220914-01x0.html</id><updated>2022-09-14T00:00:00Z</updated><category term="Resource"/></entry>
+<entry><title>My Hardstyle music collections</title><link href="https://faustzero.one/post/FZ1-20220913-02x0.html"/><id>https://faustzero.one/post/FZ1-20220913-02x0.html</id><updated>2022-09-13T00:00:00Z</updated><category term="Music"/></entry>
+<entry><title>Markdown Line Break Guide</title><link href="https://faustzero.one/post/FZ1-20220913-01x0.html"/><id>https://faustzero.one/post/FZ1-20220913-01x0.html</id><updated>2022-09-13T00:00:00Z</updated><category term="Guide"/></entry>
+<entry><title>I decided to use ssg by Roman Zolotarev</title><link href="https://faustzero.one/post/FZ1-20220912-01x0.html"/><id>https://faustzero.one/post/FZ1-20220912-01x0.html</id><updated>2022-09-12T00:00:00Z</updated><category term="Note"/></entry>
+<entry><title>Awaken</title><link href="https://faustzero.one/post/FZ1-20220911-01x0.html"/><id>https://faustzero.one/post/FZ1-20220911-01x0.html</id><updated>2022-09-11T00:00:00Z</updated><category term="Info"/></entry>
+</feed>
