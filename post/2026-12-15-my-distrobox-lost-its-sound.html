@@ -1,0 +1,168 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My distrobox lost its sound | FAUSTZERO.ONE</title>
+<meta name="description" content="FaustZero.One: operator log of Fauzi Ramadaniza. Cloud / DevOps engineer in training, Alpine Linux operator.">
+<meta property="og:title" content="My distrobox lost its sound | FAUSTZERO.ONE">
+<meta property="og:image" content="https://faustzero.one/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="FaustZero.One" href="../atom.xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔱</text></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="fz">
+<div class="fz-page">
+<header class="fz-sys"><h1><a href="../index.html" style="border:0;background:none;color:inherit">FAUSTZERO.ONE</a></h1>[ <span class="fz-st">v2026.10</span> ]
+&gt; Cloud / DevOps Engineer in training.
+&gt; Iron Lifter.
+&gt; Alpine Linux Operator | INTJ-T
+<span class="fz-cm">// Keep Moving Forward.</span></header>
+<hr class="fz-rule">
+<nav class="fz-nav" aria-label="Site"><a href="../index.html">./index</a> <a href="../POST.html" aria-current="page">./POST</a> <a href="../PROJECT.html">./PROJECT</a> <a href="../ABOUT.html">./ABOUT</a> <a href="../CONTACT.html">./CONTACT</a></nav>
+<hr class="fz-rule">
+<main>
+<div class="wrap"><article class="read">
+<h1 id="linux-my-distrobox-lost-its-sound">[Linux] My distrobox lost its sound</h1>
+<pre><code>Date-published: 2026-12-15
+Tags: #Linux
+</code></pre>
+<hr/>
+<h2 id="0x01.-symptom"><span class="hex">0x01.</span> SYMPTOM</h2>
+<p>My laptop runs Alpine Linux, which ships musl instead of glibc. Most AppImages are built against glibc and won&#8217;t start on Alpine as they are. Mine run inside <code>archbox</code>, an Arch Linux container I run with distrobox on rootless podman, and their windows still open in my dwm session like any other app.</p>
+<p>Tonight a GUI AppImage refused to open inside archbox. Its log included <code>Invalid MIT-MAGIC-COOKIE-1 key</code> and <code>Missing X server or $DISPLAY</code>. Once I got it open, it had no sound. Two separate problems: the first took five minutes, the second took most of the evening.</p>
+<h2 id="0x02.-x11-i-renamed-my-laptop"><span class="hex">0x02.</span> X11: I RENAMED MY LAPTOP</h2>
+<p>I had recently renamed the host from <code>fz1</code> to <code>x13</code> in <code>&#47;etc&#47;hostname</code> and <code>&#47;etc&#47;hosts</code>. On Alpine my prompt now reads <code>x13 ~ $</code>. To capture the bug for this post, I took away the fix for a minute and ran <code>xdpyinfo</code>, a tiny X client, inside archbox:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">archbox</div><div class="fz-pane-body"><span class="p">fz1 ~ $</span> hostname
+fz1
+<span class="p">fz1 ~ $</span> xauth list
+F01/unix:0  MIT-MAGIC-COOKIE-1  [redacted]
+fz1/unix:0  MIT-MAGIC-COOKIE-1  [redacted]
+x13/unix:0  MIT-MAGIC-COOKIE-1  [redacted]
+<span class="p">fz1 ~ $</span> xdpyinfo >/dev/null
+Invalid MIT-MAGIC-COOKIE-1 key
+xdpyinfo:  unable to open display ":0".</div></div>
+<p>Every <code>startx</code> writes a fresh cookie to <code>~&#47;.Xauthority</code>, filed under the current hostname. Entries from older sessions stay in the file, which is why it still holds entries for <code>fz1</code> and <code>F01</code>.</p>
+<p>Podman sets a container&#8217;s hostname once, when the container is created, so archbox is still <code>fz1</code>. An X client picks the entry for its own hostname. Archbox reads my shared home, takes <code>fz1&#47;unix:0</code>, sends a cookie from a session that no longer exists, and the X server turns it away.</p>
+<p>The fix is one line in <code>~&#47;.xinitrc</code>, before <code>exec dwm</code>:</p>
+<pre><code>xhost +si:localuser:$USER
+</code></pre>
+<p>It lets processes running as my user connect to X. Other users and network clients still get refused. Rebuilding archbox would also fix it, but then I&#8217;d have to reinstall everything inside it.</p>
+<h2 id="0x03.-audio-wrong-turns-first"><span class="hex">0x03.</span> AUDIO: WRONG TURNS FIRST</h2>
+<p>Desktop apps in archbox play sound through the PulseAudio API. On my setup that means <code>pipewire-pulse</code> on Alpine, and archbox connects to its socket at <code>&#47;run&#47;user&#47;1000&#47;pulse&#47;native</code>. Inside archbox:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">archbox</div><div class="fz-pane-body"><span class="p">fz1 ~ $</span> ls $XDG_RUNTIME_DIR/pulse/native
+ls: cannot access '/run/user/1000/pulse/native': Permission denied
+<span class="p">fz1 ~ $</span> pactl info
+XDG_RUNTIME_DIR (/run/user/1000) is not owned by us (uid 1000), but by uid 65534! (This could e.g. happen if you try to connect to a non-root PulseAudio as a root user, over the native protocol. Don't do that.)
+Connection failure: Connection refused
+pa_context_connect() failed: Connection refused</div></div>
+<p>On Alpine, <code>pipewire</code>, <code>wireplumber</code> and <code>pipewire-pulse</code> were all running, and <code>&#47;run&#47;user&#47;1000</code> belonged to me. Inside archbox the same path belonged to uid 65534, <code>nobody</code>.</p>
+<p>Before I found the real cause I went through three guesses:</p>
+<table>
+<thead>
+<tr>
+<th>Guess</th>
+<th>Why it was wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The box&#8217;s UID mapping is broken</td>
+<td><code>uid_map</code> maps 1000 to 1000. The mapping is fine</td>
+</tr>
+<tr>
+<td>The box is stale, restart it</td>
+<td>I restarted archbox at 18:28. Nothing changed</td>
+</tr>
+<tr>
+<td>Route audio over TCP instead</td>
+<td>It would have hidden the problem without explaining it. I didn&#8217;t apply it</td>
+</tr>
+</tbody>
+</table>
+<p>The output that ruled out the first guess also pointed at the real problem:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">archbox</div><div class="fz-pane-body"><span class="p">fz1 ~ $</span> id
+uid=1000(fz1) gid=1000(fz1) groups=1000(fz1),65534(nobody)
+<span class="p">fz1 ~ $</span> cat /proc/self/uid_map
+         0          1       1000
+      1000          0          1
+      1001       1001      64536
+<span class="p">fz1 ~ $</span> ls -ldn /run/user/1000
+drwx------ 2 65534 65534 40 Dec 13 21:45 /run/user/1000</div></div>
+<p>The second line of <code>uid_map</code> passes my UID straight through. The directory is the odd one: empty (size 40, two links), and dated two days earlier.</p>
+<h2 id="0x04.-root-cause"><span class="hex">0x04.</span> ROOT CAUSE</h2>
+<p>Next question: is this even the same directory? Compare inode numbers from both sides.</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> stat -c %i /run/user/1000
+1</div></div>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">archbox</div><div class="fz-pane-body"><span class="p">fz1 ~ $</span> stat -c %i /run/user/1000
+2234</div></div>
+<p>Inode 1 is the root of a filesystem. On Alpine, <code>&#47;run&#47;user&#47;1000</code> is a tmpfs mounted on top of a plain directory, and <code>findmnt</code> confirmed it. Archbox sees inode 2234: the plain directory underneath the mount, owned by root. Host root isn&#8217;t mapped inside a rootless container, so it shows up as 65534.</p>
+<p>Why archbox sees the wrong layer:</p>
+<ol>
+<li>The first time rootless podman runs, it starts a pause process. That process holds the user and mount namespaces every container joins, and it stays alive until something kills it. Restarting a container doesn&#8217;t touch it.</li>
+<li>My pause process got its mount namespace before the tmpfs was mounted on <code>&#47;run&#47;user&#47;1000</code>.</li>
+<li>On a systemd distro, <code>&#47;</code> is a shared mount, so a new mount on the host also shows up in namespaces that already exist. Alpine runs OpenRC, mounts stay private, and the pause process kept its old view.</li>
+</ol>
+<p><code>podman unshare</code> runs a command inside that namespace, which makes it easy to check:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> podman unshare stat -c %i /run/user/1000
+2234</div></div>
+<p>Same 2234. The host sees the tmpfs, podman&#8217;s namespace sees the empty directory under it.</p>
+<p>My guess for why sound used to work: on earlier boots, podman first ran after the tmpfs was already in place.</p>
+<h2 id="0x05.-fix"><span class="hex">0x05.</span> FIX</h2>
+<pre><code>podman system migrate
+distrobox enter archbox
+</code></pre>
+<p><code>podman system migrate</code> stops every running container and the pause process (<a href="https://docs.podman.io/en/latest/markdown/podman-system-migrate.1.html">man page</a>). The next podman command builds a fresh namespace, and this one sees the tmpfs. <code>pactl info</code> connected, and the sound came back.</p>
+<p>Here is Metrolist, a free and open source YouTube Music client (<a href="https://metrolist.cc">metrolist.cc</a>), running from archbox in my dwm session with sound:</p>
+<p><img src="../img/2026-12-15-distrobox/metrolist.webp" alt="Metrolist home screen running inside archbox on Alpine, with the dwm status bar on top showing the track that is playing" width="1280" height="720" loading="lazy" style="height:auto;border:1px solid #333"></p>
+<p>The command exists for other jobs: applying changes to <code>&#47;etc&#47;subuid</code>, or moving containers to a new OCI runtime. Resetting the namespace is a side effect, and the side effect was what I needed. It also stops every other box. My <code>webbox</code> went down with archbox and I started it again.</p>
+<h2 id="0x06.-will-it-come-back"><span class="hex">0x06.</span> WILL IT COME BACK</h2>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Run <code>podman system migrate</code> again?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apk upgrade</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Hostname change</td>
+<td>No. That only broke X11, already fixed</td>
+</tr>
+<tr>
+<td>Reboot</td>
+<td>Only if podman runs before the tmpfs lands on <code>&#47;run&#47;user&#47;1000</code></td>
+</tr>
+</tbody>
+</table>
+<p>Something on my system mounts that tmpfs after boot, and I haven&#8217;t tracked down which service yet. If a box autostarts, or I run <code>distrobox</code> from a TTY before that happens, I&#8217;m back here. If it starts happening on every boot, I&#8217;ll find what launches podman early and move it later.</p>
+<h2 id="0x07.-note-to-self"><span class="hex">0x07.</span> NOTE TO SELF</h2>
+<p>Two symptoms, two causes, and the only file I changed was <code>.xinitrc</code>. The evening went to workarounds I tried before I knew the cause. Next time a container disagrees with the host about a path, compare inode and owner from both sides before touching any config.</p>
+<p>Keep Moving Forward.</p>
+<p class="back"><a href="../POST.html">&lt;&lt; RETURN TO LOGS</a></p>
+</article></div>
+</main>
+<hr class="fz-rule">
+<footer class="sig">
+<p>All posts on this website are licensed with:<br>
+Attribution-NonCommercial-ShareAlike 4.0 International <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">(CC-BY-NC-SA-4.0)</a></p>
+<p>This website can be accessed with a browser that has JavaScript Disabled.<br>
+This website can be accessed with a browser that using LibreJS add-on.<br>
+This website can be accessed via Tor Browser and still loads in a second, without any CDN / JavaScript Traps problem.</p>
+<p>If you are using "SmartPhone" or any devices that has Vertical Screen, it just works. Flip it to horizontal for the tactical two-thumb view (make sure you enable Automatic horizontal screen on your phone settings)</p>
+<p>To run this page offline, simply save the page as html | <kbd>CTRL + S</kbd> in most browser.<br>
+To run this whole website offline, simply clone the <a href="https://codeberg.org/faustzero1/pages">repo</a> on your local machine.</p>
+<div class="lockup"><img src="../img/lockup-rocky.svg" alt="Mountain ridge with one red flank"><p class="wm">FAUSTZERO.ONE</p><p class="mt">Keep Moving Forward.</p></div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,132 @@
+# [Linux] My distrobox lost its sound
+
+```
+Date-published: 2026-12-15
+Tags: #Linux
+```
+
+---
+
+## 0x01. SYMPTOM
+
+My laptop runs Alpine Linux, which ships musl instead of glibc. Most AppImages are built against glibc and won't start on Alpine as they are. Mine run inside `archbox`, an Arch Linux container I run with distrobox on rootless podman, and their windows still open in my dwm session like any other app.
+
+Tonight a GUI AppImage refused to open inside archbox. Its log included `Invalid MIT-MAGIC-COOKIE-1 key` and `Missing X server or $DISPLAY`. Once I got it open, it had no sound. Two separate problems: the first took five minutes, the second took most of the evening.
+
+## 0x02. X11: I RENAMED MY LAPTOP
+
+I had recently renamed the host from `fz1` to `x13` in `/etc/hostname` and `/etc/hosts`. On Alpine my prompt now reads `x13 ~ $`. To capture the bug for this post, I took away the fix for a minute and ran `xdpyinfo`, a tiny X client, inside archbox:
+
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">archbox</div><div class="fz-pane-body"><span class="p">fz1 ~ $</span> hostname
+fz1
+<span class="p">fz1 ~ $</span> xauth list
+F01/unix:0  MIT-MAGIC-COOKIE-1  [redacted]
+fz1/unix:0  MIT-MAGIC-COOKIE-1  [redacted]
+x13/unix:0  MIT-MAGIC-COOKIE-1  [redacted]
+<span class="p">fz1 ~ $</span> xdpyinfo >/dev/null
+Invalid MIT-MAGIC-COOKIE-1 key
+xdpyinfo:  unable to open display ":0".</div></div>
+
+Every `startx` writes a fresh cookie to `~/.Xauthority`, filed under the current hostname. Entries from older sessions stay in the file, which is why it still holds entries for `fz1` and `F01`.
+
+Podman sets a container's hostname once, when the container is created, so archbox is still `fz1`. An X client picks the entry for its own hostname. Archbox reads my shared home, takes `fz1/unix:0`, sends a cookie from a session that no longer exists, and the X server turns it away.
+
+The fix is one line in `~/.xinitrc`, before `exec dwm`:
+
+```
+xhost +si:localuser:$USER
+```
+
+It lets processes running as my user connect to X. Other users and network clients still get refused. Rebuilding archbox would also fix it, but then I'd have to reinstall everything inside it.
+
+## 0x03. AUDIO: WRONG TURNS FIRST
+
+Desktop apps in archbox play sound through the PulseAudio API. On my setup that means `pipewire-pulse` on Alpine, and archbox connects to its socket at `/run/user/1000/pulse/native`. Inside archbox:
+
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">archbox</div><div class="fz-pane-body"><span class="p">fz1 ~ $</span> ls $XDG_RUNTIME_DIR/pulse/native
+ls: cannot access '/run/user/1000/pulse/native': Permission denied
+<span class="p">fz1 ~ $</span> pactl info
+XDG_RUNTIME_DIR (/run/user/1000) is not owned by us (uid 1000), but by uid 65534! (This could e.g. happen if you try to connect to a non-root PulseAudio as a root user, over the native protocol. Don't do that.)
+Connection failure: Connection refused
+pa_context_connect() failed: Connection refused</div></div>
+
+On Alpine, `pipewire`, `wireplumber` and `pipewire-pulse` were all running, and `/run/user/1000` belonged to me. Inside archbox the same path belonged to uid 65534, `nobody`.
+
+Before I found the real cause I went through three guesses:
+
+| Guess | Why it was wrong |
+|---|---|
+| The box's UID mapping is broken | `uid_map` maps 1000 to 1000. The mapping is fine |
+| The box is stale, restart it | I restarted archbox at 18:28. Nothing changed |
+| Route audio over TCP instead | It would have hidden the problem without explaining it. I didn't apply it |
+
+The output that ruled out the first guess also pointed at the real problem:
+
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">archbox</div><div class="fz-pane-body"><span class="p">fz1 ~ $</span> id
+uid=1000(fz1) gid=1000(fz1) groups=1000(fz1),65534(nobody)
+<span class="p">fz1 ~ $</span> cat /proc/self/uid_map
+         0          1       1000
+      1000          0          1
+      1001       1001      64536
+<span class="p">fz1 ~ $</span> ls -ldn /run/user/1000
+drwx------ 2 65534 65534 40 Dec 13 21:45 /run/user/1000</div></div>
+
+The second line of `uid_map` passes my UID straight through. The directory is the odd one: empty (size 40, two links), and dated two days earlier.
+
+## 0x04. ROOT CAUSE
+
+Next question: is this even the same directory? Compare inode numbers from both sides.
+
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> stat -c %i /run/user/1000
+1</div></div>
+
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">archbox</div><div class="fz-pane-body"><span class="p">fz1 ~ $</span> stat -c %i /run/user/1000
+2234</div></div>
+
+Inode 1 is the root of a filesystem. On Alpine, `/run/user/1000` is a tmpfs mounted on top of a plain directory, and `findmnt` confirmed it. Archbox sees inode 2234: the plain directory underneath the mount, owned by root. Host root isn't mapped inside a rootless container, so it shows up as 65534.
+
+Why archbox sees the wrong layer:
+
+1. The first time rootless podman runs, it starts a pause process. That process holds the user and mount namespaces every container joins, and it stays alive until something kills it. Restarting a container doesn't touch it.
+2. My pause process got its mount namespace before the tmpfs was mounted on `/run/user/1000`.
+3. On a systemd distro, `/` is a shared mount, so a new mount on the host also shows up in namespaces that already exist. Alpine runs OpenRC, mounts stay private, and the pause process kept its old view.
+
+`podman unshare` runs a command inside that namespace, which makes it easy to check:
+
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> podman unshare stat -c %i /run/user/1000
+2234</div></div>
+
+Same 2234. The host sees the tmpfs, podman's namespace sees the empty directory under it.
+
+My guess for why sound used to work: on earlier boots, podman first ran after the tmpfs was already in place.
+
+## 0x05. FIX
+
+```
+podman system migrate
+distrobox enter archbox
+```
+
+`podman system migrate` stops every running container and the pause process ([man page](https://docs.podman.io/en/latest/markdown/podman-system-migrate.1.html)). The next podman command builds a fresh namespace, and this one sees the tmpfs. `pactl info` connected, and the sound came back.
+
+Here is Metrolist, a free and open source YouTube Music client ([metrolist.cc](https://metrolist.cc)), running from archbox in my dwm session with sound:
+
+<img src="../img/2026-12-15-distrobox/metrolist.webp" alt="Metrolist home screen running inside archbox on Alpine, with the dwm status bar on top showing the track that is playing" width="1280" height="720" loading="lazy" style="height:auto;border:1px solid #333">
+
+The command exists for other jobs: applying changes to `/etc/subuid`, or moving containers to a new OCI runtime. Resetting the namespace is a side effect, and the side effect was what I needed. It also stops every other box. My `webbox` went down with archbox and I started it again.
+
+## 0x06. WILL IT COME BACK
+
+| Event | Run `podman system migrate` again? |
+|---|---|
+| `apk upgrade` | No |
+| Hostname change | No. That only broke X11, already fixed |
+| Reboot | Only if podman runs before the tmpfs lands on `/run/user/1000` |
+
+Something on my system mounts that tmpfs after boot, and I haven't tracked down which service yet. If a box autostarts, or I run `distrobox` from a TTY before that happens, I'm back here. If it starts happening on every boot, I'll find what launches podman early and move it later.
+
+## 0x07. NOTE TO SELF
+
+Two symptoms, two causes, and the only file I changed was `.xinitrc`. The evening went to workarounds I tried before I knew the cause. Next time a container disagrees with the host about a path, compare inode and owner from both sides before touching any config.
+
+Keep Moving Forward.
