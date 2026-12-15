@@ -43,7 +43,7 @@ Could not open a connection to your authentication agent.</div></div>
 
 ## 0x03. WRONG TURN: AN AGENT IN ONE PANE
 
-First test: start an agent by hand inside my tmux pane, then clone two repos.
+First test: start an agent by hand inside my tmux panel, then clone two repos.
 
 <div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">tmux pane</div><div class="fz-pane-body"><span class="p">x13 ~/Project/~faustzero1/NEW $</span> eval "$(ssh-agent -s)"
 Agent pid 15953
