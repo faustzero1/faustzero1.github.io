@@ -80,7 +80,7 @@ build() {
 				sed 's|<h2\([^>]*\)>\(0x[0-9A-Fa-f]*\.\)|<h2\1><span class="hex">\2</span>|'
 			printf '<p class="back"><a href="../POST.html">&lt;&lt; RETURN TO LOGS</a></p>\n</article></div>\n'
 		} > "$tmp/body"
-		page "$t | FAUSTZERO.ONE" "../" POST "$tmp/body" "post/$b.html"
+		page "$t | Fauzi Ramadaniza" "../" POST "$tmp/body" "post/$b.html"
 		n=$((n + 1))
 	done
 
