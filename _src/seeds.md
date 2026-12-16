@@ -16,3 +16,7 @@ One line per idea. `fzg seed "idea"` appends here. Pick one, run `fzg new`, ship
 - [ ] Free 1-year AWS Skill Builder Premium: how
 - [ ] Free GitHub Foundations certification: how
 - [ ] Why I moved fz1.space to faustzero.one and wrote my own site generator
+- [ ] make faustzero.one has my name "Fauzi Ramadaniza" (2026-12-16)
+- [ ] audit the SEO (2026-12-16)
+- [ ] #project #idea normies idiomatic blogging system, target: many people will use it = personal branding roi"
+ (2026-12-16)
