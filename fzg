@@ -118,6 +118,17 @@ build() {
 		n=$((n + 1))
 	done
 
+	# redirect stubs for renamed posts: _src/redirects holds "old-slug new-slug" per line
+	if [ -f "$SRC/redirects" ]; then
+		grep -v -e '^[[:space:]]*#' -e '^[[:space:]]*$' "$SRC/redirects" | while read -r o w; do
+			[ -n "$w" ] || continue
+			[ -e "post/$o.html" ] && die "redirect source is a live post: $o"
+			[ -f "$SRC/post/$w.md" ] || die "redirect target missing: $w"
+			printf '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Moved</title>\n<link rel="canonical" href="%s/post/%s.html">\n<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url=%s.html">\n</head><body><p>This post moved to <a href="%s.html">%s</a>.</p></body></html>\n' \
+				"$SITE_URL" "$w" "$w" "$w" "$w" > "post/$o.html"
+		done
+	fi
+
 	sort -t "$TAB" -k5,5r -k2,2r "$tmp/index.tsv" > "$tmp/sorted"
 	row='{ printf "<li><time datetime=\"%s\">%s</time><a href=\"post/%s.html\">%s</a><span class=\"cat\">%s</span></li>\n", $1, $1, $2, e($4), e($3) }'
 	fns='function e(s) { gsub(/&/, "\\&amp;", s); gsub(/</, "\\&lt;", s); gsub(/>/, "\\&gt;", s); return s }'

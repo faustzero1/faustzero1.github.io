@@ -1,4 +1,4 @@
-# [Linux] One passphrase per session: ssh-agent for git without systemd
+# [Linux] How I stopped git asking for my SSH passphrase (no systemd)
 
 ```
 Date-published: 2026-12-15 23:13

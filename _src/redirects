@@ -1,0 +1,7 @@
+# Old post slug -> new post slug. fzg writes a stub page at post/<old>.html
+# that sends visitors and search engines to post/<new>.html.
+2026-12-16-rustdesk-on-alpine-musl-distrobox-and-a-session-called-tty 2026-12-16-rustdesk-display-server-tty-alpine-linux
+2026-12-15-one-passphrase-per-session-ssh-agent-for-git-without-systemd 2026-12-15-git-ssh-passphrase-ssh-agent-no-systemd
+2026-12-15-my-distrobox-lost-its-sound 2026-12-15-distrobox-no-sound-alpine-linux
+2026-12-15-my-password-manager-has-no-server 2026-12-15-keepassxc-offline-password-manager
+2026-10-30-how-i-connected-my-bluetooth-earbuds-on-alpine-linux-dwm-with-bluetuith 2026-10-30-bluetooth-earbuds-alpine-linux-bluetuith

@@ -1,4 +1,4 @@
-# [Linux] RustDesk on Alpine: musl, distrobox, and a session called tty
+# [Linux] Fix RustDesk "Unsupported display server tty" on Alpine Linux
 
 ```
 Date-published: 2026-12-16 05:31
@@ -39,7 +39,7 @@ wget https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5
 sudo apt install ./rustdesk-1.5.5-x86_64.deb
 ```
 
-The box can already reach my X server thanks to the `xhost` line from [my last distrobox post](2026-12-15-my-distrobox-lost-its-sound.html), so the RustDesk window opened in dwm like any other app.
+The box can already reach my X server thanks to the `xhost` line from [my last distrobox post](2026-12-15-distrobox-no-sound-alpine-linux.html), so the RustDesk window opened in dwm like any other app.
 
 ## 0x04. THE WARNING
 

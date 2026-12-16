@@ -1,4 +1,4 @@
-# [Security] My password manager has no server
+# [Security] My offline password manager setup: KeePassXC + KeePassDX
 
 ```
 Date-published: 2026-12-15 12:30

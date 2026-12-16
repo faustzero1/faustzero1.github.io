@@ -1,0 +1,225 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I connected my Bluetooth earbuds on Alpine Linux + dwm with bluetuith | Fauzi Ramadaniza</title>
+<meta name="description" content="My new earbuds paired with my Alpine laptop, but every connect failed with br-connection-unknown. The bluetoothd log said a2dp-sink profile connect failed:...">
+<link rel="canonical" href="https://faustzero.one/post/2026-10-30-bluetooth-earbuds-alpine-linux-bluetuith.html">
+<meta property="og:title" content="How I connected my Bluetooth earbuds on Alpine Linux + dwm with bluetuith | Fauzi Ramadaniza">
+<meta property="og:description" content="My new earbuds paired with my Alpine laptop, but every connect failed with br-connection-unknown. The bluetoothd log said a2dp-sink profile connect failed:...">
+<meta property="og:url" content="https://faustzero.one/post/2026-10-30-bluetooth-earbuds-alpine-linux-bluetuith.html">
+<meta property="og:image" content="https://faustzero.one/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="FaustZero.One" href="../atom.xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔱</text></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="fz">
+<div class="fz-page">
+<header class="fz-sys"><h1><a href="../index.html" style="border:0;background:none;color:inherit">FAUSTZERO.ONE</a></h1>[ <span class="fz-st">v2026.10</span> ]
+&gt; Cloud / DevOps Engineer in training.
+&gt; Iron Lifter.
+&gt; Alpine Linux Operator | INTJ-T
+<span class="fz-cm">// Keep Moving Forward.</span></header>
+<hr class="fz-rule">
+<nav class="fz-nav" aria-label="Site"><a href="../index.html">./index</a> <a href="../POST.html" aria-current="page">./POST</a> <a href="../PROJECT.html">./PROJECT</a> <a href="../ABOUT.html">./ABOUT</a> <a href="../CONTACT.html">./CONTACT</a></nav>
+<hr class="fz-rule">
+<main>
+<div class="wrap"><article class="read">
+<h1 id="linux-how-i-connected-my-bluetooth-earbuds-on-alpine-linux-dwm-with-bluetuith">[Linux] How I connected my Bluetooth earbuds on Alpine Linux + dwm with bluetuith</h1>
+<pre><code>Date-published: 2026-10-30
+Tags: #Linux
+</code></pre>
+<hr/>
+<blockquote>
+<p><strong>TL;DR:</strong> My new earbuds paired with my Alpine laptop, but every connect failed with <code>br-connection-unknown</code>. The bluetoothd log said <code>a2dp-sink profile connect failed: Protocol not available</code>, which means BlueZ had no audio endpoint to hand the earbuds to. A reboot fixed it. I also swapped <code>bluetoothctl</code> for <code>bluetuith</code>, a keyboard TUI that doesn&#8217;t flood the terminal.</p>
+</blockquote>
+<h2 id="0x01.-new-earbuds"><span class="hex">0x01.</span> NEW EARBUDS</h2>
+<p>I lost the earbuds that came bundled with my phone, an iQOO Buds 1i. My IEM couldn&#8217;t stand in for them: the left driver plays quieter than the right, and the cable has no mic.</p>
+<p>So I bought a SoundPEATS Q3 Pro for around Rp180k on Shopee.</p>
+<table>
+<thead>
+<tr>
+<th>Spec</th>
+<th>SoundPEATS Q3 Pro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bluetooth</td>
+<td>6.0, multipoint (two devices at once)</td>
+</tr>
+<tr>
+<td>ANC</td>
+<td>38 dB</td>
+</tr>
+<tr>
+<td>Water resistance</td>
+<td>IP55</td>
+</tr>
+<tr>
+<td>Battery</td>
+<td>Up to 42 h with the case</td>
+</tr>
+</tbody>
+</table>
+<p>The first problem showed up before Linux was involved. The case LED was green, but my phone couldn&#8217;t find the earbuds:</p>
+<p><img src="../img/2026-10-30-bluetooth/case-closed.webp" alt="SoundPEATS Q3 Pro charging case, closed, with its green LED on" width="600" height="800" loading="lazy" style="height:auto;max-width:min(100%,420px);border:1px solid #333"></p>
+<p>I opened the case to check:</p>
+<p><img src="../img/2026-10-30-bluetooth/case-open.webp" alt="SoundPEATS Q3 Pro case open with both earbuds seated and the green LED on" width="600" height="800" loading="lazy" style="height:auto;max-width:min(100%,420px);border:1px solid #333"></p>
+<p>Each earbud still had a clear film wrapped around it, printed &#8220;Remove me&#8221;. With the film on, the earbuds get no power from the case.</p>
+<p><img src="../img/2026-10-30-bluetooth/film.webp" alt="One earbud lifted out of the case, still wrapped in a clear film printed Remove me" width="600" height="800" loading="lazy" style="height:auto;max-width:min(100%,420px);border:1px solid #333"></p>
+<p>Once I peeled both films off, they showed up. The phone was the easy part.</p>
+<h2 id="0x02.-symptom"><span class="hex">0x02.</span> SYMPTOM</h2>
+<p>My laptop is a ThinkPad X13 running Alpine Linux with OpenRC, PipeWire, WirePlumber and dwm. There&#8217;s no desktop environment, so nothing sets up Bluetooth for me.</p>
+<p>Pairing worked. Connecting didn&#8217;t:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body">error: cannot connect to device: br-connection-unknown</div></div>
+<p>I started with <code>bluetoothctl</code>. While <code>scan on</code> runs, it prints every device update into the terminal, and the earbuds got lost in the noise. They showed up in one scan, then disappeared after <code>scan off</code> and <code>scan on</code> again.</p>
+<h2 id="0x03.-the-log"><span class="hex">0x03.</span> THE LOG</h2>
+<p><code>br-connection-unknown</code> doesn&#8217;t tell you much, so I read the bluetoothd log:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> doas tail -n 30 /var/log/messages | grep -i blue
+<span class="c">(trimmed to time and message, device address redacted)</span>
+01:20:51 bluetoothd[14402]: src/service.c:btd_service_connect() a2dp-sink profile connect failed for [redacted]: Protocol not available
+01:20:56 bluetoothd[14402]: src/service.c:btd_service_connect() a2dp-sink profile connect failed for [redacted]: Protocol not available
+01:21:00 bluetoothd[14402]: src/service.c:btd_service_connect() a2dp-sink profile connect failed for [redacted]: Protocol not available
+01:21:00 bluetoothd[14402]: src/service.c:btd_service_connect() a2dp-sink profile connect failed for [redacted]: Protocol not available</div></div>
+<p>A2DP is the Bluetooth profile for stereo audio. For BlueZ to use it, a program on the audio side has to register as the endpoint. On my setup that&#8217;s WirePlumber, through PipeWire&#8217;s Bluetooth plugin, which Alpine ships as <code>pipewire-spa-bluez</code>. <code>Protocol not available</code> means nothing had registered.</p>
+<p>Both pieces were there, though. I had installed the plugin before that night, and WirePlumber was running:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> apk info -e pipewire-spa-bluez wireplumber
+pipewire-spa-bluez
+wireplumber
+<span class="p">x13 ~ $</span> pgrep -a wireplumber
+3388 /usr/bin/wireplumber</div></div>
+<h2 id="0x04.-wrong-turn-controllermode-bredr"><span class="hex">0x04.</span> WRONG TURN: ControllerMode = bredr</h2>
+<p>Earbuds like these speak both Bluetooth LE and Classic (BR&#47;EDR), and stereo audio runs over Classic. I guessed BlueZ was trying LE, so I added this to <code>&#47;etc&#47;bluetooth&#47;main.conf</code> and restarted the service:</p>
+<pre><code>[General]
+ControllerMode = bredr
+JustWorksRepairing = always
+</code></pre>
+<p>The log disagreed:</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01:20:51 to 01:21:00</td>
+<td>Connect fails four times, <code>Protocol not available</code></td>
+</tr>
+<tr>
+<td>01:22:19</td>
+<td>Edit <code>&#47;etc&#47;bluetooth&#47;main.conf</code></td>
+</tr>
+<tr>
+<td>01:23:26</td>
+<td><code>doas rc-service bluetooth restart</code>, a new bluetoothd starts</td>
+</tr>
+<tr>
+<td>01:24:05 to 01:26:39</td>
+<td>Connect fails again, same error</td>
+</tr>
+</tbody>
+</table>
+<p>The new config was active and nothing changed. The log had already said the problem was on the audio side, and <code>ControllerMode</code> only controls the radio side.</p>
+<h2 id="0x05.-fix-reboot"><span class="hex">0x05.</span> FIX: REBOOT</h2>
+<pre><code>doas reboot
+</code></pre>
+<p>After the reboot I connected with bluetuith, and it worked. Multipoint works too: the earbuds stay connected to my laptop and my phone at the same time.</p>
+<p>I haven&#8217;t pinned everything down yet:</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Why no A2DP endpoint was registered while the plugin was installed and WirePlumber was running</td>
+<td>Not tracked down</td>
+</tr>
+<tr>
+<td>Whether <code>ControllerMode = bredr</code> is needed at all</td>
+<td>Still in my config, not tested without it</td>
+</tr>
+</tbody>
+</table>
+<p>One lead, from the process IDs that night:</p>
+<table>
+<thead>
+<tr>
+<th>Process</th>
+<th>PID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wireplumber</code></td>
+<td>3388</td>
+</tr>
+<tr>
+<td><code>bluetoothd</code>, before the restart</td>
+<td>14402</td>
+</tr>
+<tr>
+<td><code>bluetoothd</code>, after the restart</td>
+<td>17160</td>
+</tr>
+</tbody>
+</table>
+<p>PIDs count up, so WirePlumber was already running before either bluetoothd started, and neither bluetoothd got an endpoint from it. The reboot started everything fresh. My guess is that the running WirePlumber never registered with a bluetoothd that came up after it. I haven&#8217;t tested that. Next time, I&#8217;ll restart only PipeWire and WirePlumber and see whether connect works without a full reboot.</p>
+<p><code>bredr</code> turns Bluetooth LE off on the controller. If I ever pair an LE-only device, that line is the first thing I&#8217;ll remove.</p>
+<h2 id="0x06.-bluetuith-over-bluetoothctl"><span class="hex">0x06.</span> BLUETUITH OVER BLUETOOTHCTL</h2>
+<p><a href="https://github.com/darkhz/bluetuith">bluetuith</a> is a TUI Bluetooth manager written in Go, and it&#8217;s in Alpine&#8217;s community repo:</p>
+<pre><code>doas apk add bluetuith
+</code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>bluetoothctl</th>
+<th>bluetuith</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scan</td>
+<td>Every update prints into the terminal</td>
+<td>No scan spam on the screen</td>
+</tr>
+<tr>
+<td>Connect</td>
+<td>Type commands with the MAC address</td>
+<td>Pick the device from a list with the keyboard</td>
+</tr>
+</tbody>
+</table>
+<h2 id="0x07.-note-to-self"><span class="hex">0x07.</span> NOTE TO SELF</h2>
+<p>The log named the broken side in one line, and I went and edited the BlueZ config anyway. Next time Bluetooth audio fails, read the bluetoothd log first, and check the audio side (PipeWire and WirePlumber) before touching <code>main.conf</code>.</p>
+<p>Keep Moving Forward.</p>
+<p class="back"><a href="../POST.html">&lt;&lt; RETURN TO LOGS</a></p>
+</article></div>
+</main>
+<hr class="fz-rule">
+<footer class="sig">
+<p>All posts on this website are licensed with:<br>
+Attribution-NonCommercial-ShareAlike 4.0 International <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">(CC-BY-NC-SA-4.0)</a></p>
+<p>This website can be accessed with a browser that has JavaScript Disabled.<br>
+This website can be accessed with a browser that using LibreJS add-on.<br>
+This website can be accessed via Tor Browser and still loads in a second, without any CDN / JavaScript Traps problem.</p>
+<p>If you are using "SmartPhone" or any devices that has Vertical Screen, it just works. Flip it to horizontal for the tactical two-thumb view (make sure you enable Automatic horizontal screen on your phone settings)</p>
+<p>To run this page offline, simply save the page as html | <kbd>CTRL + S</kbd> in most browser.<br>
+To run this whole website offline, simply clone the <a href="https://codeberg.org/faustzero1/pages">repo</a> on your local machine.</p>
+<div class="lockup"><img src="../img/lockup-rocky.svg" alt="Mountain ridge with one red flank"><p class="wm">FAUSTZERO.ONE</p><p class="mt">Keep Moving Forward.</p></div>
+</footer>
+</div>
+</body>
+</html>

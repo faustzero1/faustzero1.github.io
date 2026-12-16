@@ -1,4 +1,4 @@
-# [Linux] My distrobox lost its sound
+# [Linux] Fix distrobox no sound on Alpine Linux: pactl connection refused
 
 ```
 Date-published: 2026-12-15 22:11
