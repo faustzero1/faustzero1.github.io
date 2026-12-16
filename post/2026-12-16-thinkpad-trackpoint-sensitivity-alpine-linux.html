@@ -1,0 +1,116 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThinkPad TrackPoint sensitivity on Alpine Linux without sysfs | Fauzi Ramadaniza</title>
+<meta name="description" content="The TrackPoint on my ThinkPad X13 Gen 1 barely moved under a light push and shot across the screen under a harder one. It shows up as ETPS/2 Elantech...">
+<link rel="canonical" href="https://faustzero.one/post/2026-12-16-thinkpad-trackpoint-sensitivity-alpine-linux.html">
+<meta property="og:title" content="ThinkPad TrackPoint sensitivity on Alpine Linux without sysfs | Fauzi Ramadaniza">
+<meta property="og:description" content="The TrackPoint on my ThinkPad X13 Gen 1 barely moved under a light push and shot across the screen under a harder one. It shows up as ETPS/2 Elantech...">
+<meta property="og:url" content="https://faustzero.one/post/2026-12-16-thinkpad-trackpoint-sensitivity-alpine-linux.html">
+<meta property="og:image" content="https://faustzero.one/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="FaustZero.One" href="../atom.xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔱</text></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="fz">
+<div class="fz-page">
+<header class="fz-sys"><h1><a href="../index.html" style="border:0;background:none;color:inherit">FAUSTZERO.ONE</a></h1>[ <span class="fz-st">v2026.10</span> ]
+&gt; Cloud / DevOps Engineer in training.
+&gt; Iron Lifter.
+&gt; Alpine Linux Operator | INTJ-T
+<span class="fz-cm">// Keep Moving Forward.</span></header>
+<hr class="fz-rule">
+<nav class="fz-nav" aria-label="Site"><a href="../index.html">./index</a> <a href="../POST.html" aria-current="page">./POST</a> <a href="../PROJECT.html">./PROJECT</a> <a href="../ABOUT.html">./ABOUT</a> <a href="../CONTACT.html">./CONTACT</a></nav>
+<hr class="fz-rule">
+<main>
+<div class="wrap"><article class="read">
+<h1 id="linux-thinkpad-trackpoint-sensitivity-on-alpine-linux-without-sysfs">[Linux] ThinkPad TrackPoint sensitivity on Alpine Linux without sysfs</h1>
+<pre><code>Date-published: 2026-12-16
+Date-written: 2026-12-17
+Tags: #Linux
+</code></pre>
+<hr/>
+<blockquote>
+<p><strong>TL;DR:</strong> The TrackPoint on my ThinkPad X13 Gen 1 barely moved under a light push and shot across the screen under a harder one. It shows up as <code>ETPS&#47;2 Elantech TrackPoint</code>, and the kernel gives it no <code>sensitivity</code> file to tune. A libinput quirk (<code>AttrTrackpointMultiplier=1.75</code>) fixed the range, and <code>AccelSpeed 0.1</code> in an Xorg config fixed the feel.</p>
+</blockquote>
+<h2 id="0x01.-why"><span class="hex">0x01.</span> WHY</h2>
+<p>I want to stop reaching for the mouse. My laptop is a ThinkPad X13 Gen 1 running Alpine Linux (kernel 7.3.8-0-lts) with dwm, which I start with <code>startx</code> from a TTY. The TrackPoint sits in the middle of the keyboard, so with it working well my hands could stay on the laptop all day.</p>
+<p>It wasn&#8217;t working well. A light push barely moved the cursor, and pushing a little harder sent it flying past whatever I was aiming at.</p>
+<h2 id="0x02.-which-stick-is-this"><span class="hex">0x02.</span> WHICH STICK IS THIS</h2>
+<p>Most TrackPoint guides for Linux tell you to write a number into a <code>sensitivity</code> file under <code>&#47;sys&#47;bus&#47;serio&#47;devices&#47;</code>. Before trying that, I checked what I actually have:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> doas apk add xinput
+<span class="p">x13 ~ $</span> xinput list | grep -i trackpoint
+⎜   ↳ ETPS/2 Elantech TrackPoint                id=16   [slave  pointer  (2)]
+<span class="p">x13 ~ $</span> ls /sys/bus/serio/devices/serio*/ | grep -E 'sensitivity|speed'
+<span class="p">x13 ~ $</span></div></div>
+<p><code>xinput</code> lists the input devices X knows about, and it gave me the stick&#8217;s name and ID. The <code>ls</code> printed nothing, so there is no <code>sensitivity</code> or <code>speed</code> file to write to.</p>
+<p>The name is the clue. Sticks that go through the kernel&#8217;s TrackPoint driver show up as <code>TPPS&#47;2 ...</code>, and that driver is the one that can create those files. Mine is <code>ETPS&#47;2 Elantech TrackPoint</code>. Some Elantech touchpads have a TrackPoint attached that sends its own packets, and the Elantech touchpad driver reports it (<a href="https://www.kernel.org/doc/html/v6.4/input/devices/elantech.html">kernel docs</a>). That driver has no sensitivity knob for the stick, so I skipped the sysfs step and went one layer up, to libinput.</p>
+<h2 id="0x03.-range-a-libinput-quirk"><span class="hex">0x03.</span> RANGE: A LIBINPUT QUIRK</h2>
+<p>libinput has two knobs that matter here. The first is a multiplier that scales the raw movement coming out of the stick before any acceleration is applied. It isn&#8217;t an ordinary setting. The libinput docs call it a device quirk, set once per laptop model, and they warn that it applies to everyone with the same model (<a href="https://wayland.freedesktop.org/libinput/doc/latest/trackpoint-configuration.html">libinput docs</a>). For my own laptop, a local override in <code>&#47;etc&#47;libinput&#47;local-overrides.quirks</code> is fine:</p>
+<pre><code>[TrackPoint Override]
+MatchUdevType=pointingstick
+MatchName=*TrackPoint*
+AttrTrackpointMultiplier=1.75
+</code></pre>
+<p><code>MatchUdevType=pointingstick</code> limits it to pointing sticks, and <code>MatchName</code> catches <code>ETPS&#47;2 Elantech TrackPoint</code>. The quirk only loads when X starts, so I left dwm and ran <code>startx</code> again.</p>
+<p>The stick felt different straight away. I didn&#8217;t confirm it with <code>libinput quirks list</code>, though, because that command isn&#8217;t on my system:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> libinput quirks list
+-sh: libinput: not found</div></div>
+<p>So the only evidence I have that the quirk loaded is how the stick feels.</p>
+<h2 id="0x04.-feel-accel-speed"><span class="hex">0x04.</span> FEEL: ACCEL SPEED</h2>
+<p>The second knob is the acceleration speed, a value from -1 to 1. X lets you change it live, which makes it easy to try values:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> xinput set-prop 16 "libinput Accel Speed" 0.3</div></div>
+<p><code>16</code> is the ID from <code>xinput list</code>. I tried 0.3, 0.6, 0.2 and 0.5, and each one was either still too fast or just didn&#8217;t sit right. 0.1 is where I stopped. Part of that is my own hand: I&#8217;m still learning how much pressure the stick wants, so I picked the value that lets me retrain my finger.</p>
+<p><code>xinput set-prop</code> only lasts until X restarts. To keep it, I put the same settings in <code>&#47;etc&#47;X11&#47;xorg.conf.d&#47;40-trackpoint.conf</code>:</p>
+<pre><code>Section "InputClass"
+    Identifier   "TrackPoint"
+    MatchProduct "TrackPoint"
+    MatchDriver  "libinput"
+    Option "AccelProfile" "adaptive"
+    Option "AccelSpeed"   "0.1"
+    Option "ScrollMethod" "button"
+    Option "ScrollButton" "2"
+EndSection
+</code></pre>
+<p><code>MatchProduct</code> matches part of the device name, so <code>TrackPoint</code> is enough. <code>adaptive</code> keeps libinput&#8217;s usual acceleration curve. The two scroll lines let me hold the middle button and push the stick to scroll.</p>
+<p>After another <code>startx</code>, I checked that X picked it up:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> xinput list-props "ETPS/2 Elantech TrackPoint" | grep -E 'Accel Speed \(|Profile Enabled \(|Scroll Method Enabled \('
+        libinput Scroll Method Enabled (328):   0, 0, 1
+        libinput Accel Speed (336):     0.100000
+        libinput Accel Profile Enabled (339):   1, 0, 0</div></div>
+<p>Accel speed reads 0.1. In <code>Accel Profile Enabled</code> the first slot is adaptive, and in <code>Scroll Method Enabled</code> the third slot is middle-button scrolling.</p>
+<h2 id="0x05.-keeping-it"><span class="hex">0x05.</span> KEEPING IT</h2>
+<p>Both files live under <code>&#47;etc</code>, outside my home directory. My dotfiles <code>install.sh</code> only writes to <code>$HOME</code> and never asks for a password, and I want it to stay that way, because a dotfiles script that asks for root looks suspicious, and fairly so. The two files now sit in an <code>etc&#47;</code> folder in <a href="https://github.com/faustzero1/dotfiles">my dotfiles repo</a> that mirrors <code>&#47;etc</code>, and the README says to copy them by hand with <code>doas</code>.</p>
+<p>I&#8217;m keeping the touchpad on for now. The TrackPoint buttons on this keyboard are flaky: if I hold one and let go, the press can stay stuck for a few seconds. Once I replace the keyboard, the touchpad goes off. Before you do that on an Elantech laptop, note that the kernel docs say turning off the touchpad in Xorg also turns off the buttons tied to it, so test your buttons right after.</p>
+<h2 id="0x06.-references"><span class="hex">0x06.</span> REFERENCES</h2>
+<ul>
+<li><a href="https://wayland.freedesktop.org/libinput/doc/latest/trackpoint-configuration.html">Trackpoint configuration, libinput documentation</a></li>
+<li><a href="https://www.kernel.org/doc/html/v6.4/input/devices/elantech.html">Elantech Touchpad Driver, Linux kernel documentation</a></li>
+<li><a href="https://github.com/faustzero1/dotfiles">faustzero1&#47;dotfiles</a></li>
+</ul>
+<p>Keep Moving Forward.</p>
+<p class="back"><a href="../POST.html">&lt;&lt; RETURN TO LOGS</a></p>
+</article></div>
+</main>
+<hr class="fz-rule">
+<footer class="sig">
+<p>All posts on this website are licensed with:<br>
+Attribution-NonCommercial-ShareAlike 4.0 International <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">(CC-BY-NC-SA-4.0)</a></p>
+<p>This website can be accessed with a browser that has JavaScript Disabled.<br>
+This website can be accessed with a browser that using LibreJS add-on.<br>
+This website can be accessed via Tor Browser and still loads in a second, without any CDN / JavaScript Traps problem.</p>
+<p>If you are using "SmartPhone" or any devices that has Vertical Screen, it just works. Flip it to horizontal for the tactical two-thumb view (make sure you enable Automatic horizontal screen on your phone settings)</p>
+<p>To run this page offline, simply save the page as html | <kbd>CTRL + S</kbd> in most browser.<br>
+To run this whole website offline, simply clone the <a href="https://codeberg.org/faustzero1/pages">repo</a> on your local machine.</p>
+<div class="lockup"><img src="../img/lockup-rocky.svg" alt="Mountain ridge with one red flank"><p class="wm">FAUSTZERO.ONE</p><p class="mt">Keep Moving Forward.</p></div>
+</footer>
+</div>
+</body>
+</html>
