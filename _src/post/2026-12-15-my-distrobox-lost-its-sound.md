@@ -1,7 +1,7 @@
 # [Linux] My distrobox lost its sound
 
 ```
-Date-published: 2026-12-15
+Date-published: 2026-12-15 22:11
 Tags: #Linux
 ```
 

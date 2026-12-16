@@ -1,7 +1,7 @@
 # [Linux] One passphrase per session: ssh-agent for git without systemd
 
 ```
-Date-published: 2026-12-15
+Date-published: 2026-12-15 23:13
 Tags: #Linux
 ```
 

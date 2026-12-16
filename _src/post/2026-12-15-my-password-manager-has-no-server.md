@@ -1,7 +1,7 @@
 # [Security] My password manager has no server
 
 ```
-Date-published: 2026-12-15
+Date-published: 2026-12-15 12:30
 Tags: #Security
 ```
 

@@ -16,18 +16,21 @@ SRC=_src
 SITE_URL=${SITE_URL:-https://faustzero.one}
 SITE_TITLE='FaustZero.One'
 AUTHOR='Fauzi Ramadaniza'
+SITE_DESC='Fauzi Ramadaniza (faustzero1), junior Cloud & DevOps engineer on Alpine Linux. Logs on Linux, cloud, security and the rebuild.'
+TAB=$(printf '\t')
 
 die() { printf 'fzg: %s\n' "$*" >&2; exit 1; }
 
 # html-escape stdin
 esc() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's/"/\&quot;/g'; }
 
-# meta FILE -> "date<TAB>category<TAB>title"
+# meta FILE -> "date<TAB>category<TAB>title<TAB>time"
 # Reads your 2022 format: "# [Note] Title" on line 1, then "Date-published:" (or "Date:") and "Tags:".
+# "Date-published: 2026-12-15 22:11" sets the time used to order posts of the same day (default 00:00).
 meta() {
 	awk -v f="$1" '
 	NR == 1 && /^# / { t = substr($0, 3) }
-	/^Date(-published)?:/ && d == "" { d = $2; d = substr(d, 1, 10) }
+	/^Date(-published)?:/ && d == "" { d = $2; d = substr(d, 1, 10); tm = $3 }
 	/^Tags:/ && g == "" { g = $2; sub(/^#/, "", g) }
 	END {
 		if (d == "") {
@@ -40,14 +43,43 @@ meta() {
 		sub(/[ \t]+$/, "", t)
 		if (t == "") t = "Untitled"
 		if (d == "") d = "0000-00-00"
-		printf "%s\t%s\t%s\n", d, c, t
+		if (tm !~ /^[0-9][0-9]:[0-9][0-9]$/) tm = "00:00"
+		printf "%s\t%s\t%s\t%s\n", d, c, t, tm
 	}' "$1"
 }
 
-# page TITLE ROOT CURRENT BODYFILE OUTFILE: wrap a body in the header and footer
+# desc FILE -> one plain-text line for <meta name="description">: the TL;DR blockquote,
+# else the first paragraph after "---". Markdown stripped, cut at a word near 155 chars.
+desc() {
+	awk '
+	function clean(s,   l) {
+		gsub(/\*\*TL;DR:\*\*/, "", s); gsub(/\*\*|`/, "", s)
+		while (match(s, /\[[^]]*\]\([^)]*\)/)) {
+			l = substr(s, RSTART + 1, RLENGTH - 1); sub(/\]\(.*$/, "", l)
+			s = substr(s, 1, RSTART - 1) l substr(s, RSTART + RLENGTH)
+		}
+		gsub(/<[^>]*>/, "", s); gsub(/[ \t]+/, " ", s); sub(/^ /, "", s); sub(/ $/, "", s)
+		return s
+	}
+	/^```/ { code = !code; next }
+	code { next }
+	/^> \*\*TL;DR/ { tl = 1 }
+	tl { if (/^>/) { l = $0; sub(/^> ?/, "", l); out = out " " l; next } else exit }
+	/^---$/ { body = 1; next }
+	body && !para && /^[A-Za-z]/ { para = 1 }
+	para { if ($0 == "") exit; fb = fb " " $0 }
+	END {
+		s = clean(out != "" ? out : fb)
+		if (length(s) > 155) { s = substr(s, 1, 156); sub(/ [^ ]*$/, "", s); s = s "..." }
+		print s
+	}' "$1"
+}
+
+# page TITLE ROOT CURRENT BODYFILE OUTFILE DESC URL: wrap a body in the header and footer
 page() {
 	_t=$(printf '%s' "$1" | esc | sed 's/[&|\\]/\\&/g')
-	sed -e "s|@TITLE@|$_t|g" -e "s|@ROOT@|$2|g" \
+	_d=$(printf '%s' "$6" | esc | sed 's/[&|\\]/\\&/g')
+	sed -e "s|@TITLE@|$_t|g" -e "s|@DESC@|$_d|g" -e "s|@URL@|$7|g" -e "s|@ROOT@|$2|g" \
 		-e "s|data-p=\"$3\"|aria-current=\"page\"|" -e 's| data-p="[^"]*"||g' \
 		"$SRC/_header.html" > "$5"
 	cat "$4" >> "$5"
@@ -69,22 +101,24 @@ build() {
 		b=${f##*/}; b=${b%.md}
 		case $b in WIP-*|_*) continue ;; esac
 		m=$(meta "$f")
-		d=$(printf '%s' "$m" | cut -f1); c=$(printf '%s' "$m" | cut -f2); t=$(printf '%s' "$m" | cut -f3)
-		printf '%s\t%s\t%s\t%s\n' "$d" "$b" "$c" "$t" >> "$tmp/index.tsv"
+		d=$(printf '%s' "$m" | cut -f1); c=$(printf '%s' "$m" | cut -f2); t=$(printf '%s' "$m" | cut -f3); tm=$(printf '%s' "$m" | cut -f4)
+		printf '%s\t%s\t%s\t%s\t%s %s\n' "$d" "$b" "$c" "$t" "$d" "$tm" >> "$tmp/index.tsv"
 		{
 			printf '<div class="wrap"><article class="read">\n'
 			case $d in 20[01][0-9]-*|202[0-5]-*)
 				printf '<p class="archived">// archived from fz1.space, written %s. kept as-is.</p>\n' "$d" ;;
 			esac
 			lowdown -thtml --html-no-skiphtml --html-no-escapehtml "$f" |
-				sed 's|<h2\([^>]*\)>\(0x[0-9A-Fa-f]*\.\)|<h2\1><span class="hex">\2</span>|'
+				sed -e 's|<h2\([^>]*\)>\(0x[0-9A-Fa-f]*\.\)|<h2\1><span class="hex">\2</span>|' \
+					-e 's|\(Date-published: [0-9-]*\) [0-9][0-9]:[0-9][0-9]|\1|'
 			printf '<p class="back"><a href="../POST.html">&lt;&lt; RETURN TO LOGS</a></p>\n</article></div>\n'
 		} > "$tmp/body"
-		page "$t | Fauzi Ramadaniza" "../" POST "$tmp/body" "post/$b.html"
+		ds=$(desc "$f"); [ -n "$ds" ] || ds=$SITE_DESC
+		page "$t | Fauzi Ramadaniza" "../" POST "$tmp/body" "post/$b.html" "$ds" "$SITE_URL/post/$b.html"
 		n=$((n + 1))
 	done
 
-	sort -r "$tmp/index.tsv" > "$tmp/sorted"
+	sort -t "$TAB" -k5,5r -k2,2r "$tmp/index.tsv" > "$tmp/sorted"
 	row='{ printf "<li><time datetime=\"%s\">%s</time><a href=\"post/%s.html\">%s</a><span class=\"cat\">%s</span></li>\n", $1, $1, $2, e($4), e($3) }'
 	fns='function e(s) { gsub(/&/, "\\&amp;", s); gsub(/</, "\\&lt;", s); gsub(/>/, "\\&gt;", s); return s }'
 	awk -F'\t' "$fns"' { y = substr($1, 1, 4); if (y != py) { if (py != "") print "</ul>"; print "<h2 class=\"yr\"><span class=\"hex\">" y "</span></h2>"; print "<ul class=\"logs\">"; py = y } }'"$row"' END { if (py != "") print "</ul>" }' "$tmp/sorted" > "$tmp/all"
@@ -95,7 +129,8 @@ build() {
 		case $b in _*) continue ;; esac
 		t=$(sed -n '1s/^<!-- title: \(.*\) -->$/\1/p' "$p"); [ -n "$t" ] || t=$b
 		sed '1{/^<!-- title: /d;}' "$p" | inject POSTS "$tmp/all" | inject LATEST "$tmp/latest" > "$tmp/body"
-		page "$t" "" "$b" "$tmp/body" "$b.html"
+		case $b in index) u="$SITE_URL/" ;; *) u="$SITE_URL/$b.html" ;; esac
+		page "$t" "" "$b" "$tmp/body" "$b.html" "$SITE_DESC" "$u"
 	done
 
 	# Atom feed, newest 20
@@ -121,7 +156,7 @@ build() {
 
 new() {
 	[ $# -ge 1 ] || die 'usage: fzg new "Title" [Tag]'
-	t=$1; tag=${2:-Log}; d=$(date +%Y-%m-%d)
+	t=$1; tag=${2:-Log}; d=$(date +%Y-%m-%d); hm=$(date +%H:%M)
 	slug=$(printf '%s' "$t" | tr 'A-Z' 'a-z' | sed -e 's/[^a-z0-9][^a-z0-9]*/-/g' -e 's/^-//' -e 's/-$//')
 	f="$SRC/post/$d-$slug.md"
 	[ -e "$f" ] && die "already exists: $f"
@@ -130,7 +165,7 @@ new() {
 # [$tag] $t
 
 \`\`\`
-Date-published: $d
+Date-published: $d $hm
 Tags: #$tag
 \`\`\`
 
