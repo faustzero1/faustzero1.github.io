@@ -3,15 +3,19 @@
 <p class="fz-cm">What is being built, in the open. Status words are honest.</p>
 <ul class="fz-boot">
 <li><span class="fz-boot-name">Starting workout</span><span>[ <span class="s-ok">ok</span> ]</span></li>
+<li><span class="fz-boot-name">Starting dotfiles</span><span>[ <span class="s-ok">ok</span> ]</span></li>
 <li><span class="fz-boot-name">Starting faustzero.one</span><span>[ <span class="s-ok">ok</span> ]</span></li>
 <li><span class="fz-boot-name">Starting cloud-resume-challenge</span><span>[ <span class="s-run">building</span> ]</span></li>
 </ul>
 <section class="proj" id="workout"><h3><span class="fz-st">0x01.</span> WORKOUT</h3><p class="st">[ <span class="s-ok">ok</span> ]</p>
 <p>A workout log that lives in your browser. One HTML file, no account, no server. Logs stay on your device, and it works offline once added to your home screen. Two starter programs come with it: FIELD for rings, a backpack and bands, and GYM for barbell and machines.</p>
 <p class="stack">&gt; HTML | vanilla JS | localStorage | PWA | AGPL-3.0</p><p><a href="https://workout.faustzero.one">./open</a> &middot; <a href="https://github.com/faustzero1/workout">./source</a></p></section>
-<section class="proj" id="site"><h3><span class="fz-st">0x02.</span> FAUSTZERO.ONE</h3><p class="st">[ <span class="s-ok">ok</span> ]</p>
+<section class="proj" id="dotfiles"><h3><span class="fz-st">0x02.</span> DOTFILES</h3><p class="st">[ <span class="s-ok">ok</span> ]</p>
+<p>My daily driver desktop in one repo: Alpine Linux with dwm, st, tmux, Neovim and busybox ash. Black background, red only where focus is. The install script copies the files into $HOME, or symlinks them with -l, and moves anything it replaces to .bak first. It never touches /etc, so it never asks for root.</p>
+<p class="stack">&gt; POSIX sh | dwm | st | slstatus | dmenu | tmux | Neovim | no systemd</p><p><a href="https://github.com/faustzero1/dotfiles">./source</a> <br> <a href="https://github.com/faustzero1/dwm">./dwm-fork</a> &middot; <a href="https://github.com/faustzero1/st">./st-fork</a> &middot; <a href="https://github.com/faustzero1/slstatus">./slstatus-fork</a> &middot; <a href="https://github.com/faustzero1/dmenu">./dmenu-fork</a></p></section>
+<section class="proj" id="site"><h3><span class="fz-st">0x03.</span> FAUSTZERO.ONE</h3><p class="st">[ <span class="s-ok">ok</span> ]</p>
 <p>This site. Markdown in, plain HTML out, built by fzg: a POSIX sh generator in the spirit of ssg.</p>
 <p class="stack">&gt; POSIX sh | lowdown | GitHub Pages, mirrored on Codeberg</p><p><a href="https://codeberg.org/faustzero1/pages">./source</a></p></section>
-<section class="proj" id="crc"><h3><span class="fz-st">0x03.</span> CLOUD RESUME CHALLENGE</h3><p class="st">[ <span class="s-run">building</span> ]</p>
+<section class="proj" id="crc"><h3><span class="fz-st">0x04.</span> CLOUD RESUME CHALLENGE</h3><p class="st">[ <span class="s-run">building</span> ]</p>
 <p>The main quest: a resume site on AWS, provisioned with Terraform and shipped through GitHub Actions. Every piece is code I can explain in an interview.</p>
 <p class="stack">&gt; AWS | Terraform | GitHub Actions</p><p class="fz-cm">// source: coming soon</p></section>
