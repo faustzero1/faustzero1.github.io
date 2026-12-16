@@ -124,8 +124,8 @@ article p{margin:0 0 var(--space-2);line-height:1.55}
 article pre{background:var(--raised);border-left:var(--border-rail) solid var(--dim);padding:.8rem 1rem;overflow-x:auto;font:400 14px/1.5 var(--font-term);margin:0 0 var(--space-2)}
 article code{font:700 .92em var(--font-term)}article pre code{font-weight:400}
 article blockquote{margin:0 0 var(--space-2);padding-left:var(--space-2);border-left:var(--border-hair) solid var(--dim)}
-article table{border-collapse:collapse;display:block;overflow-x:auto;margin:0 0 var(--space-2)}
-article th,article td{border:var(--border-hair) solid var(--rule);padding:.35rem .6rem;text-align:left}
+main table{border-collapse:collapse;display:block;overflow-x:auto;margin:0 0 var(--space-2)}
+main th,main td{border:var(--border-hair) solid var(--rule);padding:.35rem .6rem;text-align:left}
 article hr{border:0;border-top:var(--border-hair) solid var(--dim);opacity:var(--opacity-rule);margin:var(--space-4) 0}
 article img{max-width:100%}
 article .back{margin-top:var(--space-4)}
