@@ -6,10 +6,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fix distrobox no sound on Alpine Linux: pactl connection refused | Fauzi Ramadaniza</title>
-<meta name="description" content="My laptop runs Alpine Linux, which ships musl instead of glibc. Most AppImages are built against glibc and won't start on Alpine as they are. Mine run...">
+<meta name="description" content="Inside my archbox distrobox on Alpine Linux, pactl info failed with Connection refused. Rootless podman's pause process kept a mount namespace from before...">
 <link rel="canonical" href="https://faustzero.one/post/2026-12-15-distrobox-no-sound-alpine-linux.html">
 <meta property="og:title" content="Fix distrobox no sound on Alpine Linux: pactl connection refused | Fauzi Ramadaniza">
-<meta property="og:description" content="My laptop runs Alpine Linux, which ships musl instead of glibc. Most AppImages are built against glibc and won't start on Alpine as they are. Mine run...">
+<meta property="og:description" content="Inside my archbox distrobox on Alpine Linux, pactl info failed with Connection refused. Rootless podman's pause process kept a mount namespace from before...">
 <meta property="og:url" content="https://faustzero.one/post/2026-12-15-distrobox-no-sound-alpine-linux.html">
 <meta property="og:image" content="https://faustzero.one/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -33,9 +33,13 @@
 <div class="wrap"><article class="read">
 <h1 id="linux-fix-distrobox-no-sound-on-alpine-linux-pactl-connection-refused">[Linux] Fix distrobox no sound on Alpine Linux: pactl connection refused</h1>
 <pre><code>Date-published: 2026-12-15
+Date-updated: 2026-12-17
 Tags: #Linux
 </code></pre>
 <hr/>
+<blockquote>
+<p><strong>TL;DR:</strong> Inside my archbox distrobox on Alpine Linux, <code>pactl info</code> failed with <code>Connection refused</code>. Rootless podman&#8217;s pause process kept a mount namespace from before <code>&#47;run&#47;user&#47;1000</code> got its tmpfs, so the box saw an empty directory. <code>podman system migrate</code> resets it. If migrate then fails with <code>newuidmap: write to uid_map failed</code>, look for duplicate lines in <code>&#47;etc&#47;subuid</code> and <code>&#47;etc&#47;subgid</code>.</p>
+</blockquote>
 <h2 id="0x01.-symptom"><span class="hex">0x01.</span> SYMPTOM</h2>
 <p>My laptop runs Alpine Linux, which ships musl instead of glibc. Most AppImages are built against glibc and won&#8217;t start on Alpine as they are. Mine run inside <code>archbox</code>, an Arch Linux container I run with distrobox on rootless podman, and their windows still open in my dwm session like any other app.</p>
 <p>Tonight a GUI AppImage refused to open inside archbox. Its log included <code>Invalid MIT-MAGIC-COOKIE-1 key</code> and <code>Missing X server or $DISPLAY</code>. Once I got it open, it had no sound. Two separate problems: the first took five minutes, the second took most of the evening.</p>
@@ -124,6 +128,37 @@ distrobox enter archbox
 <p>Here is Metrolist, a free and open source YouTube Music client (<a href="https://metrolist.cc">metrolist.cc</a>), running from archbox in my dwm session with sound:</p>
 <p><img src="../img/2026-12-15-distrobox/metrolist.webp" alt="Metrolist home screen running inside archbox on Alpine, with the dwm status bar on top showing the track that is playing" width="1280" height="720" loading="lazy" style="height:auto;border:1px solid #333"></p>
 <p>The command exists for other jobs: applying changes to <code>&#47;etc&#47;subuid</code>, or moving containers to a new OCI runtime. Resetting the namespace is a side effect, and the side effect was what I needed. It also stops every other box. My <code>webbox</code> went down with archbox and I started it again.</p>
+<h3 id="update-2026-12-16-migrate-broke-podman">UPDATE (2026-12-16): migrate broke podman</h3>
+<p>A day later the sound was gone again, so I ran the same fix. This time podman itself fell over:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> podman system migrate
+stopped f26ae77c0fd6409cbf6d53a0db0e0d4092e68c825bccc209da3766d4b421854e
+WARN[0010] StopSignal SIGTERM failed to stop container webbox in 10 seconds, resorting to SIGKILL
+stopped df9d7ccbc7042348234d78d9de36cab01c5ece5e84816bf4663a8d2bdb9f4e5f
+<span class="p">x13 ~ $</span> distrobox enter archbox
+ERRO[0000] running `/usr/bin/newuidmap 2555 0 1000 1 1 100000 65536 65537 100000 65536`: newuidmap: write to uid_map failed: Invalid argument
+Error: fatal error, invalid internal status, unable to create a new pause process: cannot set up namespace using "/usr/bin/newuidmap": exit status 1. Try running "/usr/bin/podman system migrate" and if that doesn't work reboot to recover
+Create it now, out of image registry.fedoraproject.org/fedora-toolbox:latest? [Y/n]:</div></div>
+<p>Answer <code>n</code> to that last question. Archbox still exists. Distrobox only asks because podman couldn&#8217;t start, so it thinks the box is gone.</p>
+<p>The <code>newuidmap</code> arguments come in groups of three: container ID, host ID, count. The first group maps root in the box to my user (1000 to 1000, count 1). The other two both map to host IDs 100000 and up, 65536 of them each. Two ranges over the same host IDs is an overlap, and the kernel refuses it with <code>Invalid argument</code>.</p>
+<p>Podman builds those ranges from <code>&#47;etc&#47;subuid</code> and <code>&#47;etc&#47;subgid</code>, and each file should have one line for my user. Mine had two each:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> cat /etc/subuid /etc/subgid
+fz1:100000:65536
+fz1:100000:65536
+fz1:100000:65536
+fz1:100000:6553</div></div>
+<p>The last line is also one digit short: <code>6553</code>.</p>
+<p>My shell history showed who did it. Me:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> grep -n -E 'subuid|subgid|usermod' ~/.ash_history ~/.*_history 2&gt;/dev/null
+/home/fz1/.ash_history:3028:echo "$USER:100000:65536" | doas tee -a /etc/subuid /etc/subgid
+<span class="c"># the rest of the matches are from this debugging session</span></div></div>
+<p><code>tee -a</code> appends, so running a setup step like that on a system that already has the line gives you a second one. It stayed hidden because the old pause process had read the files before the extra lines landed. <code>podman system migrate</code> killed that process, and the new one read the broken files.</p>
+<p>The fix is one line per file, then migrate again:</p>
+<pre><code>doas sh -c &#39;echo fz1:100000:65536 &#62; &#47;etc&#47;subuid; echo fz1:100000:65536 &#62; &#47;etc&#47;subgid&#39;
+grep -c . &#47;etc&#47;subuid &#47;etc&#47;subgid
+podman system migrate
+distrobox enter archbox
+</code></pre>
+<p>The <code>grep -c</code> should print 1 for each file. After that, archbox started and <code>pactl info</code> connected again.</p>
 <h2 id="0x06.-will-it-come-back"><span class="hex">0x06.</span> WILL IT COME BACK</h2>
 <table>
 <thead>
@@ -145,11 +180,25 @@ distrobox enter archbox
 <td>Reboot</td>
 <td>Only if podman runs before the tmpfs lands on <code>&#47;run&#47;user&#47;1000</code></td>
 </tr>
+<tr>
+<td>Log out of every session and log back in</td>
+<td>Probably yes, see below</td>
+</tr>
+<tr>
+<td><code>migrate</code> fails with <code>newuidmap ... Invalid argument</code></td>
+<td>Fix <code>&#47;etc&#47;subuid</code> and <code>&#47;etc&#47;subgid</code> first, then run it</td>
+</tr>
 </tbody>
 </table>
-<p>Something on my system mounts that tmpfs after boot, and I haven&#8217;t tracked down which service yet. If a box autostarts, or I run <code>distrobox</code> from a TTY before that happens, I&#8217;m back here. If it starts happening on every boot, I&#8217;ll find what launches podman early and move it later.</p>
-<h2 id="0x07.-note-to-self"><span class="hex">0x07.</span> NOTE TO SELF</h2>
-<p>Two symptoms, two causes, and the only file I changed was <code>.xinitrc</code>. The evening went to workarounds I tried before I knew the cause. Next time a container disagrees with the host about a path, compare inode and owner from both sides before touching any config.</p>
+<p>The second time, on the 16th, I didn&#8217;t reboot. I only left dwm and my shell, and the sound died anyway.</p>
+<p>elogind runs on this laptop. According to the <code>pam_elogind</code> man page, it creates <code>&#47;run&#47;user&#47;$UID</code> (or mounts it as a fresh tmpfs) when a user logs in for the first time, and removes it when that user&#8217;s last session ends. If that is what happens here, a full logout gives the host a new tmpfs while podman keeps its old view, and the box loses sound again. I haven&#8217;t confirmed that elogind is the one mounting it, though. My <code>&#47;etc&#47;pam.d</code> has no <code>pam_elogind</code> line, so this is still a guess I need to test.</p>
+<p>If you get <code>Permission denied</code> on <code>&#47;run&#47;user&#47;1000</code> inside a distrobox, compare the inode of that path from the host and from the box before you change anything. That one check would have saved me most of the first evening.</p>
+<h2 id="0x07.-references"><span class="hex">0x07.</span> REFERENCES</h2>
+<ul>
+<li><a href="https://docs.podman.io/en/latest/markdown/podman-system-migrate.1.html">podman-system-migrate(1)</a></li>
+<li><a href="https://manpages.debian.org/unstable/libpam-elogind/pam_elogind.8.en.html">pam_elogind(8)</a></li>
+<li><a href="https://metrolist.cc">Metrolist</a></li>
+</ul>
 <p>Keep Moving Forward.</p>
 <p class="back"><a href="../POST.html">&lt;&lt; RETURN TO LOGS</a></p>
 </article></div>

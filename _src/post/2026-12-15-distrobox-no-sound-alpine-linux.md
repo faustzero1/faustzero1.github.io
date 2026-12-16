@@ -2,10 +2,13 @@
 
 ```
 Date-published: 2026-12-15 22:11
+Date-updated: 2026-12-17
 Tags: #Linux
 ```
 
 ---
+
+> **TL;DR:** Inside my archbox distrobox on Alpine Linux, `pactl info` failed with `Connection refused`. Rootless podman's pause process kept a mount namespace from before `/run/user/1000` got its tmpfs, so the box saw an empty directory. `podman system migrate` resets it. If migrate then fails with `newuidmap: write to uid_map failed`, look for duplicate lines in `/etc/subuid` and `/etc/subgid`.
 
 ## 0x01. SYMPTOM
 
@@ -115,6 +118,52 @@ Here is Metrolist, a free and open source YouTube Music client ([metrolist.cc](h
 
 The command exists for other jobs: applying changes to `/etc/subuid`, or moving containers to a new OCI runtime. Resetting the namespace is a side effect, and the side effect was what I needed. It also stops every other box. My `webbox` went down with archbox and I started it again.
 
+### UPDATE (2026-12-16): migrate broke podman
+
+A day later the sound was gone again, so I ran the same fix. This time podman itself fell over:
+
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> podman system migrate
+stopped f26ae77c0fd6409cbf6d53a0db0e0d4092e68c825bccc209da3766d4b421854e
+WARN[0010] StopSignal SIGTERM failed to stop container webbox in 10 seconds, resorting to SIGKILL
+stopped df9d7ccbc7042348234d78d9de36cab01c5ece5e84816bf4663a8d2bdb9f4e5f
+<span class="p">x13 ~ $</span> distrobox enter archbox
+ERRO[0000] running `/usr/bin/newuidmap 2555 0 1000 1 1 100000 65536 65537 100000 65536`: newuidmap: write to uid_map failed: Invalid argument
+Error: fatal error, invalid internal status, unable to create a new pause process: cannot set up namespace using "/usr/bin/newuidmap": exit status 1. Try running "/usr/bin/podman system migrate" and if that doesn't work reboot to recover
+Create it now, out of image registry.fedoraproject.org/fedora-toolbox:latest? [Y/n]:</div></div>
+
+Answer `n` to that last question. Archbox still exists. Distrobox only asks because podman couldn't start, so it thinks the box is gone.
+
+The `newuidmap` arguments come in groups of three: container ID, host ID, count. The first group maps root in the box to my user (1000 to 1000, count 1). The other two both map to host IDs 100000 and up, 65536 of them each. Two ranges over the same host IDs is an overlap, and the kernel refuses it with `Invalid argument`.
+
+Podman builds those ranges from `/etc/subuid` and `/etc/subgid`, and each file should have one line for my user. Mine had two each:
+
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> cat /etc/subuid /etc/subgid
+fz1:100000:65536
+fz1:100000:65536
+fz1:100000:65536
+fz1:100000:6553</div></div>
+
+The last line is also one digit short: `6553`.
+
+My shell history showed who did it. Me:
+
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> grep -n -E 'subuid|subgid|usermod' ~/.ash_history ~/.*_history 2&gt;/dev/null
+/home/fz1/.ash_history:3028:echo "$USER:100000:65536" | doas tee -a /etc/subuid /etc/subgid
+<span class="c"># the rest of the matches are from this debugging session</span></div></div>
+
+`tee -a` appends, so running a setup step like that on a system that already has the line gives you a second one. It stayed hidden because the old pause process had read the files before the extra lines landed. `podman system migrate` killed that process, and the new one read the broken files.
+
+The fix is one line per file, then migrate again:
+
+```
+doas sh -c 'echo fz1:100000:65536 > /etc/subuid; echo fz1:100000:65536 > /etc/subgid'
+grep -c . /etc/subuid /etc/subgid
+podman system migrate
+distrobox enter archbox
+```
+
+The `grep -c` should print 1 for each file. After that, archbox started and `pactl info` connected again.
+
 ## 0x06. WILL IT COME BACK
 
 | Event | Run `podman system migrate` again? |
@@ -122,11 +171,19 @@ The command exists for other jobs: applying changes to `/etc/subuid`, or moving 
 | `apk upgrade` | No |
 | Hostname change | No. That only broke X11, already fixed |
 | Reboot | Only if podman runs before the tmpfs lands on `/run/user/1000` |
+| Log out of every session and log back in | Probably yes, see below |
+| `migrate` fails with `newuidmap ... Invalid argument` | Fix `/etc/subuid` and `/etc/subgid` first, then run it |
 
-Something on my system mounts that tmpfs after boot, and I haven't tracked down which service yet. If a box autostarts, or I run `distrobox` from a TTY before that happens, I'm back here. If it starts happening on every boot, I'll find what launches podman early and move it later.
+The second time, on the 16th, I didn't reboot. I only left dwm and my shell, and the sound died anyway.
 
-## 0x07. NOTE TO SELF
+elogind runs on this laptop. According to the `pam_elogind` man page, it creates `/run/user/$UID` (or mounts it as a fresh tmpfs) when a user logs in for the first time, and removes it when that user's last session ends. If that is what happens here, a full logout gives the host a new tmpfs while podman keeps its old view, and the box loses sound again. I haven't confirmed that elogind is the one mounting it, though. My `/etc/pam.d` has no `pam_elogind` line, so this is still a guess I need to test.
 
-Two symptoms, two causes, and the only file I changed was `.xinitrc`. The evening went to workarounds I tried before I knew the cause. Next time a container disagrees with the host about a path, compare inode and owner from both sides before touching any config.
+If you get `Permission denied` on `/run/user/1000` inside a distrobox, compare the inode of that path from the host and from the box before you change anything. That one check would have saved me most of the first evening.
+
+## 0x07. REFERENCES
+
+- [podman-system-migrate(1)](https://docs.podman.io/en/latest/markdown/podman-system-migrate.1.html)
+- [pam_elogind(8)](https://manpages.debian.org/unstable/libpam-elogind/pam_elogind.8.en.html)
+- [Metrolist](https://metrolist.cc)
 
 Keep Moving Forward.
