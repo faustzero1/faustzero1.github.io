@@ -4,6 +4,8 @@
 # (_header.html + content + _footer.html), plus the post index, Atom feed and sitemap.
 #
 #   fzg new "Title" [Tag]   start a post (opens $EDITOR)
+#   fzg new --void YYYY-MM-DD "Title" [Tag]
+#                           a void years post: dated when it happened, Date-written = today
 #   fzg seed "idea"         drop a one-line idea into _src/seeds.md
 #   fzg build               render everything into the repo root
 #   fzg serve               build, then preview on http://127.0.0.1:8000 (PORT=8080 to change)
@@ -27,6 +29,7 @@ esc() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's/"/\&quot;/
 # meta FILE -> "date<TAB>category<TAB>title<TAB>time"
 # Reads your 2022 format: "# [Note] Title" on line 1, then "Date-published:" (or "Date:") and "Tags:".
 # "Date-published: 2026-12-15 22:11" sets the time used to order posts of the same day (default 00:00).
+# "Date-written: YYYY-MM-DD" marks a void years post: listed by Date-published, kept out of latest and the feed.
 meta() {
 	awk -v f="$1" '
 	NR == 1 && /^# / { t = substr($0, 3) }
@@ -152,11 +155,13 @@ build() {
 		case $b in WIP-*|_*) continue ;; esac
 		m=$(meta "$f")
 		d=$(printf '%s' "$m" | cut -f1); c=$(printf '%s' "$m" | cut -f2); t=$(printf '%s' "$m" | cut -f3); tm=$(printf '%s' "$m" | cut -f4)
-		printf '%s\t%s\t%s\t%s\t%s %s\n' "$d" "$b" "$c" "$t" "$d" "$tm" >> "$tmp/index.tsv"
+		dw=$(sed -n 's/^Date-written:[[:space:]]*\([0-9-]*\).*/\1/p' "$f" | head -n 1)
+		printf '%s\t%s\t%s\t%s\t%s %s\t%s\n' "$d" "$b" "$c" "$t" "$d" "$tm" "${dw:--}" >> "$tmp/index.tsv"
 		{
 			printf '<div class="wrap"><article class="read">\n'
-			case $d in 20[01][0-9]-*|202[0-5]-*)
-				printf '<p class="archived">// archived from fz1.space, written %s. kept as-is.</p>\n' "$d" ;;
+			case $b in
+			FZ1-*) printf '<p class="archived">// archived from fz1.space, written %s. kept as-is.</p>\n' "$d" ;;
+			*) [ -n "$dw" ] && printf '<p class="archived">// void years log. written on %s.</p>\n' "$dw" ;;
 			esac
 			lowdown -thtml --html-no-skiphtml --html-no-escapehtml "$f" |
 				sed -e 's|<h2\([^>]*\)>\(0x[0-9A-Fa-f]*\.\)|<h2\1><span class="hex">\2</span>|' \
@@ -196,8 +201,13 @@ build() {
 	sort -t "$TAB" -k5,5r -k2,2r "$tmp/index.tsv" > "$tmp/sorted"
 	row='{ printf "<li><time datetime=\"%s\">%s</time><a href=\"post/%s.html\">%s</a><span class=\"cat\">%s</span></li>\n", $1, $1, $2, e($4), e($3) }'
 	fns='function e(s) { gsub(/&/, "\\&amp;", s); gsub(/</, "\\&lt;", s); gsub(/>/, "\\&gt;", s); return s }'
-	awk -F'\t' "$fns"' { y = substr($1, 1, 4); if (y != py) { if (py != "") print "</ul>"; print "<h2 class=\"yr\"><span class=\"hex\">" y "</span></h2>"; print "<ul class=\"logs\">"; py = y } }'"$row"' END { if (py != "") print "</ul>" }' "$tmp/sorted" > "$tmp/all"
-	head -n 3 "$tmp/sorted" | awk -F'\t' "$fns"' BEGIN { print "<ul class=\"logs\">" } '"$row"' END { print "</ul>" }' > "$tmp/latest"
+	# year label: ARCHIVED when every post that year is FZ1-*, VOID when every post has Date-written, else ACTIVE (style.css)
+	awk -F'\t' "$fns"'
+	NR == FNR { y = substr($1, 1, 4); n[y]++; if ($2 ~ /^FZ1-/) a[y]++; if ($6 != "-") v[y]++; next }
+	{ y = substr($1, 1, 4); if (y != py) { if (py != "") print "</ul>"; k = (a[y] == n[y]) ? " arch" : (v[y] == n[y]) ? " void" : ""; print "<h2 class=\"yr" k "\"><span class=\"hex\">" y "</span></h2>"; print "<ul class=\"logs\">"; py = y } }'"$row"' END { if (py != "") print "</ul>" }' "$tmp/sorted" "$tmp/sorted" > "$tmp/all"
+	# void years posts stay out of latest and the feed
+	awk -F'\t' '$6 == "-"' "$tmp/sorted" > "$tmp/live"
+	head -n 3 "$tmp/live" | awk -F'\t' "$fns"' BEGIN { print "<ul class=\"logs\">" } '"$row"' END { print "</ul>" }' > "$tmp/latest"
 
 	for p in "$SRC"/*.html; do
 		b=${p##*/}; b=${b%.html}
@@ -209,12 +219,12 @@ build() {
 	done
 
 	# Atom feed, newest 20
-	up=$(head -n 1 "$tmp/sorted" | cut -f1)
+	up=$(head -n 1 "$tmp/live" | cut -f1)
 	{
 		printf '<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
 		printf '<title>%s</title>\n<link href="%s/"/>\n<link rel="self" href="%s/atom.xml"/>\n<id>%s/</id>\n<updated>%sT00:00:00Z</updated>\n<author><name>%s</name></author>\n' \
 			"$SITE_TITLE" "$SITE_URL" "$SITE_URL" "$SITE_URL" "$up" "$AUTHOR"
-		head -n 20 "$tmp/sorted" | awk -F'\t' -v u="$SITE_URL" "$fns"' { printf "<entry><title>%s</title><link href=\"%s/post/%s.html\"/><id>%s/post/%s.html</id><updated>%sT00:00:00Z</updated><category term=\"%s\"/></entry>\n", e($4), u, $2, u, $2, $1, e($3) }'
+		head -n 20 "$tmp/live" | awk -F'\t' -v u="$SITE_URL" "$fns"' { printf "<entry><title>%s</title><link href=\"%s/post/%s.html\"/><id>%s/post/%s.html</id><updated>%sT00:00:00Z</updated><category term=\"%s\"/></entry>\n", e($4), u, $2, u, $2, $1, e($3) }'
 		printf '</feed>\n'
 	} > atom.xml
 
@@ -230,8 +240,15 @@ build() {
 }
 
 new() {
+	dw=
+	if [ "${1:-}" = --void ]; then
+		[ $# -ge 3 ] || die 'usage: fzg new --void YYYY-MM-DD "Title" [Tag]'
+		printf '%s' "$2" | grep -qx '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' || die "not a date: $2 (want YYYY-MM-DD)"
+		dw=$(date +%Y-%m-%d); d=$2; hm=00:00; shift 2
+	fi
 	[ $# -ge 1 ] || die 'usage: fzg new "Title" [Tag]'
-	t=$1; tag=${2:-Log}; d=$(date +%Y-%m-%d); hm=$(date +%H:%M)
+	t=$1; tag=${2:-Log}
+	[ -n "$dw" ] || { d=$(date +%Y-%m-%d); hm=$(date +%H:%M); }
 	slug=$(printf '%s' "$t" | tr 'A-Z' 'a-z' | sed -e 's/[^a-z0-9][^a-z0-9]*/-/g' -e 's/^-//' -e 's/-$//')
 	f="$SRC/post/$d-$slug.md"
 	[ -e "$f" ] && die "already exists: $f"
@@ -240,7 +257,8 @@ new() {
 # [$tag] $t
 
 \`\`\`
-Date-published: $d $hm
+Date-published: $d $hm${dw:+
+Date-written: $dw}
 Tags: #$tag
 \`\`\`
 
@@ -289,5 +307,5 @@ case $cmd in
 	build) build ;;
 	serve) serve ;;
 	ship) ship "$@" ;;
-	*) sed -n '3,12s/^# \{0,1\}//p' "$0" ;;
+	*) sed -n '3,14s/^# \{0,1\}//p' "$0" ;;
 esac
