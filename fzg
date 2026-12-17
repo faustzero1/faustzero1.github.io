@@ -75,11 +75,60 @@ desc() {
 	}' "$1"
 }
 
-# page TITLE ROOT CURRENT BODYFILE OUTFILE DESC URL: wrap a body in the header and footer
+# cover OUT W H DATE TAG TITLE: draw the share card as SVG, render it to PNG with rsvg-convert.
+# Black card, red rail, "# ./post/DATE ::", the title wrapped to fit, [TAG], ASCII ridge + wordmark + name.
+# Every size comes from the 1200x630 layout scaled by height, so the same card fits 1000x420 for dev.to.
+cover() {
+	awk -v W="$2" -v H="$3" -v d="$4" -v g="$5" -v t="$6" '
+	function x(s) { gsub(/&/, "\\&amp;", s); gsub(/</, "\\&lt;", s); gsub(/>/, "\\&gt;", s); gsub(/"/, "\\&quot;", s); return s }
+	function wrap(fs,   cpl, nw, w, i, ln) {
+		cpl = int(tw / (fs * 0.6)); n = 0; ln = ""
+		nw = split(t, w, " ")
+		for (i = 1; i <= nw; i++) {
+			while (length(w[i]) > cpl) {
+				if (ln != "") { L[++n] = ln; ln = "" }
+				L[++n] = substr(w[i], 1, cpl); w[i] = substr(w[i], cpl + 1)
+			}
+			if (ln == "") ln = w[i]
+			else if (length(ln) + 1 + length(w[i]) <= cpl) ln = ln " " w[i]
+			else { L[++n] = ln; ln = w[i] }
+		}
+		if (ln != "") L[++n] = ln
+		return n * fs * 1.2 + 62 * k <= th
+	}
+	BEGIN {
+		k = H / 630; p = 80 * k; r = p + 30 * k
+		tw = W - r - p; tt = 165 * k; th = H - 160 * k - tt
+		for (fs = 64 * k; fs > 30 * k; fs -= 4 * k) if (wrap(fs)) break
+		f = "font-family=\"JetBrains Mono,DejaVu Sans Mono,monospace\""
+		ty = tt + fs; ey = ty + (n - 1) * fs * 1.2 + 62 * k
+		printf "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"%d\" height=\"%d\" viewBox=\"0 0 %d %d\">\n", W, H, W, H
+		printf "<rect width=\"%d\" height=\"%d\" fill=\"#000\"/>\n", W, H
+		printf "<rect x=\"%.1f\" y=\"%.1f\" width=\"%.1f\" height=\"%.1f\" fill=\"#ff0011\"/>\n", p, 92 * k, 5 * k, ey - 80 * k
+		printf "<text x=\"%.1f\" y=\"%.1f\" font-size=\"%.1f\" %s fill=\"#8a8a8a\"># <tspan fill=\"#ff0011\" font-weight=\"700\">./post/%s</tspan> ::</text>\n", r, 122 * k, 26 * k, f, x(d)
+		printf "<text font-size=\"%.1f\" font-weight=\"700\" %s fill=\"#eeeeee\">", fs, f
+		for (i = 1; i <= n; i++) printf "<tspan x=\"%.1f\" y=\"%.1f\">%s</tspan>", r, ty + (i - 1) * fs * 1.2, x(L[i])
+		printf "</text>\n"
+		if (g != "") printf "<text x=\"%.1f\" y=\"%.1f\" font-size=\"%.1f\" %s fill=\"#8a8a8a\">[%s]</text>\n", r, ey, 26 * k, f, x(g)
+		printf "<rect x=\"%.1f\" y=\"%.1f\" width=\"%.1f\" height=\"%.1f\" fill=\"#333\"/>\n", p, H - 135 * k, W - 2 * p, 1.5 * k
+		# mark: the ridge from fastfetch, red slope + white ridge, 6 rows of monospace
+		split("||    /|   /|  /| /", mr, "|")
+		split("          /\\|         /  \\|\\  /    \\|  \\/      \\|    \\       \\|      \\       \\", mw, "|")
+		ms = 11.5 * k
+		printf "<text xml:space=\"preserve\" font-size=\"%.1f\" font-weight=\"700\" %s>", ms, f
+		for (i = 1; i <= 6; i++) printf "<tspan x=\"%.1f\" y=\"%.1f\"><tspan fill=\"#ff0011\">%s</tspan><tspan fill=\"#eeeeee\">%s</tspan></tspan>", p, H - 99 * k + (i - 1) * ms * 1.22, mr[i], mw[i]
+		printf "</text>\n"
+		printf "<text x=\"%.1f\" y=\"%.1f\" font-size=\"%.1f\" font-weight=\"700\" letter-spacing=\"%.1f\" %s fill=\"#ff0011\">FAUSTZERO.ONE</text>\n", p + 17 * ms * 0.6 + 24 * k, H - 59 * k, 24 * k, 7 * k, f
+		printf "<text x=\"%.1f\" y=\"%.1f\" font-size=\"%.1f\" text-anchor=\"end\" %s fill=\"#8a8a8a\">Fauzi Ramadaniza</text>\n", W - p, H - 59 * k, 22 * k, f
+		printf "</svg>\n"
+	}' | rsvg-convert -f png -o "$1"
+}
+
+# page TITLE ROOT CURRENT BODYFILE OUTFILE DESC URL [IMAGE]: wrap a body in the header and footer
 page() {
 	_t=$(printf '%s' "$1" | esc | sed 's/[&|\\]/\\&/g')
 	_d=$(printf '%s' "$6" | esc | sed 's/[&|\\]/\\&/g')
-	sed -e "s|@TITLE@|$_t|g" -e "s|@DESC@|$_d|g" -e "s|@URL@|$7|g" -e "s|@ROOT@|$2|g" \
+	sed -e "s|@TITLE@|$_t|g" -e "s|@DESC@|$_d|g" -e "s|@URL@|$7|g" -e "s|@IMG@|${8:-$SITE_URL/img/og.png}|g" -e "s|@ROOT@|$2|g" \
 		-e "s|data-p=\"$3\"|aria-current=\"page\"|" -e 's| data-p="[^"]*"||g' \
 		"$SRC/_header.html" > "$5"
 	cat "$4" >> "$5"
@@ -93,7 +142,8 @@ build() {
 	command -v lowdown >/dev/null || die 'lowdown not found. Install it: doas apk add lowdown'
 	[ -f "$SRC/_header.html" ] || die "run me from the repo root (no $SRC/_header.html here)"
 	tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT INT TERM
-	mkdir -p post; rm -f post/*.html
+	mkdir -p post img/cover; rm -f post/*.html
+	cv=1; command -v rsvg-convert >/dev/null || { cv=0; printf 'fzg: rsvg-convert not found, covers skipped (doas apk add rsvg-convert)\n' >&2; }
 	: > "$tmp/index.tsv"; n=0
 
 	for f in "$SRC"/post/*.md; do
@@ -114,7 +164,21 @@ build() {
 			printf '<p class="back"><a href="../POST.html">&lt;&lt; RETURN TO LOGS</a></p>\n</article></div>\n'
 		} > "$tmp/body"
 		ds=$(desc "$f"); [ -n "$ds" ] || ds=$SITE_DESC
-		page "$t | Fauzi Ramadaniza" "../" POST "$tmp/body" "post/$b.html" "$ds" "$SITE_URL/post/$b.html"
+		# share card: img/cover/SLUG.png (1200x630, og:image) + SLUG.devto.png (1000x420, dev.to cover).
+		# Redrawn only when the post or fzg is newer than the card. "Cover: img/x.png" in a post overrides og:image.
+		im=$SITE_URL/img/og.png
+		if [ "$cv" = 1 ]; then
+			for sz in 1200x630: 1000x420:.devto; do
+				o=img/cover/$b${sz#*:}.png; wh=${sz%:*}
+				if [ ! -f "$o" ] || [ "$f" -nt "$o" ] || [ "$0" -nt "$o" ]; then
+					cover "$o" "${wh%x*}" "${wh#*x}" "$d" "$c" "$t" || die "cover failed: $o"
+				fi
+			done
+			im=$SITE_URL/img/cover/$b.png
+		fi
+		cu=$(sed -n 's/^Cover:[[:space:]]*//p' "$f" | head -n 1)
+		[ -n "$cu" ] && im=$SITE_URL/${cu#/}
+		page "$t | Fauzi Ramadaniza" "../" POST "$tmp/body" "post/$b.html" "$ds" "$SITE_URL/post/$b.html" "$im"
 		n=$((n + 1))
 	done
 
