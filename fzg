@@ -142,7 +142,7 @@ build() {
 	command -v lowdown >/dev/null || die 'lowdown not found. Install it: doas apk add lowdown'
 	[ -f "$SRC/_header.html" ] || die "run me from the repo root (no $SRC/_header.html here)"
 	tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT INT TERM
-	mkdir -p post img/cover; rm -f post/*.html
+	mkdir -p post img/cover/dev.to; rm -f post/*.html
 	cv=1; command -v rsvg-convert >/dev/null || { cv=0; printf 'fzg: rsvg-convert not found, covers skipped (doas apk add rsvg-convert)\n' >&2; }
 	: > "$tmp/index.tsv"; n=0
 
@@ -164,12 +164,12 @@ build() {
 			printf '<p class="back"><a href="../POST.html">&lt;&lt; RETURN TO LOGS</a></p>\n</article></div>\n'
 		} > "$tmp/body"
 		ds=$(desc "$f"); [ -n "$ds" ] || ds=$SITE_DESC
-		# share card: img/cover/SLUG.png (1200x630, og:image) + SLUG.devto.png (1000x420, dev.to cover).
+		# share card: img/cover/SLUG.png (1200x630, og:image) + img/cover/dev.to/SLUG.png (1000x420, dev.to cover).
 		# Redrawn only when the post or fzg is newer than the card. "Cover: img/x.png" in a post overrides og:image.
 		im=$SITE_URL/img/og.png
 		if [ "$cv" = 1 ]; then
-			for sz in 1200x630: 1000x420:.devto; do
-				o=img/cover/$b${sz#*:}.png; wh=${sz%:*}
+			for sz in 1200x630:img/cover 1000x420:img/cover/dev.to; do
+				o=${sz#*:}/$b.png; wh=${sz%:*}
 				if [ ! -f "$o" ] || [ "$f" -nt "$o" ] || [ "$0" -nt "$o" ]; then
 					cover "$o" "${wh%x*}" "${wh#*x}" "$d" "$c" "$t" || die "cover failed: $o"
 				fi
