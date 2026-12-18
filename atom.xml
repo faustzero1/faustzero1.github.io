@@ -4,8 +4,9 @@
 <link href="https://faustzero.one/"/>
 <link rel="self" href="https://faustzero.one/atom.xml"/>
 <id>https://faustzero.one/</id>
-<updated>2026-12-17T00:00:00Z</updated>
+<updated>2026-12-18T00:00:00Z</updated>
 <author><name>Fauzi Ramadaniza</name></author>
+<entry><title>Launch Claude Desktop from dmenu via distrobox on Alpine Linux</title><link href="https://faustzero.one/post/2026-12-18-launch-claude-desktop-dmenu-distrobox-alpine-linux.html"/><id>https://faustzero.one/post/2026-12-18-launch-claude-desktop-dmenu-distrobox-alpine-linux.html</id><updated>2026-12-18T00:00:00Z</updated><category term="Linux"/></entry>
 <entry><title>Generate og:image from SVG with rsvg-convert on Alpine Linux</title><link href="https://faustzero.one/post/2026-12-17-og-image-rsvg-convert-alpine-linux.html"/><id>https://faustzero.one/post/2026-12-17-og-image-rsvg-convert-alpine-linux.html</id><updated>2026-12-17T00:00:00Z</updated><category term="Guide"/></entry>
 <entry><title>Fix RustDesk "Unsupported display server tty" on Alpine Linux</title><link href="https://faustzero.one/post/2026-12-16-rustdesk-display-server-tty-alpine-linux.html"/><id>https://faustzero.one/post/2026-12-16-rustdesk-display-server-tty-alpine-linux.html</id><updated>2026-12-16T00:00:00Z</updated><category term="Linux"/></entry>
 <entry><title>How I stopped git asking for my SSH passphrase (no systemd)</title><link href="https://faustzero.one/post/2026-12-15-git-ssh-passphrase-ssh-agent-no-systemd.html"/><id>https://faustzero.one/post/2026-12-15-git-ssh-passphrase-ssh-agent-no-systemd.html</id><updated>2026-12-15T00:00:00Z</updated><category term="Linux"/></entry>

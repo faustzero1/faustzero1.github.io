@@ -1,0 +1,89 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Claude Desktop from dmenu via distrobox on Alpine Linux | Fauzi Ramadaniza</title>
+<meta name="description" content="Claude Desktop lives in webbox, a Debian distrobox on my Alpine Linux laptop, so opening it meant a terminal, distrobox enter webbox, then claude-desktop....">
+<link rel="canonical" href="https://faustzero.one/post/2026-12-18-launch-claude-desktop-dmenu-distrobox-alpine-linux.html">
+<meta property="og:title" content="Launch Claude Desktop from dmenu via distrobox on Alpine Linux | Fauzi Ramadaniza">
+<meta property="og:description" content="Claude Desktop lives in webbox, a Debian distrobox on my Alpine Linux laptop, so opening it meant a terminal, distrobox enter webbox, then claude-desktop....">
+<meta property="og:url" content="https://faustzero.one/post/2026-12-18-launch-claude-desktop-dmenu-distrobox-alpine-linux.html">
+<meta property="og:image" content="https://faustzero.one/img/cover/2026-12-18-launch-claude-desktop-dmenu-distrobox-alpine-linux.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="FaustZero.One" href="../atom.xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="fz">
+<div class="fz-page">
+<header class="fz-sys"><h1><a href="../index.html" style="border:0;background:none;color:inherit">FAUSTZERO.ONE</a></h1>[ <span class="fz-st">v2026.10</span> ]
+&gt; Cloud / DevOps Engineer in training.
+&gt; Iron Lifter.
+&gt; Alpine Linux Operator | INTJ-T
+<span class="fz-cm">// Keep Moving Forward.</span></header>
+<hr class="fz-rule">
+<nav class="fz-nav" aria-label="Site"><a href="../index.html">./index</a> <a href="../POST.html" aria-current="page">./POST</a> <a href="../PROJECT.html">./PROJECT</a> <a href="../ABOUT.html">./ABOUT</a> <a href="../CONTACT.html">./CONTACT</a></nav>
+<hr class="fz-rule">
+<main>
+<div class="wrap"><article class="read">
+<h1 id="linux-launch-claude-desktop-from-dmenu-via-distrobox-on-alpine-linux">[Linux] Launch Claude Desktop from dmenu via distrobox on Alpine Linux</h1>
+<pre><code>Date-published: 2026-12-18
+Tags: #Linux
+</code></pre>
+<hr/>
+<blockquote>
+<p><strong>TL;DR:</strong> Claude Desktop lives in webbox, a Debian distrobox on my Alpine Linux laptop, so opening it meant a terminal, <code>distrobox enter webbox</code>, then <code>claude-desktop</code>. dmenu only lists programs in <code>$PATH</code>, and that binary was inside the container. <code>distrobox-export --bin</code> put a small launcher in <code>~&#47;.local&#47;bin</code>, and dmenu found it right away.</p>
+</blockquote>
+<h2 id="0x01.-the-friction"><span class="hex">0x01.</span> THE FRICTION</h2>
+<p>My laptop runs Alpine Linux, which ships musl instead of glibc, so the glibc apps I need live in distrobox containers on rootless podman. I wrote about one of them, archbox, in <a href="2026-12-15-distrobox-no-sound-alpine-linux.html">my distrobox no sound post</a>. This one is about webbox, a Debian 13 (trixie) box I first made to run Cisco Packet Tracer. Claude Desktop lives there now too. I downloaded the official Linux <code>.deb</code> from <a href="https://claude.com/download">claude.com&#47;download</a> and installed it with <code>apt</code> inside the box.</p>
+<p>Everything else on my dwm desktop starts from dmenu: I type a few letters of the name and press Enter. Claude Desktop was the exception. I had to open <code>st</code>, run <code>distrobox enter webbox</code>, and only then run <code>claude-desktop</code>.</p>
+<h2 id="0x02.-why-dmenu-couldnt-see-it"><span class="hex">0x02.</span> WHY DMENU COULDN&#8217;T SEE IT</h2>
+<p><code>dmenu_run</code> doesn&#8217;t search the whole system. It calls a small script, <code>dmenu_path</code>, which lists the executable files in every directory of <code>$PATH</code>, drops duplicates, and keeps that list in <code>~&#47;.cache&#47;dmenu_run</code>. What you see in dmenu is that list.</p>
+<p><code>claude-desktop</code> sits in <code>&#47;usr&#47;bin</code> inside webbox. The <code>&#47;usr&#47;bin</code> that dmenu reads on the host is Alpine&#8217;s, so the name never made it into the list.</p>
+<p>A while back I tried <code>distrobox-export --app</code>. That one creates a <code>.desktop</code> file, the launcher format that app menus in desktop environments read. <code>dmenu_run</code> doesn&#8217;t read <code>.desktop</code> files at all, only executables in <code>$PATH</code>, so it didn&#8217;t help.</p>
+<h2 id="0x03.-the-fix-distrobox-export-bin"><span class="hex">0x03.</span> THE FIX: distrobox-export &#8211;bin</h2>
+<p><code>distrobox-export --bin</code> exports a single program instead of a menu entry. You run it inside the container, and it writes a small wrapper script on the host side that enters the container and starts the program for you. You also have to tell it where to put that script, which is what <code>--export-path</code> is for.</p>
+<p>Inside webbox, on distrobox 1.8.2.5:</p>
+<pre><code>distrobox-export --bin &#47;usr&#47;bin&#47;claude-desktop --export-path ~&#47;.local&#47;bin
+</code></pre>
+<ul>
+<li><code>--bin</code> takes the full path of the program inside the container.</li>
+<li><code>--export-path ~&#47;.local&#47;bin</code> is where the wrapper goes. distrobox shares my home directory with the box, so <code>~&#47;.local&#47;bin</code> inside webbox is the same folder as <code>~&#47;.local&#47;bin</code> on Alpine.</li>
+</ul>
+<p>That folder was already in my <code>$PATH</code>, set in <code>~&#47;.profile</code>, which my login shell reads before I run <code>startx</code>. dwm inherits that <code>$PATH</code>, and so does every dmenu it starts.</p>
+<p>I opened dmenu, typed <code>claude-</code>, and there it was:</p>
+<p><img src="../img/2026-12-18-dmenu-distrobox/dmenu-claude-desktop.webp" alt="dmenu bar on my dwm desktop with claude- typed in and claude-desktop highlighted in red" width="850" height="26" loading="lazy" style="height:auto;border:1px solid #333"></p>
+<p>I didn&#8217;t delete <code>~&#47;.cache&#47;dmenu_run</code> first. <code>dmenu_path</code> rebuilds the cached list when a directory in <code>$PATH</code> has changed since the cache was written, and adding the wrapper changed <code>~&#47;.local&#47;bin</code>. I also skipped a dwm keybinding for it. I already start everything from dmenu, so I don&#8217;t need one.</p>
+<h2 id="0x04.-references"><span class="hex">0x04.</span> REFERENCES</h2>
+<ul>
+<li><a href="https://github.com/89luca89/distrobox/blob/main/docs/usage/distrobox-export.md">distrobox-export, distrobox documentation</a></li>
+<li><a href="https://git.suckless.org/dmenu/file/dmenu_path.html">dmenu_path, dmenu source</a></li>
+<li><a href="https://claude.com/download">Download Claude</a></li>
+</ul>
+<p>Keep Moving Forward.</p>
+<p class="back"><a href="../POST.html">&lt;&lt; RETURN TO LOGS</a></p>
+</article></div>
+</main>
+<hr class="fz-rule">
+<footer class="sig">
+<p>All posts on this website are licensed with:<br>
+Attribution-NonCommercial-ShareAlike 4.0 International <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">(CC-BY-NC-SA-4.0)</a></p>
+<p>This website can be accessed with a browser that has JavaScript Disabled.<br>
+This website can be accessed with a browser that using LibreJS add-on.<br>
+This website can be accessed via Tor Browser and still loads in a second, without any CDN / JavaScript Traps problem.</p>
+<p>If you are using "SmartPhone" or any devices that has Vertical Screen, it just works. Flip it to horizontal for the tactical two-thumb view (make sure you enable Automatic horizontal screen on your phone settings)</p>
+<p>To run this page offline, simply save the page as html | <kbd>CTRL + S</kbd> in most browser.<br>
+To run this whole website offline, simply clone the <a href="https://codeberg.org/faustzero1/pages">repo</a> on your local machine.</p>
+<div class="lockup"><img src="../img/lockup-rocky.svg" alt="Mountain ridge with one red flank"><p class="wm">FAUSTZERO.ONE</p><p class="mt">Keep Moving Forward.</p></div>
+</footer>
+</div>
+</body>
+</html>
