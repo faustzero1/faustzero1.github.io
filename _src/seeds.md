@@ -83,3 +83,4 @@ When a post goes live, move its line to Shipped with the date and the link.
 - [x] 2026-10-30 · How I connected my Bluetooth earbuds on Alpine Linux + dwm with bluetuith · post/2026-10-30-bluetooth-earbuds-alpine-linux-bluetuith.html
 
 ## Inbox (fzg seed adds new ideas here, sort them into a section later)
+- [ ] anchoring time, location, clothes = mode (man post) (2026-12-17)
