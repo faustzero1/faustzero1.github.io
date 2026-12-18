@@ -4,7 +4,6 @@ Post ideas only. Titles are raw; polish them in /fz-blogpost. Pick one, `fzg new
 When a post goes live, move its line to Shipped with the date and the link.
 
 ## Next up
-- [ ] How I got the AWS Cloud Practitioner exam for free, and how you can too
 - [ ] Running the Upwork desktop app on Alpine Linux: musl, distrobox and a broken OAuth login
 - [ ] Anatomy of a pay-to-intern scam: dissecting a fake DevOps internship offer
 - [ ] Building fzg: why I'm writing my own blog CMS
@@ -81,6 +80,7 @@ When a post goes live, move its line to Shipped with the date and the link.
 - [x] 2026-12-15 · Fix distrobox no sound on Alpine Linux: pactl connection refused · post/2026-12-15-distrobox-no-sound-alpine-linux.html
 - [x] 2026-12-15 · My offline password manager setup: KeePassXC + KeePassDX · post/2026-12-15-keepassxc-offline-password-manager.html
 - [x] 2026-10-30 · How I connected my Bluetooth earbuds on Alpine Linux + dwm with bluetuith · post/2026-10-30-bluetooth-earbuds-alpine-linux-bluetuith.html
+- [x] How I got the AWS Cloud Practitioner exam for free, and how you can too
 
 ## Inbox (fzg seed adds new ideas here, sort them into a section later)
 - [ ] anchoring time, location, clothes = mode (man post) (2026-12-17)
