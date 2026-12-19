@@ -6,6 +6,7 @@
 <id>https://faustzero.one/</id>
 <updated>2026-12-19T00:00:00Z</updated>
 <author><name>Fauzi Ramadaniza</name></author>
+<entry><title>Linux Hardening: Find and Fix an Empty Root Password</title><link href="https://faustzero.one/post/2026-12-19-empty-root-password-linux-hardening.html"/><id>https://faustzero.one/post/2026-12-19-empty-root-password-linux-hardening.html</id><updated>2026-12-19T00:00:00Z</updated><category term="OPSEC"/></entry>
 <entry><title>Fix Metrolist Crackling on Linux: Find PipeWire Xruns With pw-top</title><link href="https://faustzero.one/post/2026-12-19-metrolist-crackling-pipewire-xruns-linux.html"/><id>https://faustzero.one/post/2026-12-19-metrolist-crackling-pipewire-xruns-linux.html</id><updated>2026-12-19T00:00:00Z</updated><category term="Linux"/></entry>
 <entry><title>Reboot Without sudo or doas Using loginctl on a Minimal Linux Setup</title><link href="https://faustzero.one/post/2026-12-19-loginctl-reboot-without-sudo-doas.html"/><id>https://faustzero.one/post/2026-12-19-loginctl-reboot-without-sudo-doas.html</id><updated>2026-12-19T00:00:00Z</updated><category term="Linux"/></entry>
 <entry><title>Launch Claude Desktop from dmenu via distrobox on Alpine Linux</title><link href="https://faustzero.one/post/2026-12-18-launch-claude-desktop-dmenu-distrobox-alpine-linux.html"/><id>https://faustzero.one/post/2026-12-18-launch-claude-desktop-dmenu-distrobox-alpine-linux.html</id><updated>2026-12-18T00:00:00Z</updated><category term="Linux"/></entry>
