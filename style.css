@@ -139,7 +139,7 @@ article, .fz-boot, .chan, .sig{overflow-wrap:anywhere}
 
 /* ── ABOUT ── */
 .op{display:flex;gap:var(--space-3);align-items:flex-start;margin-bottom:var(--space-2)}
-.op img{width:132px;height:132px;object-fit:cover;filter:grayscale(1) contrast(1.2);border:var(--border-hair) solid var(--dim);flex:none}
+.op img{width:180px;height:180px;object-fit:cover;border-radius:var(--radius-dot);flex:none}
 .cfg{display:grid;grid-template-columns:12ch minmax(0,1fr);gap:.35rem 1rem;border:var(--border-hair) solid var(--dim);padding:var(--space-2);margin:var(--space-2) 0}
 .cfg dt{color:var(--faust-red);font-weight:700}.cfg dd{margin:0}
 
