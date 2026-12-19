@@ -1,0 +1,115 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reboot Without sudo or doas Using loginctl on a Minimal Linux Setup | Fauzi Ramadaniza</title>
+<meta name="description" content="A bare window manager like dwm has no power button, and the usual advice is a sudo or doas rule that lets you run reboot without a password. If your distro...">
+<link rel="canonical" href="https://faustzero.one/post/2026-12-19-loginctl-reboot-without-sudo-doas.html">
+<meta property="og:title" content="Reboot Without sudo or doas Using loginctl on a Minimal Linux Setup | Fauzi Ramadaniza">
+<meta property="og:description" content="A bare window manager like dwm has no power button, and the usual advice is a sudo or doas rule that lets you run reboot without a password. If your distro...">
+<meta property="og:url" content="https://faustzero.one/post/2026-12-19-loginctl-reboot-without-sudo-doas.html">
+<meta property="og:image" content="https://faustzero.one/img/cover/2026-12-19-loginctl-reboot-without-sudo-doas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="FaustZero.One" href="../atom.xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="fz">
+<div class="fz-page">
+<header class="fz-sys"><h1><a href="../index.html" style="border:0;background:none;color:inherit">FAUSTZERO.ONE</a></h1>[ <span class="fz-st">v2026.10</span> ]
+&gt; Cloud / DevOps Engineer in training.
+&gt; Iron Lifter.
+&gt; Alpine Linux Operator | INTJ-T
+<span class="fz-cm">// Keep Moving Forward.</span></header>
+<hr class="fz-rule">
+<nav class="fz-nav" aria-label="Site"><a href="../index.html">./index</a> <a href="../POST.html" aria-current="page">./POST</a> <a href="../PROJECT.html">./PROJECT</a> <a href="../ABOUT.html">./ABOUT</a> <a href="../CONTACT.html">./CONTACT</a></nav>
+<hr class="fz-rule">
+<main>
+<div class="wrap"><article class="read">
+<h1 id="linux-reboot-without-sudo-or-doas-using-loginctl-on-a-minimal-linux-setup">[Linux] Reboot Without sudo or doas Using loginctl on a Minimal Linux Setup</h1>
+<pre><code>Date-published: 2026-12-19
+Tags: #Linux
+</code></pre>
+<hr/>
+<blockquote>
+<p><strong>TL;DR:</strong> A bare window manager like dwm has no power button, and the usual advice is a sudo or doas rule that lets you run <code>reboot</code> without a password. If your distro runs elogind, you don&#8217;t need it: <code>loginctl reboot</code> and <code>loginctl poweroff</code> work as a normal user, because elogind and polkit let the person sitting at the machine shut it down.</p>
+</blockquote>
+<h2 id="0x01.-no-power-button"><span class="hex">0x01.</span> NO POWER BUTTON</h2>
+<p>My laptop runs Alpine Linux with dwm, st and dmenu. There&#8217;s no desktop environment, so there&#8217;s no menu with a Restart button in the corner. Rebooting meant <code>doas reboot</code> in a terminal.</p>
+<p>The fix you find in most dotfiles is a rule in <code>&#47;etc&#47;doas.conf</code> (or sudoers) like <code>permit nopass youruser cmd reboot</code>, so the command runs as root without asking for a password. My <code>doas.conf</code> has one line, <code>permit persist :wheel</code>, and it turns out it doesn&#8217;t need a second one.</p>
+<h2 id="0x02.-why-loginctl-needs-no-root"><span class="hex">0x02.</span> WHY loginctl NEEDS NO ROOT</h2>
+<p>elogind is the piece that keeps track of who is logged in. It&#8217;s logind cut out of systemd so that distros without systemd (Alpine with OpenRC, in my case) can still have it. When I log in on the TTY and run <code>startx</code>, elogind registers that as a session:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> echo $XDG_SESSION_ID
+c1</div></div>
+<p>If that prints nothing, you have no elogind session and the rest of this post won&#8217;t work for you.</p>
+<p>The other piece is polkit, which decides who may ask elogind to do things like reboot. On Alpine it comes as <code>polkit-elogind</code>:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> apk info -e polkit
+polkit-elogind</div></div>
+<p>The default rule is simple: a user in an active local session, meaning the person actually sitting at the machine, may reboot or power it off. So <code>loginctl reboot</code> asks elogind to do it, polkit says yes, and nothing ever runs as my user with root rights.</p>
+<h2 id="0x03.-the-commands"><span class="hex">0x03.</span> THE COMMANDS</h2>
+<pre><code>loginctl reboot
+loginctl poweroff
+</code></pre>
+<ul>
+<li><code>loginctl reboot</code> restarts the machine.</li>
+<li><code>loginctl poweroff</code> shuts it down.</li>
+</ul>
+<p>I run them from dmenu. <code>dmenu_run</code> passes whatever you type to the shell, so typing <code>loginctl reboot</code> and pressing Enter is enough. I didn&#8217;t bind them to keys in dwm, since dmenu already gets me there in a few letters.</p>
+<p>Both worked on my machine as a normal user, no password prompt.</p>
+<h2 id="0x04.-other-distros"><span class="hex">0x04.</span> OTHER DISTROS</h2>
+<p>This isn&#8217;t an Alpine trick. It depends on the login manager your distro uses:</p>
+<table>
+<thead>
+<tr>
+<th>Distro setup</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>elogind (Alpine, Artix, Void or Gentoo with elogind installed)</td>
+<td><code>loginctl reboot</code></td>
+</tr>
+<tr>
+<td>systemd (Arch, Debian, Fedora)</td>
+<td><code>systemctl reboot</code></td>
+</tr>
+<tr>
+<td>Neither</td>
+<td>Back to a sudo or doas rule</td>
+</tr>
+</tbody>
+</table>
+<p>I only tested the Alpine row. The rest follows from how elogind and systemd-logind work, so check <code>echo $XDG_SESSION_ID</code> on your own machine first.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://man7.org/linux/man-pages/man1/loginctl.1.html">loginctl(1) man page</a></li>
+<li><a href="https://github.com/elogind/elogind">elogind on GitHub</a></li>
+</ul>
+<p>Keep Moving Forward.</p>
+<p class="back"><a href="../POST.html">&lt;&lt; RETURN TO LOGS</a></p>
+</article></div>
+</main>
+<hr class="fz-rule">
+<footer class="sig">
+<p>All posts on this website are licensed with:<br>
+Attribution-NonCommercial-ShareAlike 4.0 International <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">(CC-BY-NC-SA-4.0)</a></p>
+<p>This website can be accessed with a browser that has JavaScript Disabled.<br>
+This website can be accessed with a browser that using LibreJS add-on.<br>
+This website can be accessed via Tor Browser and still loads in a second, without any CDN / JavaScript Traps problem.</p>
+<p>If you are using "SmartPhone" or any devices that has Vertical Screen, it just works. Flip it to horizontal for the tactical two-thumb view (make sure you enable Automatic horizontal screen on your phone settings)</p>
+<p>To run this page offline, simply save the page as html | <kbd>CTRL + S</kbd> in most browser.<br>
+To run this whole website offline, simply clone the <a href="https://codeberg.org/faustzero1/pages">repo</a> on your local machine.</p>
+<div class="lockup"><img src="../img/lockup-rocky.svg" alt="Mountain ridge with one red flank"><p class="wm">FAUSTZERO.ONE</p><p class="mt">Keep Moving Forward.</p></div>
+</footer>
+</div>
+</body>
+</html>
