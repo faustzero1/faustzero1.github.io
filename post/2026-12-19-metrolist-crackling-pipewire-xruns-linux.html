@@ -1,0 +1,195 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix Metrolist Crackling on Linux: Find PipeWire Xruns With pw-top | Fauzi Ramadaniza</title>
+<meta name="description" content="Metrolist 14.1.0 crackled on some songs and played others cleanly. pw-top showed that the crackling track was a 44.1 kHz stream with a climbing ERR (xrun)...">
+<link rel="canonical" href="https://faustzero.one/post/2026-12-19-metrolist-crackling-pipewire-xruns-linux.html">
+<meta property="og:title" content="Fix Metrolist Crackling on Linux: Find PipeWire Xruns With pw-top | Fauzi Ramadaniza">
+<meta property="og:description" content="Metrolist 14.1.0 crackled on some songs and played others cleanly. pw-top showed that the crackling track was a 44.1 kHz stream with a climbing ERR (xrun)...">
+<meta property="og:url" content="https://faustzero.one/post/2026-12-19-metrolist-crackling-pipewire-xruns-linux.html">
+<meta property="og:image" content="https://faustzero.one/img/cover/2026-12-19-metrolist-crackling-pipewire-xruns-linux.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="FaustZero.One" href="../atom.xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="fz">
+<div class="fz-page">
+<header class="fz-sys"><h1><a href="../index.html" style="border:0;background:none;color:inherit">FAUSTZERO.ONE</a></h1>[ <span class="fz-st">v2026.10</span> ]
+&gt; Cloud / DevOps Engineer in training.
+&gt; Iron Lifter.
+&gt; Alpine Linux Operator | INTJ-T
+<span class="fz-cm">// Keep Moving Forward.</span></header>
+<hr class="fz-rule">
+<nav class="fz-nav" aria-label="Site"><a href="../index.html">./index</a> <a href="../POST.html" aria-current="page">./POST</a> <a href="../PROJECT.html">./PROJECT</a> <a href="../ABOUT.html">./ABOUT</a> <a href="../CONTACT.html">./CONTACT</a></nav>
+<hr class="fz-rule">
+<main>
+<div class="wrap"><article class="read">
+<h1 id="linux-fix-metrolist-crackling-on-linux-find-pipewire-xruns-with-pw-top">[Linux] Fix Metrolist Crackling on Linux: Find PipeWire Xruns With pw-top</h1>
+<pre><code>Date-published: 2026-12-19
+Tags: #Linux
+</code></pre>
+<hr/>
+<blockquote>
+<p><strong>TL;DR:</strong> Metrolist 14.1.0 crackled on some songs and played others cleanly. <code>pw-top</code> showed that the crackling track was a 44.1 kHz stream with a climbing ERR (xrun) counter, while the clean ones were 48 kHz, so the bug only hit streams PipeWire had to resample. A control test with <code>pw-play</code> cleared my setup, and Metrolist 14.2.0 fixed it.</p>
+</blockquote>
+<h2 id="0x01.-only-some-songs-crackled"><span class="hex">0x01.</span> ONLY SOME SONGS CRACKLED</h2>
+<p>My laptop runs Alpine Linux, so glibc apps like the Metrolist AppImage run inside archbox, an Arch Linux distrobox. Getting sound out of that box at all was its own story, in <a href="2026-12-15-distrobox-no-sound-alpine-linux.html">my distrobox no sound post</a>. Sound kept working after that fix, but this evening Metrolist started crackling.</p>
+<p>It didn&#8217;t crackle on every song. Three Days Grace&#8217;s &#8220;In Waves&#8221; crackled the whole way through, while &#8220;Alienation&#8221; and &#8220;Never Ordinary&#8221; played clean. CPU usage was low and I had plenty of free RAM. YouTube Music in Firefox, running natively on Alpine, sounded fine. I was on Metrolist 14.1.0, listening through Bluetooth TWS earbuds.</p>
+<h2 id="0x02.-reading-pw-top"><span class="hex">0x02.</span> READING pw-top</h2>
+<p>Crackling on an idle machine usually means xruns. An xrun (buffer underrun) happens when PipeWire asks a program for its next chunk of audio and the program doesn&#8217;t hand it over in time. The output gets a tiny gap, and you hear the gap as a click. A program can miss a deadline of a few milliseconds while the CPU sits at 5%, so a low load number proves nothing here.</p>
+<p><code>pw-top</code> shows every node in the PipeWire graph, live. I ran it on the Alpine host, where the PipeWire server runs, while &#8220;In Waves&#8221; played:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> pw-top
+S   ID  QUANT   RATE    WAIT    BUSY   W/Q   B/Q  ERR FORMAT           NAME
+R  120    256  48000 176.6us  15.3us  0.03  0.00    0    S16LE 2 48000 bluez_output.[redacted].1
+R  126      0      0  46.6us  23.5us  0.01  0.00  721    S16LE 2 44100  + metrolist-audio</div></div>
+<p>The columns that matter here:</p>
+<ul>
+<li><code>QUANT</code> is how many samples PipeWire processes per cycle. 256 samples at 48000 Hz is about 5 ms.</li>
+<li><code>RATE</code> is the sample rate the graph runs at. The <code>bluez_output</code> row is the driver, the device that sets the clock. Rows marked <code>+</code> follow the driver, which is why Metrolist shows 0 in both columns.</li>
+<li><code>ERR</code> counts xruns for that node. Metrolist&#8217;s went from 721 to 1018 while I watched, and it kept climbing every second.</li>
+<li><code>FORMAT</code> is what the node actually sends. Metrolist was sending 44100 Hz audio into a 48000 Hz graph.</li>
+</ul>
+<p>Then I played a few songs and wrote down Metrolist&#8217;s row for each one:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="c"># In Waves (crackles)</span>
+R  114      0      0  34.3us  62.0us  0.00  0.00   47    S16LE 2 44100  + metrolist-audio
+<span class="c"># Alienation (clean)</span>
+R  123      0      0  30.6us  13.8us  0.00  0.00    1    S16LE 2 48000  + metrolist-audio
+<span class="c"># Wake Up (ERR stays at 1)</span>
+R  111      0      0  30.0us  18.4us  0.00  0.00    1    S16LE 2 48000  + metrolist-audio</div></div>
+<p>The crackling track was 44.1 kHz and the clean ones were 48 kHz. When the rates differ, PipeWire has to convert the stream to the graph&#8217;s rate (resampling), so the crackle only showed up on streams that needed converting.</p>
+<p>Audio quality in Metrolist was already set to High. I also deleted my downloaded copy of &#8220;In Waves&#8221; and streamed it fresh, and it still came in at 44100. My guess is that YouTube serves some tracks as AAC (44.1 kHz) and others as Opus (48 kHz), but I didn&#8217;t check which codec each track used.</p>
+<h2 id="0x03.-what-didnt-fix-it"><span class="hex">0x03.</span> WHAT DIDN&#8217;T FIX IT</h2>
+<p>Before the real answer I tried the usual knobs. None of them fixed it, but each one ruled something out:</p>
+<table>
+<thead>
+<tr>
+<th>What I tried</th>
+<th>Result</th>
+<th>What it ruled out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start Metrolist with <code>PULSE_LATENCY_MSEC=100</code></td>
+<td>Still crackled</td>
+<td>Nothing at the time. Later it turned out Metrolist isn&#8217;t a PulseAudio client, so it ignores this variable (see 0x04)</td>
+</tr>
+<tr>
+<td><code>pw-metadata -n settings 0 clock.force-quantum 1024</code></td>
+<td>Still crackled, ERR kept climbing</td>
+<td>A graph buffer that&#8217;s too small</td>
+</tr>
+<tr>
+<td>Laptop speaker instead of the earbuds</td>
+<td>Still crackled</td>
+<td>Bluetooth</td>
+</tr>
+<tr>
+<td><code>PIPEWIRE_LATENCY=2048&#47;48000</code> when starting Metrolist</td>
+<td>Still crackled</td>
+<td>A buffer that&#8217;s too small on Metrolist&#8217;s side</td>
+</tr>
+</tbody>
+</table>
+<p><code>force-quantum</code> changes the buffer for the whole graph at runtime, and it took effect right away:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> pw-metadata -n settings 0 clock.force-quantum 1024
+Found "settings" metadata 31
+set property: id:0 key:clock.force-quantum value:1024 type:(null)</div></div>
+<p>Setting it back to <code>0</code> returns control to PipeWire.</p>
+<p>I also tried letting PipeWire follow the stream&#8217;s rate. This file allows the graph to run at either rate:</p>
+<pre><code># ~&#47;.config&#47;pipewire&#47;pipewire.conf.d&#47;10-rates.conf
+context.properties = {
+    default.clock.allowed-rates = [ 44100 48000 ]
+}
+</code></pre>
+<p>PipeWire read it after a restart:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body"><span class="p">x13 ~ $</span> pw-metadata -n settings | grep allowed-rates
+update: id:0 key:'clock.allowed-rates' value:'[ 44100, 48000 ]' type:''</div></div>
+<p>The graph still stayed at 48000. After a reboot, playing &#8220;In Waves&#8221; through the laptop speaker:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body">S   ID  QUANT   RATE    WAIT    BUSY   W/Q   B/Q  ERR FORMAT           NAME
+R   55   1024  48000 118.3us  33.1us  0.01  0.00    0    S32LE 2 48000 alsa_output.pci-0000_06_00.6.analog-stereo
+R   63      0      0  38.8us  61.2us  0.00  0.00  131    S16LE 2 44100  + metrolist-audio</div></div>
+<p>PipeWire only switches the graph&#8217;s rate when the device is idle as a new stream starts. My guess is that Metrolist keeps one stream open between songs, so that moment never comes. I didn&#8217;t confirm it.</p>
+<p>One command did change something:</p>
+<pre><code>pw-metadata -n settings 0 clock.force-rate 44100
+</code></pre>
+<p>It forces the whole graph to 44.1 kHz. There were a few seconds of heavy crackling while the rate switched, then &#8220;In Waves&#8221; played clean, apart from one short burst later on. The 48 kHz songs started crackling instead. The problem moved with the rate, which confirmed the pattern. It&#8217;s no fix, though, because I&#8217;d have to switch the rate by hand for every song. <code>clock.force-rate 0</code> sets it back.</p>
+<h2 id="0x04.-a-control-test-with-pw-play"><span class="hex">0x04.</span> A CONTROL TEST WITH pw-play</h2>
+<p>That left two suspects: my distrobox setup, or Metrolist itself.</p>
+<p>First I checked how Metrolist talks to PipeWire. Inside archbox, this lists the audio libraries loaded into its processes:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">archbox</div><div class="fz-pane-body"><span class="p">fz1 ~ $</span> for p in $(pgrep -if metrolist); do grep -oE '[^ ]*(libasound|libpulse|libpipewire|SDL|openal|portaudio)[^ ]*' /proc/$p/maps; done | sort -u
+/usr/lib/libpipewire-0.3.so.0.1608.0
+/usr/lib/pipewire-0.3/libpipewire-module-adapter.so
+/usr/lib/pipewire-0.3/libpipewire-module-client-device.so
+/usr/lib/pipewire-0.3/libpipewire-module-client-node.so
+/usr/lib/pipewire-0.3/libpipewire-module-metadata.so
+/usr/lib/pipewire-0.3/libpipewire-module-protocol-native.so
+/usr/lib/pipewire-0.3/libpipewire-module-rt.so
+/usr/lib/pipewire-0.3/libpipewire-module-session-manager.so</div></div>
+<p>There&#8217;s <code>libpipewire</code>, and no <code>libpulse</code>. Metrolist is a native PipeWire client, which explains why <code>PULSE_LATENCY_MSEC</code> did nothing. In my no sound post I wrote that desktop apps in archbox play sound through the PulseAudio API. That&#8217;s true for some apps, but not for this one.</p>
+<p>As far as I understand PipeWire, a native client does its own format conversion inside its own process. So the 44.1 to 48 kHz resampling was happening inside Metrolist, inside the container. Firefox runs on the host and goes through <code>pipewire-pulse</code>. In <code>pw-top</code>, Firefox sent 44100 Hz for both &#8220;In Waves&#8221; and &#8220;Alienation&#8221;, and it never crackled.</p>
+<p>To test the container, I needed a different native PipeWire client doing the same job in the same box. <code>pw-play</code> ships with PipeWire, and Python can write a test WAV without extra packages. Inside archbox, this makes a 30-second 440 Hz tone at 44.1 kHz:</p>
+<pre><code>python3 - &#60;&#60;&#39;EOF&#39;
+import wave, struct, math
+r = 44100
+w = wave.open(&#39;&#47;tmp&#47;t44.wav&#39;, &#39;wb&#39;)
+w.setnchannels(2); w.setsampwidth(2); w.setframerate(r)
+w.writeframes(b&#39;&#39;.join(struct.pack(&#39;&#60;hh&#39;, s, s) for s in (int(8000*math.sin(2*math.pi*440*i&#47;r)) for i in range(r*30))))
+w.close()
+EOF
+</code></pre>
+<p>The <code>allowed-rates</code> file was still in place at that point, so the graph could have switched to 44.1 kHz and skipped the resampling. I locked it at 48 kHz first. <code>pw-metadata</code> talks to the same PipeWire server from inside the box, so I ran it there:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">archbox</div><div class="fz-pane-body"><span class="p">fz1 ~ $</span> pw-metadata -n settings 0 clock.force-rate 48000
+Found "settings" metadata 31
+set property: id:0 key:clock.force-rate value:48000 type:(null)</div></div>
+<p>Then I played the tone with <code>pw-play &#47;tmp&#47;t44.wav</code> and watched its row in <code>pw-top</code>:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body">R   63   4410  44100  63.1us 102.6us  0.00  0.00    0    S16LE 2 44100  = pw-play</div></div>
+<p>Clean, zero xruns. That wasn&#8217;t a fair fight yet. By default <code>pw-play</code> asks for a 100 ms buffer (4410 samples at 44.1 kHz), while Metrolist asks for nothing and gets the graph&#8217;s default. So I ran it again with the same 1024 that Metrolist had failed with:</p>
+<pre><code>pw-play --latency=1024 &#47;tmp&#47;t44.wav
+</code></pre>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">x13 (alpine host)</div><div class="fz-pane-body">R   63   1024  44100  49.8us 100.3us  0.00  0.00    0    S16LE 2 44100  = pw-play</div></div>
+<p>Still clean, still zero. Same container, same PipeWire client library, same 44.1 to 48 kHz resampling, and no crackle. My setup was fine, so the bug had to be in Metrolist.</p>
+<h2 id="0x05.-upstream-already-fixed-it"><span class="hex">0x05.</span> UPSTREAM ALREADY FIXED IT</h2>
+<p>I searched the Metrolist issue tracker for &#8220;crackling&#8221; and &#8220;pipewire&#8221;. Issue <a href="https://github.com/MetrolistGroup/Metrolist/issues/5819">#5819</a>, &#8220;Playback stuttering (crackling?) with specific songs&#8221;, describes the same thing: Linux, version 14.1.0, only certain songs. <a href="https://github.com/MetrolistGroup/Metrolist/issues/5755">#5755</a>, &#8220;Chopped audio&#8221;, was marked as a duplicate. #5819 was closed by a commit tied to PR <a href="https://github.com/MetrolistGroup/Metrolist/pull/5796">#5796</a>, titled &#8220;fix(desktop): fill PipeWire buffers with whole periods&#8221;.</p>
+<p>Here&#8217;s how I read that title next to my <code>pw-top</code> numbers. When PipeWire resamples, the number of input samples it needs per cycle isn&#8217;t a round number. With a quantum of 1024 at 48 kHz, a 44.1 kHz stream has to supply 1024 × 44100 &#47; 48000 = 940.8 samples per cycle, so some cycles need 940 and some need 941. A program that doesn&#8217;t fill each request exactly falls short on some cycles, and those are the xruns. I haven&#8217;t read the PR&#8217;s code, so treat this as my guess.</p>
+<p>I downloaded the 14.2.0 AppImage from the <a href="https://github.com/MetrolistGroup/Metrolist/releases">releases page</a> and kept the same archbox. Every song plays clean now, &#8220;In Waves&#8221; included.</p>
+<p>Cleanup was short. I deleted <code>10-rates.conf</code>, since the fix lives in the app. The <code>force-quantum</code> and <code>force-rate</code> settings from <code>pw-metadata</code> don&#8217;t survive a PipeWire restart, and setting them to <code>0</code> clears them right away.</p>
+<p>Last thing: I wanted to start the new version from dmenu, the same way I did for Claude Desktop in <a href="2026-12-18-launch-claude-desktop-dmenu-distrobox-alpine-linux.html">my dmenu and distrobox post</a>. Inside archbox:</p>
+<div class="fz-pane" style="margin:0 0 var(--space-2)"><div class="fz-pane-title">archbox</div><div class="fz-pane-body"><span class="p">fz1 ~ $</span> distrobox-export --bin App/metrolist-desktop-linux-x64-14.2.0.AppImage --export-path ~/.local/bin</div></div>
+<p>That writes a small launcher into <code>~&#47;.local&#47;bin</code>, which is already in my <code>$PATH</code>, so dmenu picks it up. The launcher points at that exact file, so when the next version comes out I&#8217;ll export it again.</p>
+<h2 id="0x06.-references"><span class="hex">0x06.</span> REFERENCES</h2>
+<ul>
+<li><a href="https://github.com/MetrolistGroup/Metrolist/issues/5819">Metrolist issue #5819: Playback stuttering (crackling?) with specific songs</a></li>
+<li><a href="https://github.com/MetrolistGroup/Metrolist/issues/5755">Metrolist issue #5755: Chopped audio</a></li>
+<li><a href="https://github.com/MetrolistGroup/Metrolist/pull/5796">Metrolist PR #5796: fix(desktop): fill PipeWire buffers with whole periods</a></li>
+<li><a href="https://github.com/MetrolistGroup/Metrolist/releases">Metrolist releases</a></li>
+</ul>
+<p>Keep Moving Forward.</p>
+<p class="back"><a href="../POST.html">&lt;&lt; RETURN TO LOGS</a></p>
+</article></div>
+</main>
+<hr class="fz-rule">
+<footer class="sig">
+<p>All posts on this website are licensed with:<br>
+Attribution-NonCommercial-ShareAlike 4.0 International <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">(CC-BY-NC-SA-4.0)</a></p>
+<p>This website can be accessed with a browser that has JavaScript Disabled.<br>
+This website can be accessed with a browser that using LibreJS add-on.<br>
+This website can be accessed via Tor Browser and still loads in a second, without any CDN / JavaScript Traps problem.</p>
+<p>If you are using "SmartPhone" or any devices that has Vertical Screen, it just works. Flip it to horizontal for the tactical two-thumb view (make sure you enable Automatic horizontal screen on your phone settings)</p>
+<p>To run this page offline, simply save the page as html | <kbd>CTRL + S</kbd> in most browser.<br>
+To run this whole website offline, simply clone the <a href="https://codeberg.org/faustzero1/pages">repo</a> on your local machine.</p>
+<div class="lockup"><img src="../img/lockup-rocky.svg" alt="Mountain ridge with one red flank"><p class="wm">FAUSTZERO.ONE</p><p class="mt">Keep Moving Forward.</p></div>
+</footer>
+</div>
+</body>
+</html>
