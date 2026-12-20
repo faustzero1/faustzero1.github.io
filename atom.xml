@@ -4,8 +4,9 @@
 <link href="https://faustzero.one/"/>
 <link rel="self" href="https://faustzero.one/atom.xml"/>
 <id>https://faustzero.one/</id>
-<updated>2026-12-19T00:00:00Z</updated>
+<updated>2026-12-20T00:00:00Z</updated>
 <author><name>Fauzi Ramadaniza</name></author>
+<entry><title>Workout Log: Sunday, 2026-12-20</title><link href="https://faustzero.one/post/2026-12-20-workout-log.html"/><id>https://faustzero.one/post/2026-12-20-workout-log.html</id><updated>2026-12-20T00:00:00Z</updated><category term="WorkoutLogs"/></entry>
 <entry><title>Linux Hardening: Find and Fix an Empty Root Password</title><link href="https://faustzero.one/post/2026-12-19-empty-root-password-linux-hardening.html"/><id>https://faustzero.one/post/2026-12-19-empty-root-password-linux-hardening.html</id><updated>2026-12-19T00:00:00Z</updated><category term="OPSEC"/></entry>
 <entry><title>Fix Metrolist Crackling on Linux: Find PipeWire Xruns With pw-top</title><link href="https://faustzero.one/post/2026-12-19-metrolist-crackling-pipewire-xruns-linux.html"/><id>https://faustzero.one/post/2026-12-19-metrolist-crackling-pipewire-xruns-linux.html</id><updated>2026-12-19T00:00:00Z</updated><category term="Linux"/></entry>
 <entry><title>Reboot Without sudo or doas Using loginctl on a Minimal Linux Setup</title><link href="https://faustzero.one/post/2026-12-19-loginctl-reboot-without-sudo-doas.html"/><id>https://faustzero.one/post/2026-12-19-loginctl-reboot-without-sudo-doas.html</id><updated>2026-12-19T00:00:00Z</updated><category term="Linux"/></entry>
@@ -25,5 +26,4 @@
 <entry><title>My Hardstyle music collections</title><link href="https://faustzero.one/post/FZ1-20220913-02x0.html"/><id>https://faustzero.one/post/FZ1-20220913-02x0.html</id><updated>2022-09-13T00:00:00Z</updated><category term="Music"/></entry>
 <entry><title>Markdown Line Break Guide</title><link href="https://faustzero.one/post/FZ1-20220913-01x0.html"/><id>https://faustzero.one/post/FZ1-20220913-01x0.html</id><updated>2022-09-13T00:00:00Z</updated><category term="Guide"/></entry>
 <entry><title>I decided to use ssg by Roman Zolotarev</title><link href="https://faustzero.one/post/FZ1-20220912-01x0.html"/><id>https://faustzero.one/post/FZ1-20220912-01x0.html</id><updated>2022-09-12T00:00:00Z</updated><category term="Note"/></entry>
-<entry><title>Awaken</title><link href="https://faustzero.one/post/FZ1-20220911-01x0.html"/><id>https://faustzero.one/post/FZ1-20220911-01x0.html</id><updated>2022-09-11T00:00:00Z</updated><category term="Info"/></entry>
 </feed>
