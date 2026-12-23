@@ -4,8 +4,9 @@
 <link href="https://faustzero.one/"/>
 <link rel="self" href="https://faustzero.one/atom.xml"/>
 <id>https://faustzero.one/</id>
-<updated>2026-12-22T00:00:00Z</updated>
+<updated>2026-12-23T00:00:00Z</updated>
 <author><name>Fauzi Ramadaniza</name></author>
+<entry><title>How to Install Minecraft Bedrock on Alpine Linux (Flatpak)</title><link href="https://faustzero.one/post/2026-12-23-minecraft-bedrock-alpine-linux-flatpak.html"/><id>https://faustzero.one/post/2026-12-23-minecraft-bedrock-alpine-linux-flatpak.html</id><updated>2026-12-23T00:00:00Z</updated><category term="Linux"/></entry>
 <entry><title>Workout Log: Tuesday, 2026-12-22</title><link href="https://faustzero.one/post/2026-12-22-workout-log.html"/><id>https://faustzero.one/post/2026-12-22-workout-log.html</id><updated>2026-12-22T00:00:00Z</updated><category term="WorkoutLogs"/></entry>
 <entry><title>BusyBox on Alpine Linux: One Binary, Many Commands</title><link href="https://faustzero.one/post/2026-12-22-busybox-alpine-linux.html"/><id>https://faustzero.one/post/2026-12-22-busybox-alpine-linux.html</id><updated>2026-12-22T00:00:00Z</updated><category term="Linux"/></entry>
 <entry><title>Workout Log: Monday, 2026-12-21</title><link href="https://faustzero.one/post/2026-12-21-workout-log.html"/><id>https://faustzero.one/post/2026-12-21-workout-log.html</id><updated>2026-12-21T00:00:00Z</updated><category term="WorkoutLogs"/></entry>
@@ -25,5 +26,4 @@
 <entry><title>ThinkPad Buyer Guide</title><link href="https://faustzero.one/post/FZ1-20220915-01x0.html"/><id>https://faustzero.one/post/FZ1-20220915-01x0.html</id><updated>2022-09-15T00:00:00Z</updated><category term="Resource"/></entry>
 <entry><title>Why this website is White and Black and Very Dark Grey</title><link href="https://faustzero.one/post/FZ1-20220914-03x0.html"/><id>https://faustzero.one/post/FZ1-20220914-03x0.html</id><updated>2022-09-14T00:00:00Z</updated><category term="Info"/></entry>
 <entry><title>Things that every man should be and do it</title><link href="https://faustzero.one/post/FZ1-20220914-02x0.html"/><id>https://faustzero.one/post/FZ1-20220914-02x0.html</id><updated>2022-09-14T00:00:00Z</updated><category term="Note"/></entry>
-<entry><title>My Resources Reference</title><link href="https://faustzero.one/post/FZ1-20220914-01x0.html"/><id>https://faustzero.one/post/FZ1-20220914-01x0.html</id><updated>2022-09-14T00:00:00Z</updated><category term="Resource"/></entry>
 </feed>

@@ -1,0 +1,128 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Install Minecraft Bedrock on Alpine Linux (Flatpak) | Fauzi Ramadaniza</title>
+<meta name="description" content="Minecraft Bedrock has no official Linux version, and Alpine Linux uses musl instead of glibc. An unofficial launcher on Flathub runs the Android version...">
+<link rel="canonical" href="https://faustzero.one/post/2026-12-23-minecraft-bedrock-alpine-linux-flatpak.html">
+<meta property="og:title" content="How to Install Minecraft Bedrock on Alpine Linux (Flatpak) | Fauzi Ramadaniza">
+<meta property="og:description" content="Minecraft Bedrock has no official Linux version, and Alpine Linux uses musl instead of glibc. An unofficial launcher on Flathub runs the Android version...">
+<meta property="og:url" content="https://faustzero.one/post/2026-12-23-minecraft-bedrock-alpine-linux-flatpak.html">
+<meta property="og:image" content="https://faustzero.one/img/cover/2026-12-23-minecraft-bedrock-alpine-linux-flatpak.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="FaustZero.One" href="../atom.xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="fz">
+<div class="fz-page">
+<header class="fz-sys"><h1><a href="../index.html" style="border:0;background:none;color:inherit">FAUSTZERO.ONE</a></h1>[ <span class="fz-st">v2026.10</span> ]
+&gt; Cloud / DevOps Engineer in training.
+&gt; Iron Lifter.
+&gt; Alpine Linux Operator | INTJ-T
+<span class="fz-cm">// Keep Moving Forward.</span></header>
+<hr class="fz-rule">
+<nav class="fz-nav" aria-label="Site"><a href="../index.html">./index</a> <a href="../POST.html" aria-current="page">./POST</a> <a href="../PROJECT.html">./PROJECT</a> <a href="../ABOUT.html">./ABOUT</a> <a href="../CONTACT.html">./CONTACT</a></nav>
+<hr class="fz-rule">
+<main>
+<div class="wrap"><article class="read">
+<h1 id="linux-how-to-install-minecraft-bedrock-on-alpine-linux-flatpak">[Linux] How to Install Minecraft Bedrock on Alpine Linux (Flatpak)</h1>
+<pre><code>Date-published: 2026-12-23
+Tags: #Linux
+</code></pre>
+<hr/>
+<blockquote>
+<p><strong>TL;DR:</strong> Minecraft Bedrock has no official Linux version, and Alpine Linux uses musl instead of glibc. An unofficial launcher on Flathub runs the Android version from your own Google Play account, and Flatpak brings the glibc it needs. You have to own Minecraft on Google Play.</p>
+</blockquote>
+<p>I bought Minecraft on Google Play a while ago, during a sale.<br/>
+Tonight I wanted to play it on my laptop, a ThinkPad X13 running Alpine Linux and dwm.</p>
+<p>This is my world running on it. The game comes from Google Play through my own account, so it&#8217;s the original paid version and not a pirated copy.</p>
+<p><img src="../img/2026-12-23-minecraft-alpine-linux/in-world.webp" alt="Minecraft Bedrock running on Alpine Linux with dwm, a pig on a grass hill and a 60 FPS counter in the corner" width="1920" height="1080" loading="lazy" style="height:auto;border:1px solid #333"></p>
+<h2 id="0x01.-what-you-need"><span class="hex">0x01.</span> WHAT YOU NEED</h2>
+<ul>
+<li>Minecraft bought on Google Play. A copy from the Microsoft Store, Xbox or another store doesn&#8217;t count here.</li>
+<li>Alpine Linux on x86_64 with a working desktop.</li>
+<li>The <code>community</code> repository enabled in <code>&#47;etc&#47;apk&#47;repositories</code>, because that&#8217;s where Alpine keeps the <code>flatpak</code> package.</li>
+</ul>
+<p>The launcher is called Minecraft Bedrock Launcher, or <code>mcpelauncher</code>. It&#8217;s a community project and has nothing to do with Mojang or Microsoft.<br/>
+A new Minecraft update can stop working until the launcher catches up, and the project itself advises against buying Minecraft only for this.</p>
+<p>If you own Java Edition, you don&#8217;t need any of this. The Alpine wiki has a page for <a href="https://wiki.alpinelinux.org/wiki/Prism_Launcher">Prism Launcher</a>.</p>
+<h2 id="0x02.-why-flatpak-works-on-musl"><span class="hex">0x02.</span> WHY FLATPAK WORKS ON MUSL</h2>
+<p>The launcher isn&#8217;t an emulator. It loads the Android version of the game directly and translates what the game asks from Android into something Linux understands. If you know Wine, it&#8217;s the same kind of idea.</p>
+<p>The catch is that the launcher is built for glibc, the C library most distributions use. Alpine Linux uses musl.</p>
+<p>My first idea was distrobox, because <a href="2026-12-18-launch-claude-desktop-dmenu-distrobox-alpine-linux.html">that&#8217;s where my other glibc apps live</a>.<br/>
+Flatpak turned out to be simpler for this one. A Flatpak app runs on top of a runtime that already includes glibc, so it doesn&#8217;t matter which C library the host uses.</p>
+<h2 id="0x03.-install-flatpak-and-the-launcher"><span class="hex">0x03.</span> INSTALL FLATPAK AND THE LAUNCHER</h2>
+<p>I didn&#8217;t have Flatpak on this laptop before tonight, so I started there:</p>
+<pre><code>doas apk add flatpak
+</code></pre>
+<p>Next, add Flathub, the repository that hosts the launcher:</p>
+<pre><code>flatpak remote-add --user --if-not-exists flathub https:&#47;&#47;dl.flathub.org&#47;repo&#47;flathub.flatpakrepo
+</code></pre>
+<p>Then install the launcher:</p>
+<pre><code>flatpak install --user flathub io.mrarm.mcpelauncher
+</code></pre>
+<p><code>--user</code> installs it in my home directory, so these two commands don&#8217;t need <code>doas</code>. The launcher is a 133 MiB download, and Flatpak also pulls in the runtime if you don&#8217;t have it yet.</p>
+<p>Now start it:</p>
+<pre><code>flatpak run io.mrarm.mcpelauncher
+</code></pre>
+<h2 id="0x04.-sign-in-with-two-different-passwords"><span class="hex">0x04.</span> SIGN IN, WITH TWO DIFFERENT PASSWORDS</h2>
+<p><img src="../img/2026-12-23-minecraft-alpine-linux/google-sign-in.webp" alt="Minecraft Bedrock Launcher sign in screen with a Sign in with Google button and a security notice about the access token" width="1920" height="1080" loading="lazy" style="height:auto;border:1px solid #333"></p>
+<p>Click Sign in with Google and use the account that bought Minecraft. This is your normal Google password.</p>
+<p>After that, the launcher asks for a second password. This one confused me at first, because I thought it wanted my Google password again.<br/>
+It doesn&#8217;t. The second password encrypts the Google Play access token that the launcher keeps on your disk.</p>
+<p>You can leave it blank. The launcher then generates a password and saves it in its own config, and it warns you that any program on your disk can reach the token.<br/>
+I&#8217;d set one. Make up a new password for it and don&#8217;t reuse your Google password. I let <a href="2026-12-15-keepassxc-offline-password-manager.html">KeePassXC</a> generate mine.</p>
+<p>The launcher asks for that second password every time it starts:</p>
+<p><img src="../img/2026-12-23-minecraft-alpine-linux/unlock-credentials.webp" alt="Unlock Credentials screen in the launcher saying this is not your Google Account Password, with an empty password field" width="1920" height="1080" loading="lazy" style="height:auto;border:1px solid #333"></p>
+<h2 id="0x05.-download-and-play"><span class="hex">0x05.</span> DOWNLOAD AND PLAY</h2>
+<p>Look at the version under the green button before you click it. The first time, the button downloads the game and then starts it.</p>
+<p><img src="../img/2026-12-23-minecraft-alpine-linux/launcher-play.webp" alt="Launcher v1.8.8 home screen with a Play button for Minecraft 1.26.70.3 and a warning that compatibility for 1.26.71.1 is unknown" width="1920" height="1080" loading="lazy" style="height:auto;border:1px solid #333"></p>
+<p>I&#8217;m on launcher v1.8.8, which supports Minecraft 1.26.70.3.<br/>
+Google Play already had 1.26.71.1, and the red box says the launcher doesn&#8217;t know yet if that one works. I stayed on 1.26.70.3.</p>
+<p>If your button shows a version the launcher doesn&#8217;t support, click the pencil next to the profile name and pick another one under Version.</p>
+<p><img src="../img/2026-12-23-minecraft-alpine-linux/main-menu.webp" alt="Minecraft Bedrock v26.70 main menu on Alpine Linux with Play, Settings, Realms and Marketplace buttons" width="1920" height="1080" loading="lazy" style="height:auto;border:1px solid #333"></p>
+<p>The game calls itself v26.70 in the menu. It&#8217;s the same version.</p>
+<p>I haven&#8217;t signed in to a Microsoft account in the game, so I only played in a local world and can&#8217;t tell you how multiplayer behaves. The Flathub page says joining friends through Xbox Live usually times out or crashes the game.</p>
+<h2 id="0x06.-open-it-from-dmenu"><span class="hex">0x06.</span> OPEN IT FROM DMENU</h2>
+<p>I start everything from dmenu, and I don&#8217;t want to type <code>flatpak run io.mrarm.mcpelauncher</code> every time.<br/>
+dmenu only lists programs it finds in <code>$PATH</code>, so I made a small script called <code>minecraft</code>:</p>
+<pre><code>printf &#39;#!&#47;bin&#47;sh\nexec flatpak run io.mrarm.mcpelauncher "$@"\n&#39; | doas tee &#47;usr&#47;local&#47;bin&#47;minecraft &#62;&#47;dev&#47;null
+doas chmod 755 &#47;usr&#47;local&#47;bin&#47;minecraft
+</code></pre>
+<p>The first line writes the script, and the second one makes it executable. Now I type <code>min</code> and press Enter:</p>
+<p><img src="../img/2026-12-23-minecraft-alpine-linux/dmenu-minecraft.webp" alt="dmenu bar with min typed in and minecraft highlighted in red" width="1280" height="24" loading="lazy" style="height:auto;border:1px solid #333"></p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://flathub.org/apps/io.mrarm.mcpelauncher">Minecraft Bedrock Launcher on Flathub</a></li>
+<li><a href="https://minecraft-linux.github.io/">mcpelauncher documentation</a></li>
+<li><a href="https://github.com/minecraft-linux/mcpelauncher-manifest/releases">mcpelauncher releases</a></li>
+<li><a href="https://wiki.alpinelinux.org/wiki/Flatpak">Flatpak on the Alpine Linux wiki</a></li>
+</ul>
+<p>Keep Moving Forward.</p>
+<p class="back"><a href="../POST.html">&lt;&lt; RETURN TO LOGS</a></p>
+</article></div>
+</main>
+<hr class="fz-rule">
+<footer class="sig">
+<p>All posts on this website are licensed with:<br>
+Attribution-NonCommercial-ShareAlike 4.0 International <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">(CC-BY-NC-SA-4.0)</a></p>
+<p>This website can be accessed with a browser that has JavaScript Disabled.<br>
+This website can be accessed with a browser that using LibreJS add-on.<br>
+This website can be accessed via Tor Browser and still loads in a second, without any CDN / JavaScript Traps problem.</p>
+<p>If you are using "SmartPhone" or any devices that has Vertical Screen, it just works. Flip it to horizontal for the tactical two-thumb view (make sure you enable Automatic horizontal screen on your phone settings)</p>
+<p>To run this page offline, simply save the page as html | <kbd>CTRL + S</kbd> in most browser.<br>
+To run this whole website offline, simply clone the <a href="https://codeberg.org/faustzero1/pages">repo</a> on your local machine.</p>
+<div class="lockup"><img src="../img/lockup-rocky.svg" alt="Mountain ridge with one red flank"><p class="wm">FAUSTZERO.ONE</p><p class="mt">Keep Moving Forward.</p></div>
+</footer>
+</div>
+</body>
+</html>
