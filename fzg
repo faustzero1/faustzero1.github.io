@@ -12,6 +12,7 @@
 #   fzg ship ["message"]    build, commit, push
 #
 # Posts live in _src/post/*.md. Files named WIP-* or _* are drafts and never published.
+# "Related: slug slug" in a post's meta block prints links to those posts at the end of it.
 set -eu
 
 SRC=_src
@@ -26,6 +27,36 @@ die() { printf 'fzg: %s\n' "$*" >&2; exit 1; }
 
 # html-escape stdin
 esc() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's/"/\&quot;/g'; }
+
+# json-escape stdin ("<" too, so a title can never close the <script> tag)
+jesc() { sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e 's/</\\u003c/g'; }
+
+# field NAME FILE -> the date in the first "NAME: YYYY-MM-DD" line, or nothing
+field() { sed -n "s/^$1:[[:space:]]*\([0-9-]*\).*/\1/p" "$2" | head -n 1; }
+
+# ldjson TITLE DESC PUBLISHED UPDATED IMAGE URL: BlogPosting data for search engines. It is data, not a script.
+# DESC and UPDATED are left out when empty.
+ldjson() {
+	printf '<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "BlogPosting",\n'
+	printf '  "headline": "%s",\n' "$(printf '%s' "$1" | jesc)"
+	[ -z "$2" ] || printf '  "description": "%s",\n' "$(printf '%s' "$2" | jesc)"
+	printf '  "author": { "@type": "Person", "name": "%s", "url": "%s/" },\n  "datePublished": "%s",\n' "$AUTHOR" "$SITE_URL" "$3"
+	[ -z "$4" ] || printf '  "dateModified": "%s",\n' "$4"
+	printf '  "image": "%s",\n  "mainEntityOfPage": "%s"\n}\n</script>\n' "$5" "$6"
+}
+
+# related FILE: the "Related: slug slug" line of a post as a list of links. A slug that is not a live post stops the build.
+related() {
+	_r=$(sed -n 's/^Related:[[:space:]]*//p' "$1" | head -n 1)
+	[ -n "$_r" ] || return 0
+	printf '<h2 id="related">Related</h2>\n<ul>\n'
+	for _s in $_r; do
+		case $_s in WIP-*|_*) die "related post is a draft: $_s (in $1)" ;; esac
+		[ -f "$SRC/post/$_s.md" ] || die "related post missing: $_s (in $1)"
+		printf '<li><a href="%s.html">%s</a></li>\n' "$_s" "$(meta "$SRC/post/$_s.md" | cut -f3 | esc)"
+	done
+	printf '</ul>\n'
+}
 
 # meta FILE -> "date<TAB>category<TAB>title<TAB>time"
 # Reads your 2022 format: "# [Note] Title" on line 1, then "Date-published:" (or "Date:") and "Tags:".
@@ -133,7 +164,7 @@ page() {
 	_t=$(printf '%s' "$1" | esc | sed 's/[&|\\]/\\&/g')
 	_d=$(printf '%s' "$6" | esc | sed 's/[&|\\]/\\&/g')
 	sed -e "s|@TITLE@|$_t|g" -e "s|@DESC@|$_d|g" -e "s|@URL@|$7|g" -e "s|@IMG@|${8:-$SITE_URL/img/og.png}|g" -e "s|@ROOT@|$2|g" \
-		-e "s|data-p=\"$3\"|aria-current=\"page\"|" -e 's| data-p="[^"]*"||g' \
+		-e "s|@HOME@|${2:-./}|g" -e "s|data-p=\"$3\"|aria-current=\"page\"|" -e 's| data-p="[^"]*"||g' \
 		"$SRC/_header.html" > "$5"
 	cat "$4" >> "$5"
 	sed -e "s|@ROOT@|$2|g" "$SRC/_footer.html" >> "$5"
@@ -156,7 +187,7 @@ build() {
 		case $b in WIP-*|_*) continue ;; esac
 		m=$(meta "$f")
 		d=$(printf '%s' "$m" | cut -f1); c=$(printf '%s' "$m" | cut -f2); t=$(printf '%s' "$m" | cut -f3); tm=$(printf '%s' "$m" | cut -f4)
-		dw=$(sed -n 's/^Date-written:[[:space:]]*\([0-9-]*\).*/\1/p' "$f" | head -n 1)
+		dw=$(field Date-written "$f"); du=$(field Date-updated "$f")
 		printf '%s\t%s\t%s\t%s\t%s %s\t%s\n' "$d" "$b" "$c" "$t" "$d" "$tm" "${dw:--}" >> "$tmp/index.tsv"
 		{
 			printf '<div class="wrap"><article class="read">\n'
@@ -167,14 +198,17 @@ build() {
 			lowdown -thtml --html-no-skiphtml --html-no-escapehtml "$f" |
 				sed -e 's|<h2\([^>]*\)>\(0x[0-9A-Fa-f]*\.\)|<h2\1><span class="hex">\2</span>|' \
 					-e 's|^\(<h1[^>]*>\)\[[^]]*\] *|\1|' \
-					-e 's|\(Date-published: [0-9-]*\) [0-9][0-9]:[0-9][0-9]|\1|'
+					-e 's|\(Date-published: [0-9-]*\) [0-9][0-9]:[0-9][0-9]|\1|' \
+					-e '1,/^<\/code><\/pre>/{/^Related: /d;}' \
+					-e '1,/^<\/code><\/pre>/{/^\(<pre><code>\)\{0,1\}Date[a-z-]*: /s|[0-9]\{4\}-[0-9][0-9]-[0-9][0-9]|<time datetime="&">&</time>|;}'
+			related "$f"
 			printf '<p class="back"><a href="../POST.html">&lt;&lt; RETURN TO LOGS</a> <a href="%s/%s.md">./markdown</a></p>\n</article></div>\n' "$SRC_URL" "$b"
 		} > "$tmp/body"
-		# feed copy of the post: no wrapper, h1 or back link, every relative URL made absolute
-		sed -e '/^<div class="wrap">/d' -e '/^<h1/d' -e '/^<p class="back">/,$d' \
+		# feed copy of the post: no wrapper, h1, related list or back link, every relative URL made absolute
+		sed -e '/^<div class="wrap">/d' -e '/^<h1/d' -e '/^<h2 id="related">Related/,$d' -e '/^<p class="back">/,$d' \
 			-e "s|src=\"\.\./|src=\"$SITE_URL/|g" -e "s|href=\"\.\./|href=\"$SITE_URL/|g" \
 			-e "s|href=\"\([^\":/#]*\.html\)|href=\"$SITE_URL/post/\1|g" "$tmp/body" | esc > "$tmp/$b.feed"
-		ds=$(desc "$f"); [ -n "$ds" ] || ds=$SITE_DESC
+		pd=$(desc "$f"); ds=${pd:-$SITE_DESC}
 		# share card: img/cover/SLUG.png (1200x630, og:image) + img/cover/dev.to/SLUG.png (1000x420, dev.to cover).
 		# Redrawn only when the post or fzg is newer than the card. "Cover: img/x.png" in a post overrides og:image.
 		im=$SITE_URL/img/og.png
@@ -189,6 +223,8 @@ build() {
 		fi
 		cu=$(sed -n 's/^Cover:[[:space:]]*//p' "$f" | head -n 1)
 		[ -n "$cu" ] && im=$SITE_URL/${cu#/}
+		# a void years post went online the day it was written, not the day it is about
+		ldjson "$t" "$pd" "${dw:-$d}" "$du" "$im" "$SITE_URL/post/$b.html" >> "$tmp/body"
 		page "$t | Fauzi Ramadaniza" "../" POST "$tmp/body" "post/$b.html" "$ds" "$SITE_URL/post/$b.html" "$im"
 		n=$((n + 1))
 	done
@@ -228,11 +264,12 @@ build() {
 		b=${p##*/}; b=${b%.html}
 		case $b in _*) continue ;; esac
 		t=$(sed -n '1s/^<!-- title: \(.*\) -->$/\1/p' "$p"); [ -n "$t" ] || t=$b
-		sed '1{/^<!-- title: /d;}' "$p" | inject POSTS "$tmp/all" | inject LATEST "$tmp/latest" | inject TRAINING "$tmp/training" | inject GYM "$tmp/gymall" > "$tmp/body"
+		ds=$(sed -n '2s/^<!-- desc: \(.*\) -->$/\1/p' "$p"); [ -n "$ds" ] || ds=$SITE_DESC
+		sed -e '1{/^<!-- title: /d;}' -e '2{/^<!-- desc: /d;}' "$p" | inject POSTS "$tmp/all" | inject LATEST "$tmp/latest" | inject TRAINING "$tmp/training" | inject GYM "$tmp/gymall" > "$tmp/body"
 		case $b in index) u="$SITE_URL/" ;; *) u="$SITE_URL/$b.html" ;; esac
 		# 404.html is served at any depth, so its links start from /
 		case $b in 404) r=/ ;; *) r= ;; esac
-		page "$t" "$r" "$b" "$tmp/body" "$b.html" "$SITE_DESC" "$u"
+		page "$t" "$r" "$b" "$tmp/body" "$b.html" "$ds" "$u"
 	done
 
 	# Atom feed, newest 20, full posts

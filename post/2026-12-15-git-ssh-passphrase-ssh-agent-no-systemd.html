@@ -27,12 +27,12 @@
 </head>
 <body class="fz">
 <div class="fz-page">
-<header class="top"><a class="brand" href="../index.html"><img src="../img/wordmark-dark.svg" alt="" width="84" height="28">FAUSTZERO.ONE</a>
-<nav class="fz-nav" aria-label="Site"><a href="../index.html">./index</a> <a href="../POST.html" aria-current="page">./POST</a> <a href="../PROJECT.html">./PROJECT</a> <a href="../ABOUT.html">./ABOUT</a> <a href="../CONTACT.html">./CONTACT</a></nav></header>
+<header class="top"><a class="brand" href="../"><img src="../img/wordmark-dark.svg" alt="" width="84" height="28">FAUSTZERO.ONE</a>
+<nav class="fz-nav" aria-label="Site"><a href="../">./index</a> <a href="../POST.html" aria-current="page">./POST</a> <a href="../PROJECT.html">./PROJECT</a> <a href="../ABOUT.html">./ABOUT</a> <a href="../CONTACT.html">./CONTACT</a></nav></header>
 <main>
 <div class="wrap"><article class="read">
 <h1 id="linux-how-i-stopped-git-asking-for-my-ssh-passphrase-no-systemd">How I stopped git asking for my SSH passphrase (no systemd)</h1>
-<pre><code>Date-published: 2026-12-15
+<pre><code>Date-published: <time datetime="2026-12-15">2026-12-15</time>
 Tags: #Linux
 </code></pre>
 <hr/>
@@ -149,8 +149,25 @@ Cloning into 'dotfiles'...
 <h2 id="0x07.-note-to-self"><span class="hex">0x07.</span> NOTE TO SELF</h2>
 <p>Before editing config, check whether the process that should do the job is running at all. Here that check was one <code>echo $SSH_AUTH_SOCK</code>.</p>
 <p>Keep Moving Forward.</p>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="2026-12-16-rustdesk-display-server-tty-alpine-linux.html">Fix RustDesk &quot;Unsupported display server tty&quot; on Alpine Linux</a></li>
+<li><a href="2026-12-19-loginctl-reboot-without-sudo-doas.html">Reboot Without sudo or doas Using loginctl on a Minimal Linux Setup</a></li>
+</ul>
 <p class="back"><a href="../POST.html">&lt;&lt; RETURN TO LOGS</a> <a href="https://github.com/faustzero1/faustzero1.github.io/blob/master/_src/post/2026-12-15-git-ssh-passphrase-ssh-agent-no-systemd.md">./markdown</a></p>
 </article></div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How I stopped git asking for my SSH passphrase (no systemd)",
+  "description": "Alpine with OpenRC and a bare startx session never starts an ssh-agent, so git asks for the SSH key passphrase on every commit and push. The fix is...",
+  "author": { "@type": "Person", "name": "Fauzi Ramadaniza", "url": "https://faustzero.one/" },
+  "datePublished": "2026-12-15",
+  "image": "https://faustzero.one/img/cover/2026-12-15-git-ssh-passphrase-ssh-agent-no-systemd.png",
+  "mainEntityOfPage": "https://faustzero.one/post/2026-12-15-git-ssh-passphrase-ssh-agent-no-systemd.html"
+}
+</script>
 </main>
 <footer class="sig">
 <div class="lockup"><img src="../img/lockup-rocky.svg" alt="Mountain ridge with one red flank"><p class="wm">FAUSTZERO.ONE</p><p class="mt">Keep Moving Forward.</p></div>

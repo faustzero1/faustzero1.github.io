@@ -3,6 +3,7 @@
 ```
 Date-published: 2026-12-19 22:50
 Tags: #OPSEC
+Related: 2026-12-15-keepassxc-offline-password-manager 2026-12-19-loginctl-reboot-without-sudo-doas
 ```
 
 ---
