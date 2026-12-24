@@ -1,6 +1,6 @@
 # faustzero.one
 
-Personal site of Fauzi Ramadaniza. Design: FaustZero.One v2026.10. Static HTML, one stylesheet, zero JavaScript.
+Personal site of Fauzi Ramadaniza. Design: FaustZero.One v2026.12. Static HTML, one stylesheet, zero JavaScript.
 Built by `fzg`, a POSIX sh generator in the spirit of [ssg](https://romanzolotarev.com/ssg.html).
 
 ## Use

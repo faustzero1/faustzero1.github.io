@@ -6,24 +6,1541 @@
 <id>https://faustzero.one/</id>
 <updated>2026-12-23T00:00:00Z</updated>
 <author><name>Fauzi Ramadaniza</name></author>
-<entry><title>Workout Log: Tuesday, 2026-12-23</title><link href="https://faustzero.one/post/2026-12-23-workout-log.html"/><id>https://faustzero.one/post/2026-12-23-workout-log.html</id><updated>2026-12-23T00:00:00Z</updated><category term="WorkoutLogs"/></entry>
-<entry><title>How to Install Minecraft Bedrock on Alpine Linux (Flatpak)</title><link href="https://faustzero.one/post/2026-12-23-minecraft-bedrock-alpine-linux-flatpak.html"/><id>https://faustzero.one/post/2026-12-23-minecraft-bedrock-alpine-linux-flatpak.html</id><updated>2026-12-23T00:00:00Z</updated><category term="Linux"/></entry>
-<entry><title>Workout Log: Tuesday, 2026-12-22</title><link href="https://faustzero.one/post/2026-12-22-workout-log.html"/><id>https://faustzero.one/post/2026-12-22-workout-log.html</id><updated>2026-12-22T00:00:00Z</updated><category term="WorkoutLogs"/></entry>
-<entry><title>BusyBox on Alpine Linux: One Binary, Many Commands</title><link href="https://faustzero.one/post/2026-12-22-busybox-alpine-linux.html"/><id>https://faustzero.one/post/2026-12-22-busybox-alpine-linux.html</id><updated>2026-12-22T00:00:00Z</updated><category term="Linux"/></entry>
-<entry><title>Workout Log: Monday, 2026-12-21</title><link href="https://faustzero.one/post/2026-12-21-workout-log.html"/><id>https://faustzero.one/post/2026-12-21-workout-log.html</id><updated>2026-12-21T00:00:00Z</updated><category term="WorkoutLogs"/></entry>
-<entry><title>Workout Log: Sunday, 2026-12-20</title><link href="https://faustzero.one/post/2026-12-20-workout-log.html"/><id>https://faustzero.one/post/2026-12-20-workout-log.html</id><updated>2026-12-20T00:00:00Z</updated><category term="WorkoutLogs"/></entry>
-<entry><title>Linux Hardening: Find and Fix an Empty Root Password</title><link href="https://faustzero.one/post/2026-12-19-empty-root-password-linux-hardening.html"/><id>https://faustzero.one/post/2026-12-19-empty-root-password-linux-hardening.html</id><updated>2026-12-19T00:00:00Z</updated><category term="OPSEC"/></entry>
-<entry><title>Fix Metrolist Crackling on Linux: Find PipeWire Xruns With pw-top</title><link href="https://faustzero.one/post/2026-12-19-metrolist-crackling-pipewire-xruns-linux.html"/><id>https://faustzero.one/post/2026-12-19-metrolist-crackling-pipewire-xruns-linux.html</id><updated>2026-12-19T00:00:00Z</updated><category term="Linux"/></entry>
-<entry><title>Reboot Without sudo or doas Using loginctl on a Minimal Linux Setup</title><link href="https://faustzero.one/post/2026-12-19-loginctl-reboot-without-sudo-doas.html"/><id>https://faustzero.one/post/2026-12-19-loginctl-reboot-without-sudo-doas.html</id><updated>2026-12-19T00:00:00Z</updated><category term="Linux"/></entry>
-<entry><title>Launch Claude Desktop from dmenu via distrobox on Alpine Linux</title><link href="https://faustzero.one/post/2026-12-18-launch-claude-desktop-dmenu-distrobox-alpine-linux.html"/><id>https://faustzero.one/post/2026-12-18-launch-claude-desktop-dmenu-distrobox-alpine-linux.html</id><updated>2026-12-18T00:00:00Z</updated><category term="Linux"/></entry>
-<entry><title>Generate og:image from SVG with rsvg-convert on Alpine Linux</title><link href="https://faustzero.one/post/2026-12-17-og-image-rsvg-convert-alpine-linux.html"/><id>https://faustzero.one/post/2026-12-17-og-image-rsvg-convert-alpine-linux.html</id><updated>2026-12-17T00:00:00Z</updated><category term="Guide"/></entry>
-<entry><title>Fix RustDesk "Unsupported display server tty" on Alpine Linux</title><link href="https://faustzero.one/post/2026-12-16-rustdesk-display-server-tty-alpine-linux.html"/><id>https://faustzero.one/post/2026-12-16-rustdesk-display-server-tty-alpine-linux.html</id><updated>2026-12-16T00:00:00Z</updated><category term="Linux"/></entry>
-<entry><title>How I stopped git asking for my SSH passphrase (no systemd)</title><link href="https://faustzero.one/post/2026-12-15-git-ssh-passphrase-ssh-agent-no-systemd.html"/><id>https://faustzero.one/post/2026-12-15-git-ssh-passphrase-ssh-agent-no-systemd.html</id><updated>2026-12-15T00:00:00Z</updated><category term="Linux"/></entry>
-<entry><title>Fix distrobox no sound on Alpine Linux: pactl connection refused</title><link href="https://faustzero.one/post/2026-12-15-distrobox-no-sound-alpine-linux.html"/><id>https://faustzero.one/post/2026-12-15-distrobox-no-sound-alpine-linux.html</id><updated>2026-12-15T00:00:00Z</updated><category term="Linux"/></entry>
-<entry><title>My offline password manager setup: KeePassXC + KeePassDX</title><link href="https://faustzero.one/post/2026-12-15-keepassxc-offline-password-manager.html"/><id>https://faustzero.one/post/2026-12-15-keepassxc-offline-password-manager.html</id><updated>2026-12-15T00:00:00Z</updated><category term="Security"/></entry>
-<entry><title>How I connected my Bluetooth earbuds on Alpine Linux + dwm with bluetuith</title><link href="https://faustzero.one/post/2026-10-30-bluetooth-earbuds-alpine-linux-bluetuith.html"/><id>https://faustzero.one/post/2026-10-30-bluetooth-earbuds-alpine-linux-bluetuith.html</id><updated>2026-10-30T00:00:00Z</updated><category term="Linux"/></entry>
-<entry><title>I decide to buy my personal domain (fz1.space)</title><link href="https://faustzero.one/post/FZ1-20221002-01x0.html"/><id>https://faustzero.one/post/FZ1-20221002-01x0.html</id><updated>2022-10-02T00:00:00Z</updated><category term="Info"/></entry>
-<entry><title>Touch typing - Learn to type Quickly and Efficiently with TypingClub</title><link href="https://faustzero.one/post/FZ1-20220925-02x0.html"/><id>https://faustzero.one/post/FZ1-20220925-02x0.html</id><updated>2022-09-25T00:00:00Z</updated><category term="Resource"/></entry>
-<entry><title>ThinkPad Buyer Guide</title><link href="https://faustzero.one/post/FZ1-20220915-01x0.html"/><id>https://faustzero.one/post/FZ1-20220915-01x0.html</id><updated>2022-09-15T00:00:00Z</updated><category term="Resource"/></entry>
-<entry><title>Why this website is White and Black and Very Dark Grey</title><link href="https://faustzero.one/post/FZ1-20220914-03x0.html"/><id>https://faustzero.one/post/FZ1-20220914-03x0.html</id><updated>2022-09-14T00:00:00Z</updated><category term="Info"/></entry>
+<entry><title>Workout Log: Wednesday, 2026-12-23</title><link href="https://faustzero.one/post/2026-12-23-workout-log.html"/><id>https://faustzero.one/post/2026-12-23-workout-log.html</id><updated>2026-12-23T00:00:00Z</updated><category term="WorkoutLogs"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: 2026-12-23
+Tags: #WorkoutLogs
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;workout.faustzero.one&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;🔱 WORKOUT LOG // 2026-12-23 WED
+FIELD v4.3 - W3/4 - ENDURE
+
+CORE 1/3
+✅ Jump rope - 1x3:00 
+⬜ Shadowboxing - 3x3:00 / 1:00 rest
+⬜ Ruck or Zone-2 - 20-30 min
+
+BW: 73.25 kg
+Notes: late session after Isya
+overslept after subuh, low energy all day
+did the only the jump rope
+Streak 4d&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
+<entry><title>How to Install Minecraft Bedrock on Alpine Linux (Flatpak)</title><link href="https://faustzero.one/post/2026-12-23-minecraft-bedrock-alpine-linux-flatpak.html"/><id>https://faustzero.one/post/2026-12-23-minecraft-bedrock-alpine-linux-flatpak.html</id><updated>2026-12-23T00:00:00Z</updated><category term="Linux"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: 2026-12-23
+Tags: #Linux
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; Minecraft Bedrock has no official Linux version, and Alpine Linux uses musl instead of glibc. An unofficial launcher on Flathub runs the Android version from your own Google Play account, and Flatpak brings the glibc it needs. You have to own Minecraft on Google Play.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;I bought Minecraft on Google Play a while ago, during a sale.&lt;br/&gt;
+Tonight I wanted to play it on my laptop, a ThinkPad X13 running Alpine Linux and dwm.&lt;/p&gt;
+&lt;p&gt;This is my world running on it. The game comes from Google Play through my own account, so it&amp;#8217;s the original paid version and not a pirated copy.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-23-minecraft-alpine-linux/in-world.webp&quot; alt=&quot;Minecraft Bedrock running on Alpine Linux with dwm, a pig on a grass hill and a 60 FPS counter in the corner&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;h2 id=&quot;0x01.-what-you-need&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x01.&lt;/span&gt; WHAT YOU NEED&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Minecraft bought on Google Play. A copy from the Microsoft Store, Xbox or another store doesn&amp;#8217;t count here.&lt;/li&gt;
+&lt;li&gt;Alpine Linux on x86_64 with a working desktop.&lt;/li&gt;
+&lt;li&gt;The &lt;code&gt;community&lt;/code&gt; repository enabled in &lt;code&gt;&amp;#47;etc&amp;#47;apk&amp;#47;repositories&lt;/code&gt;, because that&amp;#8217;s where Alpine keeps the &lt;code&gt;flatpak&lt;/code&gt; package.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The launcher is called Minecraft Bedrock Launcher, or &lt;code&gt;mcpelauncher&lt;/code&gt;. It&amp;#8217;s a community project and has nothing to do with Mojang or Microsoft.&lt;br/&gt;
+A new Minecraft update can stop working until the launcher catches up, and the project itself advises against buying Minecraft only for this.&lt;/p&gt;
+&lt;p&gt;If you own Java Edition, you don&amp;#8217;t need any of this. The Alpine wiki has a page for &lt;a href=&quot;https://wiki.alpinelinux.org/wiki/Prism_Launcher&quot;&gt;Prism Launcher&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;0x02.-why-flatpak-works-on-musl&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x02.&lt;/span&gt; WHY FLATPAK WORKS ON MUSL&lt;/h2&gt;
+&lt;p&gt;The launcher isn&amp;#8217;t an emulator. It loads the Android version of the game directly and translates what the game asks from Android into something Linux understands. If you know Wine, it&amp;#8217;s the same kind of idea.&lt;/p&gt;
+&lt;p&gt;The catch is that the launcher is built for glibc, the C library most distributions use. Alpine Linux uses musl.&lt;/p&gt;
+&lt;p&gt;My first idea was distrobox, because &lt;a href=&quot;https://faustzero.one/post/2026-12-18-launch-claude-desktop-dmenu-distrobox-alpine-linux.html&quot;&gt;that&amp;#8217;s where my other glibc apps live&lt;/a&gt;.&lt;br/&gt;
+Flatpak turned out to be simpler for this one. A Flatpak app runs on top of a runtime that already includes glibc, so it doesn&amp;#8217;t matter which C library the host uses.&lt;/p&gt;
+&lt;h2 id=&quot;0x03.-install-flatpak-and-the-launcher&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x03.&lt;/span&gt; INSTALL FLATPAK AND THE LAUNCHER&lt;/h2&gt;
+&lt;p&gt;I didn&amp;#8217;t have Flatpak on this laptop before tonight, so I started there:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;doas apk add flatpak
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Next, add Flathub, the repository that hosts the launcher:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;flatpak remote-add --user --if-not-exists flathub https:&amp;#47;&amp;#47;dl.flathub.org&amp;#47;repo&amp;#47;flathub.flatpakrepo
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then install the launcher:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;flatpak install --user flathub io.mrarm.mcpelauncher
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;--user&lt;/code&gt; installs it in my home directory, so these two commands don&amp;#8217;t need &lt;code&gt;doas&lt;/code&gt;. The launcher is a 133 MiB download, and Flatpak also pulls in the runtime if you don&amp;#8217;t have it yet.&lt;/p&gt;
+&lt;p&gt;Now start it:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;flatpak run io.mrarm.mcpelauncher
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2 id=&quot;0x04.-sign-in-with-two-different-passwords&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x04.&lt;/span&gt; SIGN IN, WITH TWO DIFFERENT PASSWORDS&lt;/h2&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-23-minecraft-alpine-linux/google-sign-in.webp&quot; alt=&quot;Minecraft Bedrock Launcher sign in screen with a Sign in with Google button and a security notice about the access token&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;Click Sign in with Google and use the account that bought Minecraft. This is your normal Google password.&lt;/p&gt;
+&lt;p&gt;After that, the launcher asks for a second password. This one confused me at first, because I thought it wanted my Google password again.&lt;br/&gt;
+It doesn&amp;#8217;t. The second password encrypts the Google Play access token that the launcher keeps on your disk.&lt;/p&gt;
+&lt;p&gt;You can leave it blank. The launcher then generates a password and saves it in its own config, and it warns you that any program on your disk can reach the token.&lt;br/&gt;
+I&amp;#8217;d set one. Make up a new password for it and don&amp;#8217;t reuse your Google password. I let &lt;a href=&quot;https://faustzero.one/post/2026-12-15-keepassxc-offline-password-manager.html&quot;&gt;KeePassXC&lt;/a&gt; generate mine.&lt;/p&gt;
+&lt;p&gt;The launcher asks for that second password every time it starts:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-23-minecraft-alpine-linux/unlock-credentials.webp&quot; alt=&quot;Unlock Credentials screen in the launcher saying this is not your Google Account Password, with an empty password field&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;h2 id=&quot;0x05.-download-and-play&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x05.&lt;/span&gt; DOWNLOAD AND PLAY&lt;/h2&gt;
+&lt;p&gt;Look at the version under the green button before you click it. The first time, the button downloads the game and then starts it.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-23-minecraft-alpine-linux/launcher-play.webp&quot; alt=&quot;Launcher v1.8.8 home screen with a Play button for Minecraft 1.26.70.3 and a warning that compatibility for 1.26.71.1 is unknown&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;I&amp;#8217;m on launcher v1.8.8, which supports Minecraft 1.26.70.3.&lt;br/&gt;
+Google Play already had 1.26.71.1, and the red box says the launcher doesn&amp;#8217;t know yet if that one works. I stayed on 1.26.70.3.&lt;/p&gt;
+&lt;p&gt;If your button shows a version the launcher doesn&amp;#8217;t support, click the pencil next to the profile name and pick another one under Version.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-23-minecraft-alpine-linux/main-menu.webp&quot; alt=&quot;Minecraft Bedrock v26.70 main menu on Alpine Linux with Play, Settings, Realms and Marketplace buttons&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;The game calls itself v26.70 in the menu. It&amp;#8217;s the same version.&lt;/p&gt;
+&lt;p&gt;I haven&amp;#8217;t signed in to a Microsoft account in the game, so I only played in a local world and can&amp;#8217;t tell you how multiplayer behaves. The Flathub page says joining friends through Xbox Live usually times out or crashes the game.&lt;/p&gt;
+&lt;h2 id=&quot;0x06.-open-it-from-dmenu&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x06.&lt;/span&gt; OPEN IT FROM DMENU&lt;/h2&gt;
+&lt;p&gt;I start everything from dmenu, and I don&amp;#8217;t want to type &lt;code&gt;flatpak run io.mrarm.mcpelauncher&lt;/code&gt; every time.&lt;br/&gt;
+dmenu only lists programs it finds in &lt;code&gt;$PATH&lt;/code&gt;, so I made a small script called &lt;code&gt;minecraft&lt;/code&gt;:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;printf &amp;#39;#!&amp;#47;bin&amp;#47;sh\nexec flatpak run io.mrarm.mcpelauncher &quot;$@&quot;\n&amp;#39; | doas tee &amp;#47;usr&amp;#47;local&amp;#47;bin&amp;#47;minecraft &amp;#62;&amp;#47;dev&amp;#47;null
+doas chmod 755 &amp;#47;usr&amp;#47;local&amp;#47;bin&amp;#47;minecraft
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The first line writes the script, and the second one makes it executable. Now I type &lt;code&gt;min&lt;/code&gt; and press Enter:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-23-minecraft-alpine-linux/dmenu-minecraft.webp&quot; alt=&quot;dmenu bar with min typed in and minecraft highlighted in red&quot; width=&quot;1280&quot; height=&quot;24&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://flathub.org/apps/io.mrarm.mcpelauncher&quot;&gt;Minecraft Bedrock Launcher on Flathub&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://minecraft-linux.github.io/&quot;&gt;mcpelauncher documentation&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/minecraft-linux/mcpelauncher-manifest/releases&quot;&gt;mcpelauncher releases&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://wiki.alpinelinux.org/wiki/Flatpak&quot;&gt;Flatpak on the Alpine Linux wiki&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
+<entry><title>Workout Log: Tuesday, 2026-12-22</title><link href="https://faustzero.one/post/2026-12-22-workout-log.html"/><id>https://faustzero.one/post/2026-12-22-workout-log.html</id><updated>2026-12-22T00:00:00Z</updated><category term="WorkoutLogs"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: 2026-12-22
+Tags: #WorkoutLogs
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; Lower-body training, week 3 of 4 on Field v.4.3. Core clear, bodyweight 74.1 kg, skipped the single leg RDL due to improper equipment.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;workout.faustzero.one&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;🔱 WORKOUT LOG // 2026-12-22 TUE
+FIELD v4.3 - W3/4 - SQUAT DOMINION
+
+CORE 5/5
+✅ Warm-up - 5 min rope + hips + ankles
+✅ Bulgarian Split Squat - 2x6-10, to failure
+    bw×10  bw×10
+✅ Backpack Heel-Elevated Squat - 2x10-15, to failure
+    6.8×15  6.8×15
+⬜️ Single-Leg RDL - 2x8-12
+✅ Ring Hamstring Curl - 2x10-15, to failure
+    bw×12  bw×12
+
+BW: 74.1 kg
+Notes: skipped the single leg rdl due to improper equipment
+Streak 3d - CORE CLEAR&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-22-workout-log/proof1.webp&quot; alt=&quot;Gymnastic rings set up for training&quot; width=&quot;1080&quot; height=&quot;1440&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
+<entry><title>BusyBox on Alpine Linux: One Binary, Many Commands</title><link href="https://faustzero.one/post/2026-12-22-busybox-alpine-linux.html"/><id>https://faustzero.one/post/2026-12-22-busybox-alpine-linux.html</id><updated>2026-12-22T00:00:00Z</updated><category term="Linux"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: 2026-12-22
+Tags: #Linux
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; BusyBox combines familiar Unix utilities into a single, compact executable. Alpine Linux uses it by default. I prefer BusyBox on my host and use GNU utilities through Distrobox when needed.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;I run Alpine Linux as my daily driver on a ThinkPad X13.&lt;br/&gt;
+One of the things I like about Alpine Linux is its choice of userland utilities.&lt;/p&gt;
+&lt;p&gt;When I type &lt;code&gt;ls&lt;/code&gt;, I&amp;#8217;m generally not calling the same implementation that ships with distributions like Debian or Ubuntu.&lt;/p&gt;
+&lt;p&gt;Meet BusyBox.&lt;/p&gt;
+&lt;h2 id=&quot;0x01.-meet-busybox&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x01.&lt;/span&gt; MEET BUSYBOX&lt;/h2&gt;
+&lt;p&gt;BusyBox is a collection of small implementations of common Unix utilities, compiled into a single executable.&lt;/p&gt;
+&lt;p&gt;Instead of having a separate executable for each command, BusyBox can put commands like &lt;code&gt;ls&lt;/code&gt;, &lt;code&gt;cp&lt;/code&gt;, &lt;code&gt;cat&lt;/code&gt; and &lt;code&gt;mv&lt;/code&gt; inside the same binary. These individual utilities are called applets.&lt;/p&gt;
+&lt;p&gt;For example, &lt;code&gt;busybox ls&lt;/code&gt; explicitly runs the BusyBox implementation of &lt;code&gt;ls&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;On a typical Alpine Linux installation, many command names in the filesystem point to &lt;code&gt;&amp;#47;bin&amp;#47;busybox&lt;/code&gt;. BusyBox determines which applet to run based on the name used to invoke it, or the first argument when called as &lt;code&gt;busybox&lt;/code&gt; itself.&lt;/p&gt;
+&lt;p&gt;I find this design quite elegant. You get a useful command-line environment out of one compact executable.&lt;/p&gt;
+&lt;h2 id=&quot;0x02.-busybox-vs-gnu-coreutils&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x02.&lt;/span&gt; BUSYBOX VS GNU COREUTILS&lt;/h2&gt;
+&lt;p&gt;GNU coreutils provides its own implementations of common file, shell and text utilities. A typical installation has separate executables for commands such as &lt;code&gt;ls&lt;/code&gt; and &lt;code&gt;cp&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;BusyBox takes a different approach. Its applets are generally smaller and have fewer options than their GNU counterparts.&lt;/p&gt;
+&lt;p&gt;BusyBox also covers tools outside the scope of GNU coreutils, including the Almquist shell (&lt;code&gt;ash&lt;/code&gt;) and utilities such as &lt;code&gt;grep&lt;/code&gt;, depending on how it was compiled.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-22-busybox-alpine-linux/coreutils-vs-busybox.webp&quot; alt=&quot;BusyBox and GNU coreutils architecture, coexistence and Alpine Linux package inspection commands&quot; width=&quot;2160&quot; height=&quot;2700&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;If you need GNU-specific options, you can still install the &lt;code&gt;coreutils&lt;/code&gt; package on Alpine Linux. As Alpine packages it against musl, installing GNU coreutils does not require switching to glibc.&lt;/p&gt;
+&lt;p&gt;Both implementations can coexist.&lt;br/&gt;
+Installing GNU coreutils normally makes its versions of overlapping commands take precedence. You can still explicitly call a BusyBox applet whenever you need it.&lt;/p&gt;
+&lt;h2 id=&quot;0x03.-why-alpine-linux-uses-busybox&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x03.&lt;/span&gt; WHY ALPINE LINUX USES BUSYBOX&lt;/h2&gt;
+&lt;p&gt;Alpine Linux is built around musl libc and BusyBox. Both fit the distribution&amp;#8217;s emphasis on simplicity and resource efficiency.&lt;/p&gt;
+&lt;p&gt;BusyBox uses shared code and lets developers select which applets to compile into the binary. This makes it particularly useful when storage or memory is limited, such as embedded systems and minimal container images.&lt;/p&gt;
+&lt;p&gt;On the security side, limiting unnecessary functionality can help reduce the available attack surface. Alpine also applies hardening measures to its userland binaries.&lt;/p&gt;
+&lt;p&gt;A smaller executable alone does not guarantee better security. The enabled features, vulnerabilities and security updates still matter.&lt;/p&gt;
+&lt;h2 id=&quot;0x04.-why-i-prefer-busybox&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x04.&lt;/span&gt; WHY I PREFER BUSYBOX&lt;/h2&gt;
+&lt;p&gt;I personally prefer the BusyBox-first approach to my Linux userland.&lt;br/&gt;
+For my day-to-day work, I haven&amp;#8217;t felt the need to install GNU coreutils directly on my Alpine Linux host.&lt;/p&gt;
+&lt;p&gt;When I need GNU utilities, I use a Distrobox container with the relevant tools instead. This lets me keep my Alpine Linux host minimal while working around compatibility differences. I use Distrobox for compatibility, not as a security sandbox.&lt;/p&gt;
+&lt;p&gt;GNU coreutils is useful when a script relies on its additional features. For the commands I use regularly, BusyBox is often enough.&lt;/p&gt;
+&lt;p&gt;I get to keep the default Alpine Linux userland and bring in the GNU tools when I actually need them.&lt;/p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://busybox.net/about.html&quot;&gt;BusyBox&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://www.busybox.net/FAQ.html&quot;&gt;BusyBox FAQ&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://www.alpinelinux.org/about/&quot;&gt;About Alpine Linux&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://pkgs.alpinelinux.org/package/edge/main/x86_64/coreutils&quot;&gt;GNU coreutils package on Alpine Linux&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://distrobox.it/&quot;&gt;Distrobox&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
+<entry><title>Workout Log: Monday, 2026-12-21</title><link href="https://faustzero.one/post/2026-12-21-workout-log.html"/><id>https://faustzero.one/post/2026-12-21-workout-log.html</id><updated>2026-12-21T00:00:00Z</updated><category term="WorkoutLogs"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: 2026-12-21
+Tags: #WorkoutLogs
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; Upper-body training, week 3 of 4 on FIELD 4.3. Core clear, bodyweight 73.1 kg, too much checking on my phone, and too much time on my phone.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;workout.faustzero.one&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;🔱 WORKOUT LOG // 2026-12-21 MON
+FIELD v4.3 - W3/4 - FIELD YOKE
+
+CORE 5/5
+✅ Warm-up - 5 min rope + scap pull-ups
+✅ Ring Push-Up / Ring Archer Push-Up - 2x6-10, to failure
+    bw×18  bw×8
+✅ Ring Pull-Up - 2x5-8, to failure 🏆PR
+    bw×9  bw×6
+✅ Ring Row / Ring Arc Row - 2x8-12, to failure
+    bw×12  bw×12
+✅ Pike Push-Up / HSPU - 2x6-10, to failure
+    bw×10  bw×12
+
+BW: 73.1 kg
+Notes: too much checking on my phone (wasting workout time window, need to get better next time)
+Streak 2d - CORE CLEAR&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-21-workout-log/proof1.webp&quot; alt=&quot;Gymnastic rings set up for training&quot; width=&quot;1080&quot; height=&quot;1440&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;
+&lt;img src=&quot;https://faustzero.one/img/2026-12-21-workout-log/proof2.webp&quot; alt=&quot;Training field view&quot; width=&quot;1080&quot; height=&quot;810&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
+<entry><title>Workout Log: Sunday, 2026-12-20</title><link href="https://faustzero.one/post/2026-12-20-workout-log.html"/><id>https://faustzero.one/post/2026-12-20-workout-log.html</id><updated>2026-12-20T00:00:00Z</updated><category term="WorkoutLogs"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: 2026-12-20
+Tags: #WorkoutLogs
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; Rest day, week 2 of 4 on FIELD v4.3. Core clear, bodyweight 73.8 kg, lack of sleep but did some light ruck.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;workout.faustzero.one&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;🔱 WORKOUT LOG // 2026-12-20 SUN
+FIELD v4.3 - W2/4 - RECHARGE PROTOCOL
+
+CORE 1/1
+✅ Rest. Walk, worship, meal prep, weekly review
+
+BW: 73.8 kg
+Notes: lack of sleep
+did some light ruck
+Streak 1d - CORE CLEAR&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
+<entry><title>Linux Hardening: Find and Fix an Empty Root Password</title><link href="https://faustzero.one/post/2026-12-19-empty-root-password-linux-hardening.html"/><id>https://faustzero.one/post/2026-12-19-empty-root-password-linux-hardening.html</id><updated>2026-12-19T00:00:00Z</updated><category term="OPSEC"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: 2026-12-19
+Tags: #OPSEC
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; On my Linux laptop, &lt;code&gt;su&lt;/code&gt; dropped me into a root shell without asking for a password. The root entry in &lt;code&gt;&amp;#47;etc&amp;#47;shadow&lt;/code&gt; had an empty password field, so anyone at my keyboard could become root. I locked the root account with &lt;code&gt;passwd -l root&lt;/code&gt;, and now every admin task goes through doas with my own password.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;0x01.-su-let-me-in-without-a-password&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x01.&lt;/span&gt; su LET ME IN WITHOUT A PASSWORD&lt;/h2&gt;
+&lt;p&gt;My laptop is a ThinkPad X13 running Alpine Linux. Tonight I opened st, typed &lt;code&gt;su&lt;/code&gt; and pressed Enter, expecting a password prompt. There wasn&amp;#8217;t one:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; su
+&lt;span class=&quot;p&quot;&gt;x13 /home/fz1 $&lt;/span&gt; whoami
+root&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Everything below was tested on Alpine, but the check and the fix work on any Linux distro. Section 0x05 covers the differences.&lt;/p&gt;
+&lt;h2 id=&quot;0x02.-two-accounts-two-passwords&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x02.&lt;/span&gt; TWO ACCOUNTS, TWO PASSWORDS&lt;/h2&gt;
+&lt;p&gt;My first thought was that this couldn&amp;#8217;t be right, because I type a password every time I log in. But that&amp;#8217;s the password for &lt;code&gt;fz1&lt;/code&gt;, my user. &lt;code&gt;root&lt;/code&gt; is a separate account with its own password, stored in &lt;code&gt;&amp;#47;etc&amp;#47;shadow&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Each line in that file is one account, with fields separated by colons. The first field is the username and the second is the password hash. Reading the file needs root, so I used doas:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; doas grep '^root:' /etc/shadow
+doas (fz1@x13) password:
+root:::0:::::&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;The second field is empty, between &lt;code&gt;root:&lt;/code&gt; and the next colon. The shadow(5) man page says what that means: the account can log in without a password. So &lt;code&gt;su&lt;/code&gt; had nothing to check and let me straight in.&lt;/p&gt;
+&lt;p&gt;On Alpine, &lt;code&gt;su&lt;/code&gt; isn&amp;#8217;t always the busybox one. Mine is a real setuid binary from the shadow-login package:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; ls -l $(which su)
+-rwsr-xr-x    1 root     root         40696 Nov 25 13:37 /bin/su
+&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; apk info --who-owns /bin/su
+/bin/su is owned by shadow-login-4.20.4-r1&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;As far as I remember, I set a root password when I ran &lt;code&gt;setup-alpine&lt;/code&gt;, and logging in as root on a TTY used to work with it. At some point after that, the field got emptied. I don&amp;#8217;t know what did it, and I didn&amp;#8217;t dig into it for this post.&lt;/p&gt;
+&lt;p&gt;I also checked my doas config, in case a rule there was letting me through. The only active line is:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;permit persist :wheel
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;That rule lets members of the &lt;code&gt;wheel&lt;/code&gt; group run commands as root after typing their own password, and &lt;code&gt;persist&lt;/code&gt; skips the prompt for a while after a successful one. It asks for a password, so doas wasn&amp;#8217;t the cause. It&amp;#8217;s also what makes the fix below safe.&lt;/p&gt;
+&lt;h2 id=&quot;0x03.-why-this-is-an-opsec-problem&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x03.&lt;/span&gt; WHY THIS IS AN OPSEC PROBLEM&lt;/h2&gt;
+&lt;p&gt;For a laptop, the main threat here is someone with physical access. Picture the machine unlocked on a café table while I order, or anyone at home sitting down at it for a minute. With an empty root password they don&amp;#8217;t need an exploit and they don&amp;#8217;t need my password. They type &lt;code&gt;su&lt;/code&gt;, they&amp;#8217;re root, and they can read every file on the disk or leave something behind.&lt;/p&gt;
+&lt;p&gt;I don&amp;#8217;t run sshd, so this was only reachable from the keyboard. On a laptop, that&amp;#8217;s still enough.&lt;/p&gt;
+&lt;h2 id=&quot;0x04.-lock-root-keep-doas&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x04.&lt;/span&gt; LOCK root, KEEP doas&lt;/h2&gt;
+&lt;p&gt;There were two ways to fix it:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Give root a password&lt;/strong&gt; with &lt;code&gt;doas passwd root&lt;/code&gt;. &lt;code&gt;su&lt;/code&gt; and TTY root login work again, but that&amp;#8217;s one more password to protect, on a username every attacker already knows.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lock root&lt;/strong&gt; with &lt;code&gt;doas passwd -l root&lt;/code&gt;. Nobody can log in as root with a password at all. Admin work goes through doas with my own password, and doas logs each use to syslog unless a rule says &lt;code&gt;nolog&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;I picked locking. doas had just worked for the &lt;code&gt;grep&lt;/code&gt; above, so I knew I wouldn&amp;#8217;t lock myself out.&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; doas passwd -l root
+passwd: password changed.
+&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; su
+Password:
+su: Authentication failure&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;&lt;code&gt;passwd -l&lt;/code&gt; doesn&amp;#8217;t ask for a new password, which confused me for a second. It puts a &lt;code&gt;!&lt;/code&gt; in front of the stored password, and no password can ever match that. The shadow file shows it now:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; doas grep '^root:' /etc/shadow
+doas (fz1@x13) password:
+root:!:::::::&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;So &lt;code&gt;su&lt;/code&gt; failing is the fix working, not a new bug. Logging in as root on a TTY fails now too, which is what I want.&lt;/p&gt;
+&lt;p&gt;When I need a root shell, I have two commands:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;doas -s&lt;/code&gt; starts a root shell but keeps my working directory.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;doas su -&lt;/code&gt; starts a full login shell as root, in &lt;code&gt;&amp;#47;root&lt;/code&gt; with root&amp;#8217;s own profile.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The second one works even with root locked. doas asks for my password and runs &lt;code&gt;su&lt;/code&gt; as root, and &lt;code&gt;su&lt;/code&gt; doesn&amp;#8217;t ask root for a password:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; doas su -
+doas (fz1@x13) password:
+-sh: can't access tty; job control turned off
+&lt;span class=&quot;p&quot;&gt;x13:~#&lt;/span&gt; whoami
+root&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;The &lt;code&gt;can&amp;#39;t access tty&lt;/code&gt; line threw me the first time, and I thought I wasn&amp;#8217;t in. That warning comes from the shell, and the root shell works fine. I didn&amp;#8217;t look into why job control is off there.&lt;/p&gt;
+&lt;h2 id=&quot;0x05.-other-distros&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x05.&lt;/span&gt; OTHER DISTROS&lt;/h2&gt;
+&lt;p&gt;The check is the same everywhere: look at the second field of root&amp;#8217;s line in &lt;code&gt;&amp;#47;etc&amp;#47;shadow&lt;/code&gt;. If it&amp;#8217;s empty, anyone can become root without a password.&lt;/p&gt;
+&lt;p&gt;Most distros use sudo instead of doas. These are the same steps with sudo:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Task&lt;/th&gt;
+&lt;th&gt;doas&lt;/th&gt;
+&lt;th&gt;sudo&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Check root&amp;#8217;s password field&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;doas grep &amp;#39;^root:&amp;#39; &amp;#47;etc&amp;#47;shadow&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;sudo grep &amp;#39;^root:&amp;#39; &amp;#47;etc&amp;#47;shadow&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Lock root&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;doas passwd -l root&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;sudo passwd -l root&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Root shell&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;doas -s&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;sudo -s&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Root login shell&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;doas su -&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;sudo -i&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;I only tested the doas column.&lt;/p&gt;
+&lt;p&gt;Two things to know before you lock root on another distro:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Make sure your own user can already get root through sudo or doas. If it can&amp;#8217;t, locking root locks you out of admin work, and you&amp;#8217;d need a live USB to fix it.&lt;/li&gt;
+&lt;li&gt;On distros where &lt;code&gt;su&lt;/code&gt; goes through PAM, an empty password is only accepted if the &lt;code&gt;pam_unix&lt;/code&gt; line has the &lt;code&gt;nullok&lt;/code&gt; option. I didn&amp;#8217;t test how that behaves on any distro but Alpine, so check your own &lt;code&gt;&amp;#47;etc&amp;#47;pam.d&amp;#47;&lt;/code&gt; files rather than trusting my guess.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;One more limit, from the passwd(1) man page: &lt;code&gt;passwd -l&lt;/code&gt; only locks the password. It doesn&amp;#8217;t stop other ways in, like an SSH key in &lt;code&gt;&amp;#47;root&amp;#47;.ssh&amp;#47;authorized_keys&lt;/code&gt;. If you run sshd, check that file and set &lt;code&gt;PermitRootLogin no&lt;/code&gt; too.&lt;/p&gt;
+&lt;h2 id=&quot;0x06.-references&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x06.&lt;/span&gt; REFERENCES&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://man7.org/linux/man-pages/man5/shadow.5.html&quot;&gt;shadow(5) man page&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://man7.org/linux/man-pages/man1/passwd.1.html&quot;&gt;passwd(1) man page&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://man.openbsd.org/doas.conf.5&quot;&gt;doas.conf(5) man page&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://man7.org/linux/man-pages/man8/pam_unix.8.html&quot;&gt;pam_unix(8) man page&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
+<entry><title>Fix Metrolist Crackling on Linux: Find PipeWire Xruns With pw-top</title><link href="https://faustzero.one/post/2026-12-19-metrolist-crackling-pipewire-xruns-linux.html"/><id>https://faustzero.one/post/2026-12-19-metrolist-crackling-pipewire-xruns-linux.html</id><updated>2026-12-19T00:00:00Z</updated><category term="Linux"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: 2026-12-19
+Tags: #Linux
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; Metrolist 14.1.0 crackled on some songs and played others cleanly. &lt;code&gt;pw-top&lt;/code&gt; showed that the crackling track was a 44.1 kHz stream with a climbing ERR (xrun) counter, while the clean ones were 48 kHz, so the bug only hit streams PipeWire had to resample. A control test with &lt;code&gt;pw-play&lt;/code&gt; cleared my setup, and Metrolist 14.2.0 fixed it.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;0x01.-only-some-songs-crackled&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x01.&lt;/span&gt; ONLY SOME SONGS CRACKLED&lt;/h2&gt;
+&lt;p&gt;My laptop runs Alpine Linux, so glibc apps like the Metrolist AppImage run inside archbox, an Arch Linux distrobox. Getting sound out of that box at all was its own story, in &lt;a href=&quot;https://faustzero.one/post/2026-12-15-distrobox-no-sound-alpine-linux.html&quot;&gt;my distrobox no sound post&lt;/a&gt;. Sound kept working after that fix, but this evening Metrolist started crackling.&lt;/p&gt;
+&lt;p&gt;It didn&amp;#8217;t crackle on every song. Three Days Grace&amp;#8217;s &amp;#8220;In Waves&amp;#8221; crackled the whole way through, while &amp;#8220;Alienation&amp;#8221; and &amp;#8220;Never Ordinary&amp;#8221; played clean. CPU usage was low and I had plenty of free RAM. YouTube Music in Firefox, running natively on Alpine, sounded fine. I was on Metrolist 14.1.0, listening through Bluetooth TWS earbuds.&lt;/p&gt;
+&lt;h2 id=&quot;0x02.-reading-pw-top&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x02.&lt;/span&gt; READING pw-top&lt;/h2&gt;
+&lt;p&gt;Crackling on an idle machine usually means xruns. An xrun (buffer underrun) happens when PipeWire asks a program for its next chunk of audio and the program doesn&amp;#8217;t hand it over in time. The output gets a tiny gap, and you hear the gap as a click. A program can miss a deadline of a few milliseconds while the CPU sits at 5%, so a low load number proves nothing here.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;pw-top&lt;/code&gt; shows every node in the PipeWire graph, live. I ran it on the Alpine host, where the PipeWire server runs, while &amp;#8220;In Waves&amp;#8221; played:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; pw-top
+S   ID  QUANT   RATE    WAIT    BUSY   W/Q   B/Q  ERR FORMAT           NAME
+R  120    256  48000 176.6us  15.3us  0.03  0.00    0    S16LE 2 48000 bluez_output.[redacted].1
+R  126      0      0  46.6us  23.5us  0.01  0.00  721    S16LE 2 44100  + metrolist-audio&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;The columns that matter here:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;QUANT&lt;/code&gt; is how many samples PipeWire processes per cycle. 256 samples at 48000 Hz is about 5 ms.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;RATE&lt;/code&gt; is the sample rate the graph runs at. The &lt;code&gt;bluez_output&lt;/code&gt; row is the driver, the device that sets the clock. Rows marked &lt;code&gt;+&lt;/code&gt; follow the driver, which is why Metrolist shows 0 in both columns.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ERR&lt;/code&gt; counts xruns for that node. Metrolist&amp;#8217;s went from 721 to 1018 while I watched, and it kept climbing every second.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;FORMAT&lt;/code&gt; is what the node actually sends. Metrolist was sending 44100 Hz audio into a 48000 Hz graph.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Then I played a few songs and wrote down Metrolist&amp;#8217;s row for each one:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;c&quot;&gt;# In Waves (crackles)&lt;/span&gt;
+R  114      0      0  34.3us  62.0us  0.00  0.00   47    S16LE 2 44100  + metrolist-audio
+&lt;span class=&quot;c&quot;&gt;# Alienation (clean)&lt;/span&gt;
+R  123      0      0  30.6us  13.8us  0.00  0.00    1    S16LE 2 48000  + metrolist-audio
+&lt;span class=&quot;c&quot;&gt;# Wake Up (ERR stays at 1)&lt;/span&gt;
+R  111      0      0  30.0us  18.4us  0.00  0.00    1    S16LE 2 48000  + metrolist-audio&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;The crackling track was 44.1 kHz and the clean ones were 48 kHz. When the rates differ, PipeWire has to convert the stream to the graph&amp;#8217;s rate (resampling), so the crackle only showed up on streams that needed converting.&lt;/p&gt;
+&lt;p&gt;Audio quality in Metrolist was already set to High. I also deleted my downloaded copy of &amp;#8220;In Waves&amp;#8221; and streamed it fresh, and it still came in at 44100. My guess is that YouTube serves some tracks as AAC (44.1 kHz) and others as Opus (48 kHz), but I didn&amp;#8217;t check which codec each track used.&lt;/p&gt;
+&lt;h2 id=&quot;0x03.-what-didnt-fix-it&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x03.&lt;/span&gt; WHAT DIDN&amp;#8217;T FIX IT&lt;/h2&gt;
+&lt;p&gt;Before the real answer I tried the usual knobs. None of them fixed it, but each one ruled something out:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;What I tried&lt;/th&gt;
+&lt;th&gt;Result&lt;/th&gt;
+&lt;th&gt;What it ruled out&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Start Metrolist with &lt;code&gt;PULSE_LATENCY_MSEC=100&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Still crackled&lt;/td&gt;
+&lt;td&gt;Nothing at the time. Later it turned out Metrolist isn&amp;#8217;t a PulseAudio client, so it ignores this variable (see 0x04)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;pw-metadata -n settings 0 clock.force-quantum 1024&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Still crackled, ERR kept climbing&lt;/td&gt;
+&lt;td&gt;A graph buffer that&amp;#8217;s too small&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Laptop speaker instead of the earbuds&lt;/td&gt;
+&lt;td&gt;Still crackled&lt;/td&gt;
+&lt;td&gt;Bluetooth&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;PIPEWIRE_LATENCY=2048&amp;#47;48000&lt;/code&gt; when starting Metrolist&lt;/td&gt;
+&lt;td&gt;Still crackled&lt;/td&gt;
+&lt;td&gt;A buffer that&amp;#8217;s too small on Metrolist&amp;#8217;s side&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;code&gt;force-quantum&lt;/code&gt; changes the buffer for the whole graph at runtime, and it took effect right away:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; pw-metadata -n settings 0 clock.force-quantum 1024
+Found &quot;settings&quot; metadata 31
+set property: id:0 key:clock.force-quantum value:1024 type:(null)&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Setting it back to &lt;code&gt;0&lt;/code&gt; returns control to PipeWire.&lt;/p&gt;
+&lt;p&gt;I also tried letting PipeWire follow the stream&amp;#8217;s rate. This file allows the graph to run at either rate:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;# ~&amp;#47;.config&amp;#47;pipewire&amp;#47;pipewire.conf.d&amp;#47;10-rates.conf
+context.properties = {
+    default.clock.allowed-rates = [ 44100 48000 ]
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;PipeWire read it after a restart:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; pw-metadata -n settings | grep allowed-rates
+update: id:0 key:'clock.allowed-rates' value:'[ 44100, 48000 ]' type:''&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;The graph still stayed at 48000. After a reboot, playing &amp;#8220;In Waves&amp;#8221; through the laptop speaker:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;S   ID  QUANT   RATE    WAIT    BUSY   W/Q   B/Q  ERR FORMAT           NAME
+R   55   1024  48000 118.3us  33.1us  0.01  0.00    0    S32LE 2 48000 alsa_output.pci-0000_06_00.6.analog-stereo
+R   63      0      0  38.8us  61.2us  0.00  0.00  131    S16LE 2 44100  + metrolist-audio&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;PipeWire only switches the graph&amp;#8217;s rate when the device is idle as a new stream starts. My guess is that Metrolist keeps one stream open between songs, so that moment never comes. I didn&amp;#8217;t confirm it.&lt;/p&gt;
+&lt;p&gt;One command did change something:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;pw-metadata -n settings 0 clock.force-rate 44100
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;It forces the whole graph to 44.1 kHz. There were a few seconds of heavy crackling while the rate switched, then &amp;#8220;In Waves&amp;#8221; played clean, apart from one short burst later on. The 48 kHz songs started crackling instead. The problem moved with the rate, which confirmed the pattern. It&amp;#8217;s no fix, though, because I&amp;#8217;d have to switch the rate by hand for every song. &lt;code&gt;clock.force-rate 0&lt;/code&gt; sets it back.&lt;/p&gt;
+&lt;h2 id=&quot;0x04.-a-control-test-with-pw-play&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x04.&lt;/span&gt; A CONTROL TEST WITH pw-play&lt;/h2&gt;
+&lt;p&gt;That left two suspects: my distrobox setup, or Metrolist itself.&lt;/p&gt;
+&lt;p&gt;First I checked how Metrolist talks to PipeWire. Inside archbox, this lists the audio libraries loaded into its processes:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;archbox&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; for p in $(pgrep -if metrolist); do grep -oE '[^ ]*(libasound|libpulse|libpipewire|SDL|openal|portaudio)[^ ]*' /proc/$p/maps; done | sort -u
+/usr/lib/libpipewire-0.3.so.0.1608.0
+/usr/lib/pipewire-0.3/libpipewire-module-adapter.so
+/usr/lib/pipewire-0.3/libpipewire-module-client-device.so
+/usr/lib/pipewire-0.3/libpipewire-module-client-node.so
+/usr/lib/pipewire-0.3/libpipewire-module-metadata.so
+/usr/lib/pipewire-0.3/libpipewire-module-protocol-native.so
+/usr/lib/pipewire-0.3/libpipewire-module-rt.so
+/usr/lib/pipewire-0.3/libpipewire-module-session-manager.so&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;There&amp;#8217;s &lt;code&gt;libpipewire&lt;/code&gt;, and no &lt;code&gt;libpulse&lt;/code&gt;. Metrolist is a native PipeWire client, which explains why &lt;code&gt;PULSE_LATENCY_MSEC&lt;/code&gt; did nothing. In my no sound post I wrote that desktop apps in archbox play sound through the PulseAudio API. That&amp;#8217;s true for some apps, but not for this one.&lt;/p&gt;
+&lt;p&gt;As far as I understand PipeWire, a native client does its own format conversion inside its own process. So the 44.1 to 48 kHz resampling was happening inside Metrolist, inside the container. Firefox runs on the host and goes through &lt;code&gt;pipewire-pulse&lt;/code&gt;. In &lt;code&gt;pw-top&lt;/code&gt;, Firefox sent 44100 Hz for both &amp;#8220;In Waves&amp;#8221; and &amp;#8220;Alienation&amp;#8221;, and it never crackled.&lt;/p&gt;
+&lt;p&gt;To test the container, I needed a different native PipeWire client doing the same job in the same box. &lt;code&gt;pw-play&lt;/code&gt; ships with PipeWire, and Python can write a test WAV without extra packages. Inside archbox, this makes a 30-second 440 Hz tone at 44.1 kHz:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;python3 - &amp;#60;&amp;#60;&amp;#39;EOF&amp;#39;
+import wave, struct, math
+r = 44100
+w = wave.open(&amp;#39;&amp;#47;tmp&amp;#47;t44.wav&amp;#39;, &amp;#39;wb&amp;#39;)
+w.setnchannels(2); w.setsampwidth(2); w.setframerate(r)
+w.writeframes(b&amp;#39;&amp;#39;.join(struct.pack(&amp;#39;&amp;#60;hh&amp;#39;, s, s) for s in (int(8000*math.sin(2*math.pi*440*i&amp;#47;r)) for i in range(r*30))))
+w.close()
+EOF
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The &lt;code&gt;allowed-rates&lt;/code&gt; file was still in place at that point, so the graph could have switched to 44.1 kHz and skipped the resampling. I locked it at 48 kHz first. &lt;code&gt;pw-metadata&lt;/code&gt; talks to the same PipeWire server from inside the box, so I ran it there:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;archbox&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; pw-metadata -n settings 0 clock.force-rate 48000
+Found &quot;settings&quot; metadata 31
+set property: id:0 key:clock.force-rate value:48000 type:(null)&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Then I played the tone with &lt;code&gt;pw-play &amp;#47;tmp&amp;#47;t44.wav&lt;/code&gt; and watched its row in &lt;code&gt;pw-top&lt;/code&gt;:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;R   63   4410  44100  63.1us 102.6us  0.00  0.00    0    S16LE 2 44100  = pw-play&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Clean, zero xruns. That wasn&amp;#8217;t a fair fight yet. By default &lt;code&gt;pw-play&lt;/code&gt; asks for a 100 ms buffer (4410 samples at 44.1 kHz), while Metrolist asks for nothing and gets the graph&amp;#8217;s default. So I ran it again with the same 1024 that Metrolist had failed with:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;pw-play --latency=1024 &amp;#47;tmp&amp;#47;t44.wav
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;R   63   1024  44100  49.8us 100.3us  0.00  0.00    0    S16LE 2 44100  = pw-play&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Still clean, still zero. Same container, same PipeWire client library, same 44.1 to 48 kHz resampling, and no crackle. My setup was fine, so the bug had to be in Metrolist.&lt;/p&gt;
+&lt;h2 id=&quot;0x05.-upstream-already-fixed-it&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x05.&lt;/span&gt; UPSTREAM ALREADY FIXED IT&lt;/h2&gt;
+&lt;p&gt;I searched the Metrolist issue tracker for &amp;#8220;crackling&amp;#8221; and &amp;#8220;pipewire&amp;#8221;. Issue &lt;a href=&quot;https://github.com/MetrolistGroup/Metrolist/issues/5819&quot;&gt;#5819&lt;/a&gt;, &amp;#8220;Playback stuttering (crackling?) with specific songs&amp;#8221;, describes the same thing: Linux, version 14.1.0, only certain songs. &lt;a href=&quot;https://github.com/MetrolistGroup/Metrolist/issues/5755&quot;&gt;#5755&lt;/a&gt;, &amp;#8220;Chopped audio&amp;#8221;, was marked as a duplicate. #5819 was closed by a commit tied to PR &lt;a href=&quot;https://github.com/MetrolistGroup/Metrolist/pull/5796&quot;&gt;#5796&lt;/a&gt;, titled &amp;#8220;fix(desktop): fill PipeWire buffers with whole periods&amp;#8221;.&lt;/p&gt;
+&lt;p&gt;Here&amp;#8217;s how I read that title next to my &lt;code&gt;pw-top&lt;/code&gt; numbers. When PipeWire resamples, the number of input samples it needs per cycle isn&amp;#8217;t a round number. With a quantum of 1024 at 48 kHz, a 44.1 kHz stream has to supply 1024 × 44100 &amp;#47; 48000 = 940.8 samples per cycle, so some cycles need 940 and some need 941. A program that doesn&amp;#8217;t fill each request exactly falls short on some cycles, and those are the xruns. I haven&amp;#8217;t read the PR&amp;#8217;s code, so treat this as my guess.&lt;/p&gt;
+&lt;p&gt;I downloaded the 14.2.0 AppImage from the &lt;a href=&quot;https://github.com/MetrolistGroup/Metrolist/releases&quot;&gt;releases page&lt;/a&gt; and kept the same archbox. Every song plays clean now, &amp;#8220;In Waves&amp;#8221; included.&lt;/p&gt;
+&lt;p&gt;Cleanup was short. I deleted &lt;code&gt;10-rates.conf&lt;/code&gt;, since the fix lives in the app. The &lt;code&gt;force-quantum&lt;/code&gt; and &lt;code&gt;force-rate&lt;/code&gt; settings from &lt;code&gt;pw-metadata&lt;/code&gt; don&amp;#8217;t survive a PipeWire restart, and setting them to &lt;code&gt;0&lt;/code&gt; clears them right away.&lt;/p&gt;
+&lt;p&gt;Last thing: I wanted to start the new version from dmenu, the same way I did for Claude Desktop in &lt;a href=&quot;https://faustzero.one/post/2026-12-18-launch-claude-desktop-dmenu-distrobox-alpine-linux.html&quot;&gt;my dmenu and distrobox post&lt;/a&gt;. Inside archbox:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;archbox&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; distrobox-export --bin App/metrolist-desktop-linux-x64-14.2.0.AppImage --export-path ~/.local/bin&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;That writes a small launcher into &lt;code&gt;~&amp;#47;.local&amp;#47;bin&lt;/code&gt;, which is already in my &lt;code&gt;$PATH&lt;/code&gt;, so dmenu picks it up. The launcher points at that exact file, so when the next version comes out I&amp;#8217;ll export it again.&lt;/p&gt;
+&lt;h2 id=&quot;0x06.-references&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x06.&lt;/span&gt; REFERENCES&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/MetrolistGroup/Metrolist/issues/5819&quot;&gt;Metrolist issue #5819: Playback stuttering (crackling?) with specific songs&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/MetrolistGroup/Metrolist/issues/5755&quot;&gt;Metrolist issue #5755: Chopped audio&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/MetrolistGroup/Metrolist/pull/5796&quot;&gt;Metrolist PR #5796: fix(desktop): fill PipeWire buffers with whole periods&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/MetrolistGroup/Metrolist/releases&quot;&gt;Metrolist releases&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
+<entry><title>Reboot Without sudo or doas Using loginctl on a Minimal Linux Setup</title><link href="https://faustzero.one/post/2026-12-19-loginctl-reboot-without-sudo-doas.html"/><id>https://faustzero.one/post/2026-12-19-loginctl-reboot-without-sudo-doas.html</id><updated>2026-12-19T00:00:00Z</updated><category term="Linux"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: 2026-12-19
+Tags: #Linux
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; A bare window manager like dwm has no power button, and the usual advice is a sudo or doas rule that lets you run &lt;code&gt;reboot&lt;/code&gt; without a password. If your distro runs elogind, you don&amp;#8217;t need it: &lt;code&gt;loginctl reboot&lt;/code&gt; and &lt;code&gt;loginctl poweroff&lt;/code&gt; work as a normal user, because elogind and polkit let the person sitting at the machine shut it down.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;0x01.-no-power-button&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x01.&lt;/span&gt; NO POWER BUTTON&lt;/h2&gt;
+&lt;p&gt;My laptop runs Alpine Linux with dwm, st and dmenu. There&amp;#8217;s no desktop environment, so there&amp;#8217;s no menu with a Restart button in the corner. Rebooting meant &lt;code&gt;doas reboot&lt;/code&gt; in a terminal.&lt;/p&gt;
+&lt;p&gt;The fix you find in most dotfiles is a rule in &lt;code&gt;&amp;#47;etc&amp;#47;doas.conf&lt;/code&gt; (or sudoers) like &lt;code&gt;permit nopass youruser cmd reboot&lt;/code&gt;, so the command runs as root without asking for a password. My &lt;code&gt;doas.conf&lt;/code&gt; has one line, &lt;code&gt;permit persist :wheel&lt;/code&gt;, and it turns out it doesn&amp;#8217;t need a second one.&lt;/p&gt;
+&lt;h2 id=&quot;0x02.-why-loginctl-needs-no-root&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x02.&lt;/span&gt; WHY loginctl NEEDS NO ROOT&lt;/h2&gt;
+&lt;p&gt;elogind is the piece that keeps track of who is logged in. It&amp;#8217;s logind cut out of systemd so that distros without systemd (Alpine with OpenRC, in my case) can still have it. When I log in on the TTY and run &lt;code&gt;startx&lt;/code&gt;, elogind registers that as a session:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; echo $XDG_SESSION_ID
+c1&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;If that prints nothing, you have no elogind session and the rest of this post won&amp;#8217;t work for you.&lt;/p&gt;
+&lt;p&gt;The other piece is polkit, which decides who may ask elogind to do things like reboot. On Alpine it comes as &lt;code&gt;polkit-elogind&lt;/code&gt;:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; apk info -e polkit
+polkit-elogind&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;The default rule is simple: a user in an active local session, meaning the person actually sitting at the machine, may reboot or power it off. So &lt;code&gt;loginctl reboot&lt;/code&gt; asks elogind to do it, polkit says yes, and nothing ever runs as my user with root rights.&lt;/p&gt;
+&lt;h2 id=&quot;0x03.-the-commands&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x03.&lt;/span&gt; THE COMMANDS&lt;/h2&gt;
+&lt;pre&gt;&lt;code&gt;loginctl reboot
+loginctl poweroff
+&lt;/code&gt;&lt;/pre&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;loginctl reboot&lt;/code&gt; restarts the machine.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;loginctl poweroff&lt;/code&gt; shuts it down.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;I run them from dmenu. &lt;code&gt;dmenu_run&lt;/code&gt; passes whatever you type to the shell, so typing &lt;code&gt;loginctl reboot&lt;/code&gt; and pressing Enter is enough. I didn&amp;#8217;t bind them to keys in dwm, since dmenu already gets me there in a few letters.&lt;/p&gt;
+&lt;p&gt;Both worked on my machine as a normal user, no password prompt.&lt;/p&gt;
+&lt;h2 id=&quot;0x04.-other-distros&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x04.&lt;/span&gt; OTHER DISTROS&lt;/h2&gt;
+&lt;p&gt;This isn&amp;#8217;t an Alpine trick. It depends on the login manager your distro uses:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Distro setup&lt;/th&gt;
+&lt;th&gt;Command&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;elogind (Alpine, Artix, Void or Gentoo with elogind installed)&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;loginctl reboot&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;systemd (Arch, Debian, Fedora)&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;systemctl reboot&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Neither&lt;/td&gt;
+&lt;td&gt;Back to a sudo or doas rule&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;I only tested the Alpine row. The rest follows from how elogind and systemd-logind work, so check &lt;code&gt;echo $XDG_SESSION_ID&lt;/code&gt; on your own machine first.&lt;/p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://man7.org/linux/man-pages/man1/loginctl.1.html&quot;&gt;loginctl(1) man page&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/elogind/elogind&quot;&gt;elogind on GitHub&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
+<entry><title>Launch Claude Desktop from dmenu via distrobox on Alpine Linux</title><link href="https://faustzero.one/post/2026-12-18-launch-claude-desktop-dmenu-distrobox-alpine-linux.html"/><id>https://faustzero.one/post/2026-12-18-launch-claude-desktop-dmenu-distrobox-alpine-linux.html</id><updated>2026-12-18T00:00:00Z</updated><category term="Linux"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: 2026-12-18
+Tags: #Linux
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; Claude Desktop lives in webbox, a Debian distrobox on my Alpine Linux laptop, so opening it meant a terminal, &lt;code&gt;distrobox enter webbox&lt;/code&gt;, then &lt;code&gt;claude-desktop&lt;/code&gt;. dmenu only lists programs in &lt;code&gt;$PATH&lt;/code&gt;, and that binary was inside the container. &lt;code&gt;distrobox-export --bin&lt;/code&gt; put a small launcher in &lt;code&gt;~&amp;#47;.local&amp;#47;bin&lt;/code&gt;, and dmenu found it right away.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;0x01.-the-friction&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x01.&lt;/span&gt; THE FRICTION&lt;/h2&gt;
+&lt;p&gt;My laptop runs Alpine Linux, which ships musl instead of glibc, so the glibc apps I need live in distrobox containers on rootless podman. I wrote about one of them, archbox, in &lt;a href=&quot;https://faustzero.one/post/2026-12-15-distrobox-no-sound-alpine-linux.html&quot;&gt;my distrobox no sound post&lt;/a&gt;. This one is about webbox, a Debian 13 (trixie) box I first made to run Cisco Packet Tracer. Claude Desktop lives there now too. I downloaded the official Linux &lt;code&gt;.deb&lt;/code&gt; from &lt;a href=&quot;https://claude.com/download&quot;&gt;claude.com&amp;#47;download&lt;/a&gt; and installed it with &lt;code&gt;apt&lt;/code&gt; inside the box.&lt;/p&gt;
+&lt;p&gt;Everything else on my dwm desktop starts from dmenu: I type a few letters of the name and press Enter. Claude Desktop was the exception. I had to open &lt;code&gt;st&lt;/code&gt;, run &lt;code&gt;distrobox enter webbox&lt;/code&gt;, and only then run &lt;code&gt;claude-desktop&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;0x02.-why-dmenu-couldnt-see-it&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x02.&lt;/span&gt; WHY DMENU COULDN&amp;#8217;T SEE IT&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;dmenu_run&lt;/code&gt; doesn&amp;#8217;t search the whole system. It calls a small script, &lt;code&gt;dmenu_path&lt;/code&gt;, which lists the executable files in every directory of &lt;code&gt;$PATH&lt;/code&gt;, drops duplicates, and keeps that list in &lt;code&gt;~&amp;#47;.cache&amp;#47;dmenu_run&lt;/code&gt;. What you see in dmenu is that list.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;claude-desktop&lt;/code&gt; sits in &lt;code&gt;&amp;#47;usr&amp;#47;bin&lt;/code&gt; inside webbox. The &lt;code&gt;&amp;#47;usr&amp;#47;bin&lt;/code&gt; that dmenu reads on the host is Alpine&amp;#8217;s, so the name never made it into the list.&lt;/p&gt;
+&lt;p&gt;A while back I tried &lt;code&gt;distrobox-export --app&lt;/code&gt;. That one creates a &lt;code&gt;.desktop&lt;/code&gt; file, the launcher format that app menus in desktop environments read. &lt;code&gt;dmenu_run&lt;/code&gt; doesn&amp;#8217;t read &lt;code&gt;.desktop&lt;/code&gt; files at all, only executables in &lt;code&gt;$PATH&lt;/code&gt;, so it didn&amp;#8217;t help.&lt;/p&gt;
+&lt;h2 id=&quot;0x03.-the-fix-distrobox-export-bin&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x03.&lt;/span&gt; THE FIX: distrobox-export &amp;#8211;bin&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;distrobox-export --bin&lt;/code&gt; exports a single program instead of a menu entry. You run it inside the container, and it writes a small wrapper script on the host side that enters the container and starts the program for you. You also have to tell it where to put that script, which is what &lt;code&gt;--export-path&lt;/code&gt; is for.&lt;/p&gt;
+&lt;p&gt;Inside webbox, on distrobox 1.8.2.5:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;distrobox-export --bin &amp;#47;usr&amp;#47;bin&amp;#47;claude-desktop --export-path ~&amp;#47;.local&amp;#47;bin
+&lt;/code&gt;&lt;/pre&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;--bin&lt;/code&gt; takes the full path of the program inside the container.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--export-path ~&amp;#47;.local&amp;#47;bin&lt;/code&gt; is where the wrapper goes. distrobox shares my home directory with the box, so &lt;code&gt;~&amp;#47;.local&amp;#47;bin&lt;/code&gt; inside webbox is the same folder as &lt;code&gt;~&amp;#47;.local&amp;#47;bin&lt;/code&gt; on Alpine.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;That folder was already in my &lt;code&gt;$PATH&lt;/code&gt;, set in &lt;code&gt;~&amp;#47;.profile&lt;/code&gt;, which my login shell reads before I run &lt;code&gt;startx&lt;/code&gt;. dwm inherits that &lt;code&gt;$PATH&lt;/code&gt;, and so does every dmenu it starts.&lt;/p&gt;
+&lt;p&gt;I opened dmenu, typed &lt;code&gt;claude-&lt;/code&gt;, and there it was:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-18-dmenu-distrobox/dmenu-claude-desktop.webp&quot; alt=&quot;dmenu bar on my dwm desktop with claude- typed in and claude-desktop highlighted in red&quot; width=&quot;850&quot; height=&quot;26&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;I didn&amp;#8217;t delete &lt;code&gt;~&amp;#47;.cache&amp;#47;dmenu_run&lt;/code&gt; first. &lt;code&gt;dmenu_path&lt;/code&gt; rebuilds the cached list when a directory in &lt;code&gt;$PATH&lt;/code&gt; has changed since the cache was written, and adding the wrapper changed &lt;code&gt;~&amp;#47;.local&amp;#47;bin&lt;/code&gt;. I also skipped a dwm keybinding for it. I already start everything from dmenu, so I don&amp;#8217;t need one.&lt;/p&gt;
+&lt;h2 id=&quot;0x04.-references&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x04.&lt;/span&gt; REFERENCES&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/89luca89/distrobox/blob/main/docs/usage/distrobox-export.md&quot;&gt;distrobox-export, distrobox documentation&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://git.suckless.org/dmenu/file/dmenu_path.html&quot;&gt;dmenu_path, dmenu source&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://claude.com/download&quot;&gt;Download Claude&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
+<entry><title>Generate og:image from SVG with rsvg-convert on Alpine Linux</title><link href="https://faustzero.one/post/2026-12-17-og-image-rsvg-convert-alpine-linux.html"/><id>https://faustzero.one/post/2026-12-17-og-image-rsvg-convert-alpine-linux.html</id><updated>2026-12-17T00:00:00Z</updated><category term="Guide"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: 2026-12-17
+Tags: #Guide
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; Every post on my site shared one preview image. Now fzg, the shell script that builds this site, writes an SVG card per post with busybox awk and turns it into a PNG with rsvg-convert. It needs one package and no browser, and it makes a 1200x630 og:image plus a 1000x420 dev.to cover for every post.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;0x01.-the-problem&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x01.&lt;/span&gt; THE PROBLEM&lt;/h2&gt;
+&lt;p&gt;This site is built by fzg, a POSIX sh script on top of lowdown. Until today every page had the same line in its head, posts included:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&amp;#60;meta property=&quot;og:image&quot; content=&quot;https:&amp;#47;&amp;#47;faustzero.one&amp;#47;img&amp;#47;og.png&quot;&amp;#62;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;So every post I shared on LinkedIn or Telegram showed the same site card. The RustDesk fix and the password manager setup had identical previews. dev.to wants a cover per post too, and at a different size.&lt;/p&gt;
+&lt;p&gt;What I wanted: a card per post with its own title on it, made at build time, with tools already on my ThinkPad X13.&lt;/p&gt;
+&lt;h2 id=&quot;0x02.-why-not-a-headless-browser&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x02.&lt;/span&gt; WHY NOT A HEADLESS BROWSER&lt;/h2&gt;
+&lt;p&gt;The usual answer to &amp;#8220;generate og images&amp;#8221; is to render HTML and screenshot it: Puppeteer or Playwright driving Chrome, or Satori and Vercel OG on Node. They work, but each one brings Node or a whole browser into a build that is one shell script and lowdown.&lt;/p&gt;
+&lt;p&gt;SVG is plain text, so a shell script can write it. Something still has to turn it into a PNG, and librsvg ships a command for that:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;doas apk add rsvg-convert
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;On Alpine it&amp;#8217;s one package from the main repos, and it installed without trouble.&lt;/p&gt;
+&lt;h2 id=&quot;0x03.-drawing-the-card&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x03.&lt;/span&gt; DRAWING THE CARD&lt;/h2&gt;
+&lt;p&gt;fzg now has a &lt;code&gt;cover()&lt;/code&gt; function. It takes the output file, width, height, date, tag and title, prints an SVG with awk, and pipes it into &lt;code&gt;rsvg-convert -f png&lt;/code&gt;. The card copies the look of the post list: black background, red rail, &lt;code&gt;# .&amp;#47;post&amp;#47;DATE ::&lt;/code&gt;, the title in bold, the tag in brackets, and a footer with my mark, the site name and my name.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/cover/2026-12-16-rustdesk-display-server-tty-alpine-linux.png&quot; alt=&quot;Share card for the RustDesk post: black background, red rail, ./post/2026-12-16, the title in three bold lines, [Linux], and a footer with an ASCII mountain, FAUSTZERO.ONE in red and Fauzi Ramadaniza&quot; width=&quot;1200&quot; height=&quot;630&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;The hard part is the title. SVG has no text wrapping, so you place every line yourself. The font is monospace, so every character has the same width, about 0.6 of the font size for JetBrains Mono. That makes the number of characters per line simple: the usable width divided by 0.6 times the font size. After that it&amp;#8217;s a plain word wrap:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;function wrap(fs,   cpl, nw, w, i, ln) {
+    cpl = int(tw &amp;#47; (fs * 0.6)); n = 0; ln = &quot;&quot;
+    nw = split(t, w, &quot; &quot;)
+    for (i = 1; i &amp;#60;= nw; i++) {
+        while (length(w[i]) &amp;#62; cpl) {
+            if (ln != &quot;&quot;) { L[++n] = ln; ln = &quot;&quot; }
+            L[++n] = substr(w[i], 1, cpl); w[i] = substr(w[i], cpl + 1)
+        }
+        if (ln == &quot;&quot;) ln = w[i]
+        else if (length(ln) + 1 + length(w[i]) &amp;#60;= cpl) ln = ln &quot; &quot; w[i]
+        else { L[++n] = ln; ln = w[i] }
+    }
+    if (ln != &quot;&quot;) L[++n] = ln
+    return n * fs * 1.2 + 62 * k &amp;#60;= th
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;wrap()&lt;/code&gt; returns true when the lines, plus the tag under them, fit in the title area. The caller starts at the biggest size and steps down until they fit:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;for (fs = 64 * k; fs &amp;#62; 30 * k; fs -= 4 * k) if (wrap(fs)) break
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Short titles keep the big font and long ones shrink. A single word longer than a line gets cut across lines instead of running off the card.&lt;/p&gt;
+&lt;p&gt;Two smaller details:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The title goes through an escape function first, because &lt;code&gt;&amp;#38;&lt;/code&gt;, &lt;code&gt;&amp;#60;&lt;/code&gt;, &lt;code&gt;&amp;#62;&lt;/code&gt; and &lt;code&gt;&quot;&lt;/code&gt; break the XML. My RustDesk title has quotes in it, so this mattered on day one.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;k&lt;/code&gt; is the height divided by 630. Every position and size is written for 1200x630 and multiplied by &lt;code&gt;k&lt;/code&gt;, so the same code draws the 1000x420 dev.to version.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/cover/dev.to/2026-10-30-bluetooth-earbuds-alpine-linux-bluetuith.png&quot; alt=&quot;The 1000x420 dev.to cover for the Bluetooth post, with the title wrapped over three lines&quot; width=&quot;1000&quot; height=&quot;420&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;The awk on my laptop is busybox awk, nothing extra installed:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; readlink -f &quot;$(command -v awk)&quot;
+/bin/busybox&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;The font family in the SVG is &lt;code&gt;JetBrains Mono&lt;/code&gt;, with DejaVu Sans Mono as the fallback. rsvg-convert finds fonts through fontconfig, so the card uses whatever &lt;code&gt;fc-list&lt;/code&gt; knows. JetBrains Mono lives in &lt;code&gt;&amp;#47;usr&amp;#47;share&amp;#47;fonts&amp;#47;jetbrains-mono&amp;#47;&lt;/code&gt; on my machine.&lt;/p&gt;
+&lt;h2 id=&quot;0x04.-the-mark-took-three-tries&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x04.&lt;/span&gt; THE MARK TOOK THREE TRIES&lt;/h2&gt;
+&lt;p&gt;The first card used the mountain polyline from the site&amp;#8217;s SVG logo. It looked fine, but it wasn&amp;#8217;t the mountain I see every day. That one is the ASCII ridge in my fastfetch config:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-17-og-image/fastfetch.webp&quot; alt=&quot;fastfetch on Alpine: an ASCII mountain ridge with a red left slope next to system info for fz1@x13, ThinkPad X13 Gen 1, dwm, st&quot; width=&quot;760&quot; height=&quot;272&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;So the second try drew that ridge as six lines of monospace text, the same characters fastfetch prints. Each line is a red &lt;code&gt;&amp;#60;tspan&amp;#62;&lt;/code&gt; for the left slope and a white one for the rest, which is what &lt;code&gt;$1&lt;/code&gt; and &lt;code&gt;$2&lt;/code&gt; do in fastfetch. The &lt;code&gt;&amp;#60;text&amp;#62;&lt;/code&gt; element needs &lt;code&gt;xml:space=&quot;preserve&quot;&lt;/code&gt;, or the leading spaces collapse and the ridge falls apart.&lt;/p&gt;
+&lt;p&gt;That version sat too close to the divider above it and to the bottom edge. The third try shrank the ridge font and moved the divider up. The ridge now has 27 px of space above it and 29 px below on the 1200x630 card.&lt;/p&gt;
+&lt;h2 id=&quot;0x05.-wiring-it-into-fzg&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x05.&lt;/span&gt; WIRING IT INTO fzg&lt;/h2&gt;
+&lt;p&gt;The cover step runs inside the post loop, right before fzg writes the page:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;im=$SITE_URL&amp;#47;img&amp;#47;og.png
+if [ &quot;$cv&quot; = 1 ]; then
+    for sz in 1200x630:img&amp;#47;cover 1000x420:img&amp;#47;cover&amp;#47;dev.to; do
+        o=${sz#*:}&amp;#47;$b.png; wh=${sz%:*}
+        if [ ! -f &quot;$o&quot; ] || [ &quot;$f&quot; -nt &quot;$o&quot; ] || [ &quot;$0&quot; -nt &quot;$o&quot; ]; then
+            cover &quot;$o&quot; &quot;${wh%x*}&quot; &quot;${wh#*x}&quot; &quot;$d&quot; &quot;$c&quot; &quot;$t&quot; || die &quot;cover failed: $o&quot;
+        fi
+    done
+    im=$SITE_URL&amp;#47;img&amp;#47;cover&amp;#47;$b.png
+fi
+cu=$(sed -n &amp;#39;s&amp;#47;^Cover:[[:space:]]*&amp;#47;&amp;#47;p&amp;#39; &quot;$f&quot; | head -n 1)
+[ -n &quot;$cu&quot; ] &amp;#38;&amp;#38; im=$SITE_URL&amp;#47;${cu#&amp;#47;}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;What each part does:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Every post gets two files: &lt;code&gt;img&amp;#47;cover&amp;#47;SLUG.png&lt;/code&gt; for og:image and &lt;code&gt;img&amp;#47;cover&amp;#47;dev.to&amp;#47;SLUG.png&lt;/code&gt; for dev.to.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;-nt&lt;/code&gt; means &amp;#8220;newer than&amp;#8221;. A card is redrawn only when it&amp;#8217;s missing, when the post changed, or when fzg itself changed, so a layout edit redraws every card.&lt;/li&gt;
+&lt;li&gt;A &lt;code&gt;Cover: img&amp;#47;x.png&lt;/code&gt; line in a post&amp;#8217;s meta block replaces the og:image with a custom picture. I haven&amp;#8217;t needed it yet.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;cv&lt;/code&gt; is 0 when &lt;code&gt;rsvg-convert&lt;/code&gt; isn&amp;#8217;t installed. The build then prints a warning and posts fall back to &lt;code&gt;og.png&lt;/code&gt;. I haven&amp;#8217;t hit that path on my machine.&lt;/li&gt;
+&lt;li&gt;In &lt;code&gt;_header.html&lt;/code&gt; the og:image line is now &lt;code&gt;content=&quot;@IMG@&quot;&lt;/code&gt;, and &lt;code&gt;page()&lt;/code&gt; fills it in. Pages that aren&amp;#8217;t posts keep &lt;code&gt;og.png&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A cold build, with every card drawn from scratch:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~/Project/~faustzero1/faustzero.one $&lt;/span&gt; rm -rf img/cover &amp;amp;&amp;amp; time ./fzg build
+[fzg] 16 posts, 5 pages, atom.xml, sitemap.xml
+real    0m 3.63s
+user    0m 2.49s
+sys 0m 1.32s
+&lt;span class=&quot;p&quot;&gt;x13 ~/Project/~faustzero1/faustzero.one $&lt;/span&gt; du -sh img/cover
+1.2M    img/cover&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;32 PNGs for 16 posts in 3.6 seconds on a Ryzen 7 PRO 4750U, 1.2 MB in total. Later builds only redraw cards for posts that changed.&lt;/p&gt;
+&lt;h2 id=&quot;0x06.-dev.to-covers&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x06.&lt;/span&gt; dev.to COVERS&lt;/h2&gt;
+&lt;p&gt;My dev.to mirrors are written for the Basic markdown editor, so the cover is one more line in the front matter:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;cover_image: https:&amp;#47;&amp;#47;faustzero.one&amp;#47;img&amp;#47;cover&amp;#47;dev.to&amp;#47;SLUG.png
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;dev.to takes the image from that URL, so the file has to be live before I save the post there. I ship the site first and check the URL:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~/Project/~faustzero1/faustzero.one $&lt;/span&gt; curl -sI https://faustzero.one/img/cover/dev.to/2026-12-16-rustdesk-display-server-tty-alpine-linux.png | head -1
+HTTP/2 200&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;A post first made in dev.to&amp;#8217;s Rich editor has no front matter. There I upload the PNG from &lt;code&gt;img&amp;#47;cover&amp;#47;dev.to&amp;#47;&lt;/code&gt; with the cover button instead. That&amp;#8217;s how I swapped the covers on my five older dev.to posts.&lt;/p&gt;
+&lt;h2 id=&quot;0x07.-checking-it&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x07.&lt;/span&gt; CHECKING IT&lt;/h2&gt;
+&lt;p&gt;The live page points at its own card:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; curl -s https://faustzero.one/post/2026-12-16-rustdesk-display-server-tty-alpine-linux.html | grep og:image
+&amp;lt;meta property=&quot;og:image&quot; content=&quot;https://faustzero.one/img/cover/2026-12-16-rustdesk-display-server-tty-alpine-linux.png&quot;&amp;gt;
+&amp;lt;meta property=&quot;og:image:width&quot; content=&quot;1200&quot;&amp;gt;
+&amp;lt;meta property=&quot;og:image:height&quot; content=&quot;630&quot;&amp;gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;And opengraph.xyz shows the preview the way a social site would:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-17-og-image/opengraph.webp&quot; alt=&quot;opengraph.xyz preview of the RustDesk post showing the new share card, with the meta-tag inspector at 0 errors, 5 warnings and 8 passed&quot; width=&quot;1555&quot; height=&quot;595&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;0 errors, 5 warnings. The warnings are about length (og:title at 80 characters, og:description at 156, page title at 90) and one that wants a call-to-action printed on the image. I&amp;#8217;m keeping the length. My name is in every page title on purpose, and the description is the post&amp;#8217;s TL;DR. The call-to-action I&amp;#8217;m skipping.&lt;/p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://ogp.me/&quot;&gt;The Open Graph protocol&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://gitlab.gnome.org/GNOME/librsvg&quot;&gt;librsvg (rsvg-convert)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://dev.to/p/editor_guide&quot;&gt;dev.to editor guide&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://www.opengraph.xyz&quot;&gt;opengraph.xyz&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/faustzero1/faustzero1.github.io/blob/master/fzg&quot;&gt;fzg source&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
+<entry><title>Fix RustDesk "Unsupported display server tty" on Alpine Linux</title><link href="https://faustzero.one/post/2026-12-16-rustdesk-display-server-tty-alpine-linux.html"/><id>https://faustzero.one/post/2026-12-16-rustdesk-display-server-tty-alpine-linux.html</id><updated>2026-12-16T00:00:00Z</updated><category term="Linux"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: 2026-12-16
+Tags: #Linux
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; RustDesk ships glibc builds and Alpine runs on musl, so I run the official .deb inside &lt;code&gt;webbox&lt;/code&gt;, a Debian distrobox. It opened with the warning &lt;code&gt;Unsupported display server tty, x11 expected&lt;/code&gt;. Starting X with &lt;code&gt;startx&lt;/code&gt; from a TTY leaves the session labelled &lt;code&gt;tty&lt;/code&gt;. One line in &lt;code&gt;~&amp;#47;.xinitrc&lt;/code&gt; fixed it: &lt;code&gt;export XDG_SESSION_TYPE=x11&lt;/code&gt;.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;0x01.-symptom&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x01.&lt;/span&gt; SYMPTOM&lt;/h2&gt;
+&lt;p&gt;I wanted RustDesk on my laptop. It runs Alpine Linux with OpenRC, and I start dwm with a plain &lt;code&gt;startx&lt;/code&gt; from a TTY.&lt;/p&gt;
+&lt;p&gt;RustDesk opened, but the left panel, right under my ID and one-time password, had a pink box:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-16-rustdesk/before.webp&quot; alt=&quot;RustDesk main window inside webbox on Alpine. ID and one-time password redacted. A pink box in the left panel reads: Unsupported display server tty, x11 expected&quot; width=&quot;911&quot; height=&quot;613&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;h2 id=&quot;0x02.-why-not-native&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x02.&lt;/span&gt; WHY NOT NATIVE&lt;/h2&gt;
+&lt;p&gt;RustDesk&amp;#8217;s Linux builds (.deb, .rpm, AppImage) are linked against glibc. Alpine uses musl, so they don&amp;#8217;t start on the host as they are.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Option&lt;/th&gt;
+&lt;th&gt;What it costs&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Flatpak from Flathub&lt;/td&gt;
+&lt;td&gt;Brings its own runtime, so it runs on any distro. A big runtime for one app&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;.deb inside a distrobox&lt;/td&gt;
+&lt;td&gt;glibc lives in the box, not on my system&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;AppImage + &lt;code&gt;gcompat&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Still a glibc binary on musl. Flaky&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Build it against musl&lt;/td&gt;
+&lt;td&gt;Flutter and vcpkg toolchains. Hours of building for one app&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;I already run glibc apps in boxes on rootless podman. &lt;code&gt;webbox&lt;/code&gt; is my Debian one, so RustDesk went there.&lt;/p&gt;
+&lt;h2 id=&quot;0x03.-setup&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x03.&lt;/span&gt; SETUP&lt;/h2&gt;
+&lt;p&gt;Inside webbox, the official .deb from the 1.5.5 GitHub release:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;wget https:&amp;#47;&amp;#47;github.com&amp;#47;rustdesk&amp;#47;rustdesk&amp;#47;releases&amp;#47;download&amp;#47;1.5.5&amp;#47;rustdesk-1.5.5-x86_64.deb
+sudo apt install .&amp;#47;rustdesk-1.5.5-x86_64.deb
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The box can already reach my X server thanks to the &lt;code&gt;xhost&lt;/code&gt; line from &lt;a href=&quot;https://faustzero.one/post/2026-12-15-distrobox-no-sound-alpine-linux.html&quot;&gt;my last distrobox post&lt;/a&gt;, so the RustDesk window opened in dwm like any other app.&lt;/p&gt;
+&lt;h2 id=&quot;0x04.-the-warning&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x04.&lt;/span&gt; THE WARNING&lt;/h2&gt;
+&lt;p&gt;First, what the host thinks this session is:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; echo $XDG_SESSION_TYPE
+tty
+&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; loginctl show-session $XDG_SESSION_ID -p Type
+Type=tty&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Then the same check from the box. My first attempt:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;webbox&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;📦[fz1@webbox ~]$&lt;/span&gt; distrobox enter rd -- sh -c 'echo $XDG_SESSION_TYPE; echo $DISPLAY'
+env: ‘/usr/bin/distrobox’: No such file or directory&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;I was already inside webbox. &lt;code&gt;distrobox&lt;/code&gt; only exists on the host, and &lt;code&gt;rd&lt;/code&gt; isn&amp;#8217;t even one of my boxes. Run the commands directly instead:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;webbox&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;📦[fz1@webbox ~]$&lt;/span&gt; echo $XDG_SESSION_TYPE; echo $DISPLAY; command -v loginctl || echo &quot;no loginctl&quot;
+tty
+:0
+/usr/bin/loginctl&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;&lt;code&gt;DISPLAY&lt;/code&gt; is &lt;code&gt;:0&lt;/code&gt;, so X works. Only the label is wrong.&lt;/p&gt;
+&lt;h2 id=&quot;0x05.-root-cause&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x05.&lt;/span&gt; ROOT CAUSE&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Step&lt;/th&gt;
+&lt;th&gt;Session type&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;I log in on a TTY. elogind registers the session, and &lt;code&gt;XDG_SESSION_TYPE&lt;/code&gt; matches it&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;tty&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;startx&lt;/code&gt; starts X inside that same login session&lt;/td&gt;
+&lt;td&gt;still &lt;code&gt;tty&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;distrobox carries my host environment into webbox&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;tty&lt;/code&gt; in the box too&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;RustDesk reads that label, sees &lt;code&gt;tty&lt;/code&gt;, and shows the warning. Log in through a display manager instead and the session starts out as &lt;code&gt;x11&lt;/code&gt;. A DietPi user hit the same message after starting XFCE with &lt;code&gt;startx&lt;/code&gt;, and logging in through LightDM gave them &lt;code&gt;x11&lt;/code&gt; (&lt;a href=&quot;https://dietpi.com/forum/t/rustdesk-unsupported-display-server-tty-x11-expected/25072&quot;&gt;forum thread&lt;/a&gt;).&lt;/p&gt;
+&lt;h2 id=&quot;0x06.-fix&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x06.&lt;/span&gt; FIX&lt;/h2&gt;
+&lt;p&gt;One export in &lt;code&gt;~&amp;#47;.xinitrc&lt;/code&gt;. My whole desktop runs inside one D-Bus session, so the line goes inside that block, before &lt;code&gt;exec ssh-agent dwm&lt;/code&gt;:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;exec dbus-run-session sh -c &amp;#39;
+    ...
+    # startx from a TTY makes elogind label the session &quot;tty&quot;, not &quot;x11&quot;.
+    # RustDesk reads XDG_SESSION_TYPE and refuses to share the screen with
+    # &quot;Unsupported display server tty, x11 expected&quot;. Override the label here.
+    export XDG_SESSION_TYPE=x11
+
+    exec ssh-agent dwm
+&amp;#39;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Exported there, the variable passes down to dwm and everything I open from it, distrobox shells included.&lt;/p&gt;
+&lt;p&gt;Exit dwm, &lt;code&gt;startx&lt;/code&gt; again, check from the box:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;webbox&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;📦[fz1@webbox ~]$&lt;/span&gt; echo $XDG_SESSION_TYPE; echo $DISPLAY; command -v loginctl || echo &quot;no loginctl&quot;
+x11
+:0
+/usr/bin/loginctl&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;And RustDesk without the pink box:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-16-rustdesk/after.webp&quot; alt=&quot;The same RustDesk window after the fix. ID and one-time password redacted. The left panel no longer shows the warning&quot; width=&quot;911&quot; height=&quot;613&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;loginctl&lt;/code&gt; exists inside webbox too, and the export doesn&amp;#8217;t change what elogind has on record. The warning still went away, so on my setup the environment variable is what RustDesk goes by.&lt;/p&gt;
+&lt;h2 id=&quot;0x07.-note-to-self&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x07.&lt;/span&gt; NOTE TO SELF&lt;/h2&gt;
+&lt;p&gt;X was fine the whole time. &lt;code&gt;$DISPLAY&lt;/code&gt; said &lt;code&gt;:0&lt;/code&gt; from the first check. The warning was about a label, and the fix was one line. Next time an app complains about my session, check what it actually reads before installing a display manager.&lt;/p&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
+<entry><title>How I stopped git asking for my SSH passphrase (no systemd)</title><link href="https://faustzero.one/post/2026-12-15-git-ssh-passphrase-ssh-agent-no-systemd.html"/><id>https://faustzero.one/post/2026-12-15-git-ssh-passphrase-ssh-agent-no-systemd.html</id><updated>2026-12-15T00:00:00Z</updated><category term="Linux"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: 2026-12-15
+Tags: #Linux
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; Alpine with OpenRC and a bare &lt;code&gt;startx&lt;/code&gt; session never starts an ssh-agent, so git asks for the SSH key passphrase on every commit and push. The fix is &lt;code&gt;AddKeysToAgent yes&lt;/code&gt; in &lt;code&gt;~&amp;#47;.ssh&amp;#47;config&lt;/code&gt; and &lt;code&gt;exec ssh-agent dwm&lt;/code&gt; in &lt;code&gt;~&amp;#47;.xinitrc&lt;/code&gt;. Now I type it once per session.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;0x01.-symptom&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x01.&lt;/span&gt; SYMPTOM&lt;/h2&gt;
+&lt;p&gt;My site repo pushes to two places, GitHub and Codeberg:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~/Project/~faustzero1/faustzero.one $&lt;/span&gt; git remote -v
+origin  ssh://git@codeberg.org/faustzero1/pages.git (fetch)
+origin  git@github.com:faustzero1/faustzero1.github.io.git (push)
+origin  git@codeberg.org:faustzero1/pages.git (push)
+&lt;span class=&quot;p&quot;&gt;x13 ~/Project/~faustzero1/faustzero.one $&lt;/span&gt; git config --get gpg.format
+ssh&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;I also sign my commits with the same SSH key. So for one change, the prompts stacked up:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Action&lt;/th&gt;
+&lt;th&gt;Passphrase prompts&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;git commit&lt;/code&gt; (signing)&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;git push&lt;/code&gt; to GitHub&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;git push&lt;/code&gt; to Codeberg&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Three times for one change. Each one pulled me out of whatever I was in the middle of.&lt;/p&gt;
+&lt;h2 id=&quot;0x02.-root-cause&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x02.&lt;/span&gt; ROOT CAUSE&lt;/h2&gt;
+&lt;p&gt;The passphrase on the key is fine. What was missing is an ssh-agent: a small background process that holds the unlocked key in memory, so ssh doesn&amp;#8217;t have to ask again.&lt;/p&gt;
+&lt;p&gt;Full desktop environments usually start one at login. My laptop runs Alpine with OpenRC, and I start dwm with a plain &lt;code&gt;startx&lt;/code&gt;. Nothing in that chain starts an agent. ssh finds the agent through &lt;code&gt;SSH_AUTH_SOCK&lt;/code&gt;, and in a fresh terminal that variable was empty:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; echo $SSH_AUTH_SOCK
+&lt;span class=&quot;c&quot;&gt;(empty line)&lt;/span&gt;
+&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; ssh-add -l
+Could not open a connection to your authentication agent.&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&quot;0x03.-wrong-turn-an-agent-in-one-pane&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x03.&lt;/span&gt; WRONG TURN: AN AGENT IN ONE PANE&lt;/h2&gt;
+&lt;p&gt;First test: start an agent by hand inside my tmux panel, then clone two repos.&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;tmux pane&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~/Project/~faustzero1/NEW $&lt;/span&gt; eval &quot;$(ssh-agent -s)&quot;
+Agent pid 15953
+&lt;span class=&quot;p&quot;&gt;x13 ~/Project/~faustzero1/NEW $&lt;/span&gt; git clone git@github.com:faustzero1/faustzero1.github.io.git
+Cloning into 'faustzero1.github.io'...
+Enter passphrase for key '/home/fz1/.ssh/id_ed25519':
+&lt;span class=&quot;c&quot;&gt;[clone output]&lt;/span&gt;
+&lt;span class=&quot;p&quot;&gt;x13 ~/Project/~faustzero1/NEW $&lt;/span&gt; git clone git@github.com:faustzero1/dotfiles
+Cloning into 'dotfiles'...
+&lt;span class=&quot;c&quot;&gt;[clone output, no prompt]&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;The first clone asked, the second didn&amp;#8217;t. But only that pane knew about the agent. A new &lt;code&gt;st&lt;/code&gt; window still had an empty &lt;code&gt;SSH_AUTH_SOCK&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;ssh-agent -s&lt;/code&gt; starts the agent and prints shell commands that set &lt;code&gt;SSH_AUTH_SOCK&lt;/code&gt;. &lt;code&gt;eval&lt;/code&gt; runs those commands in the current shell. A process passes its environment down to its children, never up or sideways. So only that shell, and whatever it starts, can find the agent.&lt;/p&gt;
+&lt;h2 id=&quot;0x04.-fix&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x04.&lt;/span&gt; FIX&lt;/h2&gt;
+&lt;p&gt;Start the agent at the top of the X session, so every window inherits it. Two files.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;~&amp;#47;.ssh&amp;#47;config&lt;/code&gt; tells ssh to hand the key to the agent the first time it unlocks it:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;Host *
+    AddKeysToAgent yes
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;~&amp;#47;.xinitrc&lt;/code&gt; starts the agent. Change your &lt;code&gt;exec dwm&lt;/code&gt; line to:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;exec ssh-agent dwm
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;When you give ssh-agent a command, it sets &lt;code&gt;SSH_AUTH_SOCK&lt;/code&gt;, runs the command as its child, and exits when that command ends. dwm and everything I open from it (st, tmux, git) can see the agent, and the agent goes away when I leave X. An agent started with &lt;code&gt;eval&lt;/code&gt; keeps running after logout.&lt;/p&gt;
+&lt;p&gt;My &lt;code&gt;.xinitrc&lt;/code&gt; wraps the whole desktop in one D-Bus session, so the line sits at the end of that block:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;exec dbus-run-session sh -c &amp;#39;
+    ...
+    exec ssh-agent dwm
+&amp;#39;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;code&gt;tmux kill-server&lt;/code&gt;. Panes in a tmux server that was already running keep their old environment.&lt;/li&gt;
+&lt;li&gt;Exit dwm and run &lt;code&gt;startx&lt;/code&gt; again.&lt;/li&gt;
+&lt;li&gt;Open a new &lt;code&gt;st&lt;/code&gt; and run &lt;code&gt;echo $SSH_AUTH_SOCK&lt;/code&gt;. It prints a path now.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;0x05.-the-commit-first-trap&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x05.&lt;/span&gt; THE COMMIT-FIRST TRAP&lt;/h2&gt;
+&lt;p&gt;After the restart I committed, then pushed. Both still asked:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-15-ssh-agent/double-prompt.webp&quot; alt=&quot;Terminal in my dotfiles repo: git commit asks for the passphrase of id_ed25519, then git push asks for it again before pushing to GitHub&quot; width=&quot;1370&quot; height=&quot;437&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;The two prompts look almost the same, but two different programs printed them:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Prompt&lt;/th&gt;
+&lt;th&gt;Printed by&lt;/th&gt;
+&lt;th&gt;Adds the key to the agent?&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;Enter passphrase for &quot;…&quot;&lt;/code&gt; on commit&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;ssh-keygen&lt;/code&gt;, signing the commit&lt;/td&gt;
+&lt;td&gt;No&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;Enter passphrase for key &amp;#39;…&amp;#39;&lt;/code&gt; on push&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;ssh&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Yes, because of &lt;code&gt;AddKeysToAgent&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Both use the key once it&amp;#8217;s in the agent. Only &lt;code&gt;ssh&lt;/code&gt; puts it there. So if you commit before your first push, you type the passphrase twice. After that push, the key sits in the agent and signing uses it too.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;ssh-add&lt;/code&gt; skips the trap. It asks for the passphrase and adds the key to the agent right away.&lt;/p&gt;
+&lt;h2 id=&quot;0x06.-why-i-run-ssh-add-by-hand&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x06.&lt;/span&gt; WHY I RUN ssh-add BY HAND&lt;/h2&gt;
+&lt;p&gt;I could put &lt;code&gt;ssh-add&lt;/code&gt; in my shell rc, so the first terminal after &lt;code&gt;startx&lt;/code&gt; asks once. I don&amp;#8217;t. I&amp;#8217;d rather keep the key locked until I need it. When I&amp;#8217;m about to commit, I run:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;ssh-add
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;One passphrase, then commits and pushes to both remotes go through without another prompt until I leave X.&lt;/p&gt;
+&lt;p&gt;The passphrase stays on the key too. Without it, anyone who copies &lt;code&gt;~&amp;#47;.ssh&amp;#47;id_ed25519&lt;/code&gt; can push as me.&lt;/p&gt;
+&lt;h2 id=&quot;0x07.-note-to-self&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x07.&lt;/span&gt; NOTE TO SELF&lt;/h2&gt;
+&lt;p&gt;Before editing config, check whether the process that should do the job is running at all. Here that check was one &lt;code&gt;echo $SSH_AUTH_SOCK&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
+<entry><title>Fix distrobox no sound on Alpine Linux: pactl connection refused</title><link href="https://faustzero.one/post/2026-12-15-distrobox-no-sound-alpine-linux.html"/><id>https://faustzero.one/post/2026-12-15-distrobox-no-sound-alpine-linux.html</id><updated>2026-12-15T00:00:00Z</updated><category term="Linux"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: 2026-12-15
+Date-updated: 2026-12-17
+Tags: #Linux
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; Inside my archbox distrobox on Alpine Linux, &lt;code&gt;pactl info&lt;/code&gt; failed with &lt;code&gt;Connection refused&lt;/code&gt;. Rootless podman&amp;#8217;s pause process kept a mount namespace from before &lt;code&gt;&amp;#47;run&amp;#47;user&amp;#47;1000&lt;/code&gt; got its tmpfs, so the box saw an empty directory. &lt;code&gt;podman system migrate&lt;/code&gt; resets it. If migrate then fails with &lt;code&gt;newuidmap: write to uid_map failed&lt;/code&gt;, look for duplicate lines in &lt;code&gt;&amp;#47;etc&amp;#47;subuid&lt;/code&gt; and &lt;code&gt;&amp;#47;etc&amp;#47;subgid&lt;/code&gt;.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;0x01.-symptom&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x01.&lt;/span&gt; SYMPTOM&lt;/h2&gt;
+&lt;p&gt;My laptop runs Alpine Linux, which ships musl instead of glibc. Most AppImages are built against glibc and won&amp;#8217;t start on Alpine as they are. Mine run inside &lt;code&gt;archbox&lt;/code&gt;, an Arch Linux container I run with distrobox on rootless podman, and their windows still open in my dwm session like any other app.&lt;/p&gt;
+&lt;p&gt;Tonight a GUI AppImage refused to open inside archbox. Its log included &lt;code&gt;Invalid MIT-MAGIC-COOKIE-1 key&lt;/code&gt; and &lt;code&gt;Missing X server or $DISPLAY&lt;/code&gt;. Once I got it open, it had no sound. Two separate problems: the first took five minutes, the second took most of the evening.&lt;/p&gt;
+&lt;h2 id=&quot;0x02.-x11-i-renamed-my-laptop&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x02.&lt;/span&gt; X11: I RENAMED MY LAPTOP&lt;/h2&gt;
+&lt;p&gt;I had recently renamed the host from &lt;code&gt;fz1&lt;/code&gt; to &lt;code&gt;x13&lt;/code&gt; in &lt;code&gt;&amp;#47;etc&amp;#47;hostname&lt;/code&gt; and &lt;code&gt;&amp;#47;etc&amp;#47;hosts&lt;/code&gt;. On Alpine my prompt now reads &lt;code&gt;x13 ~ $&lt;/code&gt;. To capture the bug for this post, I took away the fix for a minute and ran &lt;code&gt;xdpyinfo&lt;/code&gt;, a tiny X client, inside archbox:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;archbox&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; hostname
+fz1
+&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; xauth list
+F01/unix:0  MIT-MAGIC-COOKIE-1  [redacted]
+fz1/unix:0  MIT-MAGIC-COOKIE-1  [redacted]
+x13/unix:0  MIT-MAGIC-COOKIE-1  [redacted]
+&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; xdpyinfo &gt;/dev/null
+Invalid MIT-MAGIC-COOKIE-1 key
+xdpyinfo:  unable to open display &quot;:0&quot;.&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Every &lt;code&gt;startx&lt;/code&gt; writes a fresh cookie to &lt;code&gt;~&amp;#47;.Xauthority&lt;/code&gt;, filed under the current hostname. Entries from older sessions stay in the file, which is why it still holds entries for &lt;code&gt;fz1&lt;/code&gt; and &lt;code&gt;F01&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Podman sets a container&amp;#8217;s hostname once, when the container is created, so archbox is still &lt;code&gt;fz1&lt;/code&gt;. An X client picks the entry for its own hostname. Archbox reads my shared home, takes &lt;code&gt;fz1&amp;#47;unix:0&lt;/code&gt;, sends a cookie from a session that no longer exists, and the X server turns it away.&lt;/p&gt;
+&lt;p&gt;The fix is one line in &lt;code&gt;~&amp;#47;.xinitrc&lt;/code&gt;, before &lt;code&gt;exec dwm&lt;/code&gt;:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;xhost +si:localuser:$USER
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;It lets processes running as my user connect to X. Other users and network clients still get refused. Rebuilding archbox would also fix it, but then I&amp;#8217;d have to reinstall everything inside it.&lt;/p&gt;
+&lt;h2 id=&quot;0x03.-audio-wrong-turns-first&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x03.&lt;/span&gt; AUDIO: WRONG TURNS FIRST&lt;/h2&gt;
+&lt;p&gt;Desktop apps in archbox play sound through the PulseAudio API. On my setup that means &lt;code&gt;pipewire-pulse&lt;/code&gt; on Alpine, and archbox connects to its socket at &lt;code&gt;&amp;#47;run&amp;#47;user&amp;#47;1000&amp;#47;pulse&amp;#47;native&lt;/code&gt;. Inside archbox:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;archbox&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; ls $XDG_RUNTIME_DIR/pulse/native
+ls: cannot access '/run/user/1000/pulse/native': Permission denied
+&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; pactl info
+XDG_RUNTIME_DIR (/run/user/1000) is not owned by us (uid 1000), but by uid 65534! (This could e.g. happen if you try to connect to a non-root PulseAudio as a root user, over the native protocol. Don't do that.)
+Connection failure: Connection refused
+pa_context_connect() failed: Connection refused&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;On Alpine, &lt;code&gt;pipewire&lt;/code&gt;, &lt;code&gt;wireplumber&lt;/code&gt; and &lt;code&gt;pipewire-pulse&lt;/code&gt; were all running, and &lt;code&gt;&amp;#47;run&amp;#47;user&amp;#47;1000&lt;/code&gt; belonged to me. Inside archbox the same path belonged to uid 65534, &lt;code&gt;nobody&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Before I found the real cause I went through three guesses:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Guess&lt;/th&gt;
+&lt;th&gt;Why it was wrong&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;The box&amp;#8217;s UID mapping is broken&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;uid_map&lt;/code&gt; maps 1000 to 1000. The mapping is fine&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;The box is stale, restart it&lt;/td&gt;
+&lt;td&gt;I restarted archbox at 18:28. Nothing changed&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Route audio over TCP instead&lt;/td&gt;
+&lt;td&gt;It would have hidden the problem without explaining it. I didn&amp;#8217;t apply it&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The output that ruled out the first guess also pointed at the real problem:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;archbox&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; id
+uid=1000(fz1) gid=1000(fz1) groups=1000(fz1),65534(nobody)
+&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; cat /proc/self/uid_map
+         0          1       1000
+      1000          0          1
+      1001       1001      64536
+&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; ls -ldn /run/user/1000
+drwx------ 2 65534 65534 40 Dec 13 21:45 /run/user/1000&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;The second line of &lt;code&gt;uid_map&lt;/code&gt; passes my UID straight through. The directory is the odd one: empty (size 40, two links), and dated two days earlier.&lt;/p&gt;
+&lt;h2 id=&quot;0x04.-root-cause&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x04.&lt;/span&gt; ROOT CAUSE&lt;/h2&gt;
+&lt;p&gt;Next question: is this even the same directory? Compare inode numbers from both sides.&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; stat -c %i /run/user/1000
+1&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;archbox&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; stat -c %i /run/user/1000
+2234&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Inode 1 is the root of a filesystem. On Alpine, &lt;code&gt;&amp;#47;run&amp;#47;user&amp;#47;1000&lt;/code&gt; is a tmpfs mounted on top of a plain directory, and &lt;code&gt;findmnt&lt;/code&gt; confirmed it. Archbox sees inode 2234: the plain directory underneath the mount, owned by root. Host root isn&amp;#8217;t mapped inside a rootless container, so it shows up as 65534.&lt;/p&gt;
+&lt;p&gt;Why archbox sees the wrong layer:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;The first time rootless podman runs, it starts a pause process. That process holds the user and mount namespaces every container joins, and it stays alive until something kills it. Restarting a container doesn&amp;#8217;t touch it.&lt;/li&gt;
+&lt;li&gt;My pause process got its mount namespace before the tmpfs was mounted on &lt;code&gt;&amp;#47;run&amp;#47;user&amp;#47;1000&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;On a systemd distro, &lt;code&gt;&amp;#47;&lt;/code&gt; is a shared mount, so a new mount on the host also shows up in namespaces that already exist. Alpine runs OpenRC, mounts stay private, and the pause process kept its old view.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;code&gt;podman unshare&lt;/code&gt; runs a command inside that namespace, which makes it easy to check:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; podman unshare stat -c %i /run/user/1000
+2234&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Same 2234. The host sees the tmpfs, podman&amp;#8217;s namespace sees the empty directory under it.&lt;/p&gt;
+&lt;p&gt;My guess for why sound used to work: on earlier boots, podman first ran after the tmpfs was already in place.&lt;/p&gt;
+&lt;h2 id=&quot;0x05.-fix&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x05.&lt;/span&gt; FIX&lt;/h2&gt;
+&lt;pre&gt;&lt;code&gt;podman system migrate
+distrobox enter archbox
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;podman system migrate&lt;/code&gt; stops every running container and the pause process (&lt;a href=&quot;https://docs.podman.io/en/latest/markdown/podman-system-migrate.1.html&quot;&gt;man page&lt;/a&gt;). The next podman command builds a fresh namespace, and this one sees the tmpfs. &lt;code&gt;pactl info&lt;/code&gt; connected, and the sound came back.&lt;/p&gt;
+&lt;p&gt;Here is Metrolist, a free and open source YouTube Music client (&lt;a href=&quot;https://metrolist.cc&quot;&gt;metrolist.cc&lt;/a&gt;), running from archbox in my dwm session with sound:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-15-distrobox/metrolist.webp&quot; alt=&quot;Metrolist home screen running inside archbox on Alpine, with the dwm status bar on top showing the track that is playing&quot; width=&quot;1280&quot; height=&quot;720&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;The command exists for other jobs: applying changes to &lt;code&gt;&amp;#47;etc&amp;#47;subuid&lt;/code&gt;, or moving containers to a new OCI runtime. Resetting the namespace is a side effect, and the side effect was what I needed. It also stops every other box. My &lt;code&gt;webbox&lt;/code&gt; went down with archbox and I started it again.&lt;/p&gt;
+&lt;h3 id=&quot;update-2026-12-16-migrate-broke-podman&quot;&gt;UPDATE (2026-12-16): migrate broke podman&lt;/h3&gt;
+&lt;p&gt;A day later the sound was gone again, so I ran the same fix. This time podman itself fell over:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; podman system migrate
+stopped f26ae77c0fd6409cbf6d53a0db0e0d4092e68c825bccc209da3766d4b421854e
+WARN[0010] StopSignal SIGTERM failed to stop container webbox in 10 seconds, resorting to SIGKILL
+stopped df9d7ccbc7042348234d78d9de36cab01c5ece5e84816bf4663a8d2bdb9f4e5f
+&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; distrobox enter archbox
+ERRO[0000] running `/usr/bin/newuidmap 2555 0 1000 1 1 100000 65536 65537 100000 65536`: newuidmap: write to uid_map failed: Invalid argument
+Error: fatal error, invalid internal status, unable to create a new pause process: cannot set up namespace using &quot;/usr/bin/newuidmap&quot;: exit status 1. Try running &quot;/usr/bin/podman system migrate&quot; and if that doesn't work reboot to recover
+Create it now, out of image registry.fedoraproject.org/fedora-toolbox:latest? [Y/n]:&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Answer &lt;code&gt;n&lt;/code&gt; to that last question. Archbox still exists. Distrobox only asks because podman couldn&amp;#8217;t start, so it thinks the box is gone.&lt;/p&gt;
+&lt;p&gt;The &lt;code&gt;newuidmap&lt;/code&gt; arguments come in groups of three: container ID, host ID, count. The first group maps root in the box to my user (1000 to 1000, count 1). The other two both map to host IDs 100000 and up, 65536 of them each. Two ranges over the same host IDs is an overlap, and the kernel refuses it with &lt;code&gt;Invalid argument&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Podman builds those ranges from &lt;code&gt;&amp;#47;etc&amp;#47;subuid&lt;/code&gt; and &lt;code&gt;&amp;#47;etc&amp;#47;subgid&lt;/code&gt;, and each file should have one line for my user. Mine had two each:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; cat /etc/subuid /etc/subgid
+fz1:100000:65536
+fz1:100000:65536
+fz1:100000:65536
+fz1:100000:6553&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;The last line is also one digit short: &lt;code&gt;6553&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;My shell history showed who did it. Me:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; grep -n -E 'subuid|subgid|usermod' ~/.ash_history ~/.*_history 2&amp;gt;/dev/null
+/home/fz1/.ash_history:3028:echo &quot;$USER:100000:65536&quot; | doas tee -a /etc/subuid /etc/subgid
+&lt;span class=&quot;c&quot;&gt;# the rest of the matches are from this debugging session&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;&lt;code&gt;tee -a&lt;/code&gt; appends, so running a setup step like that on a system that already has the line gives you a second one. It stayed hidden because the old pause process had read the files before the extra lines landed. &lt;code&gt;podman system migrate&lt;/code&gt; killed that process, and the new one read the broken files.&lt;/p&gt;
+&lt;p&gt;The fix is one line per file, then migrate again:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;doas sh -c &amp;#39;echo fz1:100000:65536 &amp;#62; &amp;#47;etc&amp;#47;subuid; echo fz1:100000:65536 &amp;#62; &amp;#47;etc&amp;#47;subgid&amp;#39;
+grep -c . &amp;#47;etc&amp;#47;subuid &amp;#47;etc&amp;#47;subgid
+podman system migrate
+distrobox enter archbox
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The &lt;code&gt;grep -c&lt;/code&gt; should print 1 for each file. After that, archbox started and &lt;code&gt;pactl info&lt;/code&gt; connected again.&lt;/p&gt;
+&lt;h2 id=&quot;0x06.-will-it-come-back&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x06.&lt;/span&gt; WILL IT COME BACK&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Event&lt;/th&gt;
+&lt;th&gt;Run &lt;code&gt;podman system migrate&lt;/code&gt; again?&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;apk upgrade&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;No&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Hostname change&lt;/td&gt;
+&lt;td&gt;No. That only broke X11, already fixed&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Reboot&lt;/td&gt;
+&lt;td&gt;Only if podman runs before the tmpfs lands on &lt;code&gt;&amp;#47;run&amp;#47;user&amp;#47;1000&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Log out of every session and log back in&lt;/td&gt;
+&lt;td&gt;Probably yes, see below&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;migrate&lt;/code&gt; fails with &lt;code&gt;newuidmap ... Invalid argument&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Fix &lt;code&gt;&amp;#47;etc&amp;#47;subuid&lt;/code&gt; and &lt;code&gt;&amp;#47;etc&amp;#47;subgid&lt;/code&gt; first, then run it&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The second time, on the 16th, I didn&amp;#8217;t reboot. I only left dwm and my shell, and the sound died anyway.&lt;/p&gt;
+&lt;p&gt;elogind runs on this laptop. According to the &lt;code&gt;pam_elogind&lt;/code&gt; man page, it creates &lt;code&gt;&amp;#47;run&amp;#47;user&amp;#47;$UID&lt;/code&gt; (or mounts it as a fresh tmpfs) when a user logs in for the first time, and removes it when that user&amp;#8217;s last session ends. If that is what happens here, a full logout gives the host a new tmpfs while podman keeps its old view, and the box loses sound again. I haven&amp;#8217;t confirmed that elogind is the one mounting it, though. My &lt;code&gt;&amp;#47;etc&amp;#47;pam.d&lt;/code&gt; has no &lt;code&gt;pam_elogind&lt;/code&gt; line, so this is still a guess I need to test.&lt;/p&gt;
+&lt;p&gt;If you get &lt;code&gt;Permission denied&lt;/code&gt; on &lt;code&gt;&amp;#47;run&amp;#47;user&amp;#47;1000&lt;/code&gt; inside a distrobox, compare the inode of that path from the host and from the box before you change anything. That one check would have saved me most of the first evening.&lt;/p&gt;
+&lt;h2 id=&quot;0x07.-references&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x07.&lt;/span&gt; REFERENCES&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://docs.podman.io/en/latest/markdown/podman-system-migrate.1.html&quot;&gt;podman-system-migrate(1)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://manpages.debian.org/unstable/libpam-elogind/pam_elogind.8.en.html&quot;&gt;pam_elogind(8)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://metrolist.cc&quot;&gt;Metrolist&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
+<entry><title>My offline password manager setup: KeePassXC + KeePassDX</title><link href="https://faustzero.one/post/2026-12-15-keepassxc-offline-password-manager.html"/><id>https://faustzero.one/post/2026-12-15-keepassxc-offline-password-manager.html</id><updated>2026-12-15T00:00:00Z</updated><category term="Security"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: 2026-12-15
+Tags: #Security
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;h2 id=&quot;0x01.-one-file&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x01.&lt;/span&gt; ONE FILE&lt;/h2&gt;
+&lt;p&gt;All my passwords live in one encrypted &lt;code&gt;.kdbx&lt;/code&gt; file. On my laptop (Alpine Linux, ThinkPad X13) I open it with KeePassXC. On my Android phone I open the same file with KeePassDX.&lt;/p&gt;
+&lt;p&gt;No account to create, no vault sitting on someone else&amp;#8217;s server, no subscription. $0.&lt;/p&gt;
+&lt;h2 id=&quot;0x02.-why-local&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x02.&lt;/span&gt; WHY LOCAL&lt;/h2&gt;
+&lt;p&gt;In February 2026, researchers from ETH Zurich tested cloud password managers under one assumption: the server is already controlled by an attacker. They found 12 attack scenarios in Bitwarden, 7 in LastPass and 6 in Dashlane (&lt;a href=&quot;https://www.paubox.com/blog/vulnerabilities-found-in-major-password-managers-expose-user-vaults&quot;&gt;source&lt;/a&gt;).&lt;/p&gt;
+&lt;p&gt;A local file removes that whole class of attack. There is no server to take over.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;th&gt;Google PM&lt;/th&gt;
+&lt;th&gt;Bitwarden&lt;/th&gt;
+&lt;th&gt;KeePassXC&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Server&lt;/td&gt;
+&lt;td&gt;Google&amp;#8217;s&lt;/td&gt;
+&lt;td&gt;Bitwarden&amp;#8217;s&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;none&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Account&lt;/td&gt;
+&lt;td&gt;Google account&lt;/td&gt;
+&lt;td&gt;required&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;not needed&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Open source&lt;/td&gt;
+&lt;td&gt;no&lt;/td&gt;
+&lt;td&gt;yes&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;yes&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Price&lt;/td&gt;
+&lt;td&gt;$0&lt;/td&gt;
+&lt;td&gt;free, paid Premium&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;$0&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Format&lt;/td&gt;
+&lt;td&gt;CSV export&lt;/td&gt;
+&lt;td&gt;CSV &amp;#47; JSON export&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;KDBX, open format&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Bitwarden is still a good choice if you need to share a vault with family or a team. For one person, a file is enough.&lt;/p&gt;
+&lt;h2 id=&quot;0x03.-install&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x03.&lt;/span&gt; INSTALL&lt;/h2&gt;
+&lt;pre&gt;&lt;code&gt;doas apk add keepassxc                    # Alpine
+sudo apt install keepassxc                # Debian &amp;#47; Ubuntu
+sudo pacman -S keepassxc                  # Arch
+winget install KeePassXCTeam.KeePassXC    # Windows
+brew install --cask keepassxc             # macOS
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;On Android: KeePassDX from F-Droid or the Play Store. My install is KeePassXC 2.8.0, about 9 MB.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-15-keepassxc/term.webp&quot; alt=&quot;Terminal on Alpine: keepassxc --version shows KeePassXC 2.8.0, apk info shows 9032 KiB installed&quot; width=&quot;903&quot; height=&quot;309&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;h2 id=&quot;0x04.-my-setup&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x04.&lt;/span&gt; MY SETUP&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;code&gt;Database → New Database&lt;/code&gt;. Save it in a folder that is easy to back up.&lt;/li&gt;
+&lt;li&gt;Keep the defaults: KDBX 4, AES-256, Argon2d. Mine runs 128 MiB of memory, 4 threads, and the 1-second benchmark. Unlocking takes me about a second, and every guess costs an attacker about that much too.&lt;/li&gt;
+&lt;li&gt;Master password: a passphrase of 5+ random words.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-15-keepassxc/enc.webp&quot; alt=&quot;KeePassXC encryption settings: KDBX 4, AES 256-bit, Argon2d, 17 transform rounds, 128 MiB memory, 4 threads&quot; width=&quot;1035&quot; height=&quot;510&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-15-keepassxc/cred.webp&quot; alt=&quot;KeePassXC database credentials: password set, no key file, no challenge-response&quot; width=&quot;875&quot; height=&quot;368&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;Coming from Chrome or Bitwarden? Export a CSV, then &lt;code&gt;Database → Import&lt;/code&gt;. Delete the CSV afterwards.&lt;/p&gt;
+&lt;p&gt;To be honest about the gap: I&amp;#8217;m still on a master password only. A key file or a YubiKey is my next upgrade.&lt;/p&gt;
+&lt;h2 id=&quot;0x05.-sync-optional&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x05.&lt;/span&gt; SYNC (OPTIONAL)&lt;/h2&gt;
+&lt;p&gt;Laptop only? Skip this part.&lt;/p&gt;
+&lt;p&gt;I copy the &lt;code&gt;.kdbx&lt;/code&gt; file to my phone by hand and open it in KeePassDX with the same master password. The rule that keeps it sane: edit on one device only. The phone is for reading and autofill.&lt;/p&gt;
+&lt;p&gt;If you edit on both by accident, use &lt;code&gt;Database → Merge from Database&lt;/code&gt; instead of overwriting the file. Want it automatic: Syncthing over LAN, or the Remote Sync feature that is new in KeePassXC 2.8.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-15-keepassxc/phone.webp&quot; alt=&quot;KeePassDX on Android showing the vault groups, entry list cropped out&quot; width=&quot;540&quot; height=&quot;708&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333;width:min(100%,300px)&quot;&gt;&lt;/p&gt;
+&lt;h2 id=&quot;0x06.-opsec&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x06.&lt;/span&gt; OPSEC&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Forget the master password and the vault is gone for good. No server means no reset button.&lt;/li&gt;
+&lt;li&gt;Back up the &lt;code&gt;.kdbx&lt;/code&gt; file to two different places. The contents stay encrypted.&lt;/li&gt;
+&lt;li&gt;Turn on auto-lock: &lt;code&gt;Settings → Security&lt;/code&gt;, lock databases after inactivity.&lt;/li&gt;
+&lt;li&gt;Don&amp;#8217;t screenshot your entries. KeePassDX blocks screenshots unless Screenshot mode is on.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;0x07.-more-than-passwords&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x07.&lt;/span&gt; MORE THAN PASSWORDS&lt;/h2&gt;
+&lt;p&gt;Built in, no premium tier: TOTP codes inside entries, browser autofill through KeePassXC-Browser, passkeys, an SSH agent (plus key generation since 2.8), and Secret Service to replace gnome-keyring.&lt;/p&gt;
+&lt;p&gt;One caveat on TOTP: keeping 2FA codes in the same file as the passwords is convenient, but if the vault leaks, both go with it. For your most critical accounts, keep 2FA somewhere else.&lt;/p&gt;
+&lt;p&gt;Download: &lt;a href=&quot;https://keepassxc.org/download&quot;&gt;keepassxc.org&lt;/a&gt;. Android: &lt;a href=&quot;https://www.keepassdx.com&quot;&gt;keepassdx.com&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
+<entry><title>How I connected my Bluetooth earbuds on Alpine Linux + dwm with bluetuith</title><link href="https://faustzero.one/post/2026-10-30-bluetooth-earbuds-alpine-linux-bluetuith.html"/><id>https://faustzero.one/post/2026-10-30-bluetooth-earbuds-alpine-linux-bluetuith.html</id><updated>2026-10-30T00:00:00Z</updated><category term="Linux"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: 2026-10-30
+Tags: #Linux
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; My new earbuds paired with my Alpine laptop, but every connect failed with &lt;code&gt;br-connection-unknown&lt;/code&gt;. The bluetoothd log said &lt;code&gt;a2dp-sink profile connect failed: Protocol not available&lt;/code&gt;, which means BlueZ had no audio endpoint to hand the earbuds to. A reboot fixed it. I also swapped &lt;code&gt;bluetoothctl&lt;/code&gt; for &lt;code&gt;bluetuith&lt;/code&gt;, a keyboard TUI that doesn&amp;#8217;t flood the terminal.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;0x01.-new-earbuds&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x01.&lt;/span&gt; NEW EARBUDS&lt;/h2&gt;
+&lt;p&gt;I lost the earbuds that came bundled with my phone, an iQOO Buds 1i. My IEM couldn&amp;#8217;t stand in for them: the left driver plays quieter than the right, and the cable has no mic.&lt;/p&gt;
+&lt;p&gt;So I bought a SoundPEATS Q3 Pro for around Rp180k on Shopee.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Spec&lt;/th&gt;
+&lt;th&gt;SoundPEATS Q3 Pro&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Bluetooth&lt;/td&gt;
+&lt;td&gt;6.0, multipoint (two devices at once)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ANC&lt;/td&gt;
+&lt;td&gt;38 dB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Water resistance&lt;/td&gt;
+&lt;td&gt;IP55&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Battery&lt;/td&gt;
+&lt;td&gt;Up to 42 h with the case&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The first problem showed up before Linux was involved. The case LED was green, but my phone couldn&amp;#8217;t find the earbuds:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-10-30-bluetooth/case-closed.webp&quot; alt=&quot;SoundPEATS Q3 Pro charging case, closed, with its green LED on&quot; width=&quot;600&quot; height=&quot;800&quot; loading=&quot;lazy&quot; style=&quot;height:auto;max-width:min(100%,420px);border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;I opened the case to check:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-10-30-bluetooth/case-open.webp&quot; alt=&quot;SoundPEATS Q3 Pro case open with both earbuds seated and the green LED on&quot; width=&quot;600&quot; height=&quot;800&quot; loading=&quot;lazy&quot; style=&quot;height:auto;max-width:min(100%,420px);border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;Each earbud still had a clear film wrapped around it, printed &amp;#8220;Remove me&amp;#8221;. With the film on, the earbuds get no power from the case.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-10-30-bluetooth/film.webp&quot; alt=&quot;One earbud lifted out of the case, still wrapped in a clear film printed Remove me&quot; width=&quot;600&quot; height=&quot;800&quot; loading=&quot;lazy&quot; style=&quot;height:auto;max-width:min(100%,420px);border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;Once I peeled both films off, they showed up. The phone was the easy part.&lt;/p&gt;
+&lt;h2 id=&quot;0x02.-symptom&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x02.&lt;/span&gt; SYMPTOM&lt;/h2&gt;
+&lt;p&gt;My laptop is a ThinkPad X13 running Alpine Linux with OpenRC, PipeWire, WirePlumber and dwm. There&amp;#8217;s no desktop environment, so nothing sets up Bluetooth for me.&lt;/p&gt;
+&lt;p&gt;Pairing worked. Connecting didn&amp;#8217;t:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;error: cannot connect to device: br-connection-unknown&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;I started with &lt;code&gt;bluetoothctl&lt;/code&gt;. While &lt;code&gt;scan on&lt;/code&gt; runs, it prints every device update into the terminal, and the earbuds got lost in the noise. They showed up in one scan, then disappeared after &lt;code&gt;scan off&lt;/code&gt; and &lt;code&gt;scan on&lt;/code&gt; again.&lt;/p&gt;
+&lt;h2 id=&quot;0x03.-the-log&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x03.&lt;/span&gt; THE LOG&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;br-connection-unknown&lt;/code&gt; doesn&amp;#8217;t tell you much, so I read the bluetoothd log:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; doas tail -n 30 /var/log/messages | grep -i blue
+&lt;span class=&quot;c&quot;&gt;(trimmed to time and message, device address redacted)&lt;/span&gt;
+01:20:51 bluetoothd[14402]: src/service.c:btd_service_connect() a2dp-sink profile connect failed for [redacted]: Protocol not available
+01:20:56 bluetoothd[14402]: src/service.c:btd_service_connect() a2dp-sink profile connect failed for [redacted]: Protocol not available
+01:21:00 bluetoothd[14402]: src/service.c:btd_service_connect() a2dp-sink profile connect failed for [redacted]: Protocol not available
+01:21:00 bluetoothd[14402]: src/service.c:btd_service_connect() a2dp-sink profile connect failed for [redacted]: Protocol not available&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;A2DP is the Bluetooth profile for stereo audio. For BlueZ to use it, a program on the audio side has to register as the endpoint. On my setup that&amp;#8217;s WirePlumber, through PipeWire&amp;#8217;s Bluetooth plugin, which Alpine ships as &lt;code&gt;pipewire-spa-bluez&lt;/code&gt;. &lt;code&gt;Protocol not available&lt;/code&gt; means nothing had registered.&lt;/p&gt;
+&lt;p&gt;Both pieces were there, though. I had installed the plugin before that night, and WirePlumber was running:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; apk info -e pipewire-spa-bluez wireplumber
+pipewire-spa-bluez
+wireplumber
+&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; pgrep -a wireplumber
+3388 /usr/bin/wireplumber&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&quot;0x04.-wrong-turn-controllermode-bredr&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x04.&lt;/span&gt; WRONG TURN: ControllerMode = bredr&lt;/h2&gt;
+&lt;p&gt;Earbuds like these speak both Bluetooth LE and Classic (BR&amp;#47;EDR), and stereo audio runs over Classic. I guessed BlueZ was trying LE, so I added this to &lt;code&gt;&amp;#47;etc&amp;#47;bluetooth&amp;#47;main.conf&lt;/code&gt; and restarted the service:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;[General]
+ControllerMode = bredr
+JustWorksRepairing = always
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The log disagreed:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Time&lt;/th&gt;
+&lt;th&gt;Event&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;01:20:51 to 01:21:00&lt;/td&gt;
+&lt;td&gt;Connect fails four times, &lt;code&gt;Protocol not available&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;01:22:19&lt;/td&gt;
+&lt;td&gt;Edit &lt;code&gt;&amp;#47;etc&amp;#47;bluetooth&amp;#47;main.conf&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;01:23:26&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;doas rc-service bluetooth restart&lt;/code&gt;, a new bluetoothd starts&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;01:24:05 to 01:26:39&lt;/td&gt;
+&lt;td&gt;Connect fails again, same error&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The new config was active and nothing changed. The log had already said the problem was on the audio side, and &lt;code&gt;ControllerMode&lt;/code&gt; only controls the radio side.&lt;/p&gt;
+&lt;h2 id=&quot;0x05.-fix-reboot&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x05.&lt;/span&gt; FIX: REBOOT&lt;/h2&gt;
+&lt;pre&gt;&lt;code&gt;doas reboot
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;After the reboot I connected with bluetuith, and it worked. Multipoint works too: the earbuds stay connected to my laptop and my phone at the same time.&lt;/p&gt;
+&lt;p&gt;I haven&amp;#8217;t pinned everything down yet:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Question&lt;/th&gt;
+&lt;th&gt;Status&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Why no A2DP endpoint was registered while the plugin was installed and WirePlumber was running&lt;/td&gt;
+&lt;td&gt;Not tracked down&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Whether &lt;code&gt;ControllerMode = bredr&lt;/code&gt; is needed at all&lt;/td&gt;
+&lt;td&gt;Still in my config, not tested without it&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;One lead, from the process IDs that night:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Process&lt;/th&gt;
+&lt;th&gt;PID&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;wireplumber&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;3388&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;bluetoothd&lt;/code&gt;, before the restart&lt;/td&gt;
+&lt;td&gt;14402&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;bluetoothd&lt;/code&gt;, after the restart&lt;/td&gt;
+&lt;td&gt;17160&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;PIDs count up, so WirePlumber was already running before either bluetoothd started, and neither bluetoothd got an endpoint from it. The reboot started everything fresh. My guess is that the running WirePlumber never registered with a bluetoothd that came up after it. I haven&amp;#8217;t tested that. Next time, I&amp;#8217;ll restart only PipeWire and WirePlumber and see whether connect works without a full reboot.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;bredr&lt;/code&gt; turns Bluetooth LE off on the controller. If I ever pair an LE-only device, that line is the first thing I&amp;#8217;ll remove.&lt;/p&gt;
+&lt;h2 id=&quot;0x06.-bluetuith-over-bluetoothctl&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x06.&lt;/span&gt; BLUETUITH OVER BLUETOOTHCTL&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/darkhz/bluetuith&quot;&gt;bluetuith&lt;/a&gt; is a TUI Bluetooth manager written in Go, and it&amp;#8217;s in Alpine&amp;#8217;s community repo:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;doas apk add bluetuith
+&lt;/code&gt;&lt;/pre&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;th&gt;bluetoothctl&lt;/th&gt;
+&lt;th&gt;bluetuith&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Scan&lt;/td&gt;
+&lt;td&gt;Every update prints into the terminal&lt;/td&gt;
+&lt;td&gt;No scan spam on the screen&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Connect&lt;/td&gt;
+&lt;td&gt;Type commands with the MAC address&lt;/td&gt;
+&lt;td&gt;Pick the device from a list with the keyboard&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&quot;0x07.-note-to-self&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x07.&lt;/span&gt; NOTE TO SELF&lt;/h2&gt;
+&lt;p&gt;The log named the broken side in one line, and I went and edited the BlueZ config anyway. Next time Bluetooth audio fails, read the bluetoothd log first, and check the audio side (PipeWire and WirePlumber) before touching &lt;code&gt;main.conf&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
+<entry><title>I decide to buy my personal domain (fz1.space)</title><link href="https://faustzero.one/post/FZ1-20221002-01x0.html"/><id>https://faustzero.one/post/FZ1-20221002-01x0.html</id><updated>2022-10-02T00:00:00Z</updated><category term="Info"/><content type="html">&lt;p class=&quot;archived&quot;&gt;// archived from fz1.space, written 2022-10-02. kept as-is.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;Date-published: 2022-10-02-01x0
+Tags: #Info #Domain #Website #SelfDevelopment
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;h2 id=&quot;why&quot;&gt;Why&lt;/h2&gt;
+&lt;p&gt;As I say before, I don&amp;#8217;t have plan to buy domain.&lt;br/&gt;
+Then I change #SelfDevelopment&lt;br/&gt;
+Getting a personal domain will gain your more Authority and also SEO of your website.&lt;br/&gt;
+And I need that, however the hosting are still on codeberg and I always give the Credit for that (Hosted on Codeberg).  &lt;/p&gt;
+&lt;h2 id=&quot;fz1.space&quot;&gt;fz1.space&lt;/h2&gt;
+&lt;p&gt;Alhamdullilah I get this domain pretty cheap.&lt;br/&gt;
+It&amp;#8217;s the cheapest but also the most the most appealing I get from niagahoster &amp;#47; namecheap.  &lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;15ribu udah dapet domain murmer + URL pendek njir.
+--------------------------------------------------
+
+*Filthy Acts at a Reasonable Price
+~Funny Valentine
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;p&gt;Reference:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://landchad.net/basic/domain/&quot;&gt;https:&amp;#47;&amp;#47;landchad.net&amp;#47;basic&amp;#47;domain&amp;#47;&lt;/a&gt; - Get a Domain Name - landchad.net article &lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://lifehacker.com/why-its-worth-it-to-purchase-your-own-domain-name-5958893&quot;&gt;https:&amp;#47;&amp;#47;lifehacker.com&amp;#47;why-its-worth-it-to-purchase-your-own-domain-name-5958893&lt;/a&gt; - Why it&amp;#8217;s Worth it to Purchase Your Own Domain Name
+ByHarry Guinness - lifehacker article&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://www.namecheap.com/domains/registration/gtld/space/&quot;&gt;https:&amp;#47;&amp;#47;www.namecheap.com&amp;#47;domains&amp;#47;registration&amp;#47;gtld&amp;#47;space&amp;#47;&lt;/a&gt; - Why choose a .SPACE domain? - namecheap article&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://www.namecheap.com/blog/https-secure-your-site-and-boost-your-seo/&quot;&gt;https:&amp;#47;&amp;#47;www.namecheap.com&amp;#47;blog&amp;#47;https-secure-your-site-and-boost-your-seo&amp;#47;&lt;/a&gt; - HTTPS: Secure Your Site and Boost Your SEO - namecheap article by Jackie Dana&lt;/li&gt;
+&lt;/ul&gt;
+</content></entry>
+<entry><title>Touch typing - Learn to type Quickly and Efficiently with TypingClub</title><link href="https://faustzero.one/post/FZ1-20220925-02x0.html"/><id>https://faustzero.one/post/FZ1-20220925-02x0.html</id><updated>2022-09-25T00:00:00Z</updated><category term="Resource"/><content type="html">&lt;p class=&quot;archived&quot;&gt;// archived from fz1.space, written 2022-09-25. kept as-is.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;Date: 2022-09-25-02x0
+Tags: #Resource #Typing #Keyboard
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;h2 id=&quot;typingclub&quot;&gt;TypingClub&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.typingclub.com/&quot;&gt;https:&amp;#47;&amp;#47;www.typingclub.com&amp;#47;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;A Webapps Website to learn &lt;strong&gt;Touch typing&lt;/strong&gt; for &lt;em&gt;free&lt;/em&gt; (as in Gratis).
+Features:  &lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Interactive UX Gamification
+Play&lt;/li&gt;
+&lt;li&gt;Free (as in Gratis)
+Be aware this site run non-free JavaScript (That is might be include Tracker, malicious CDN). 
+use &lt;a href=&quot;https://ublockorigin.com/&quot;&gt;uBlock Origin&lt;/a&gt; to block that malicious content.&lt;br/&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Anyway, I think we should make this kind of program (that is interactive and useful) but with 100% Free Software + Run Offline + small codebase but usable&lt;/p&gt;
+</content></entry>
+<entry><title>ThinkPad Buyer Guide</title><link href="https://faustzero.one/post/FZ1-20220915-01x0.html"/><id>https://faustzero.one/post/FZ1-20220915-01x0.html</id><updated>2022-09-15T00:00:00Z</updated><category term="Resource"/><content type="html">&lt;p class=&quot;archived&quot;&gt;// archived from fz1.space, written 2022-09-15. kept as-is.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;Date-published: 2022-09-15-01x0
+Tags: #Resource #ThinkPad
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;h2 id=&quot;protips&quot;&gt;ProTips:&lt;/h2&gt;
+&lt;p&gt;Don&amp;#8217;t buy anything OTHER THAN IBM&amp;#47;LENOVO ThinkPad T, X, and W&amp;#47;P Series if you want the Real Business Experience™.&lt;br/&gt;
+Some notes:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;ThinkPad originally was from IBM but bought by Lenovo&lt;/li&gt;
+&lt;li&gt;Earlier Lenovo ThinkPad Gen still use the IBM style design, but after XX30 series they are not use it anymore (which received some flaw especially for those who know Old ThinkPad are always better in Build Quality)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;why-thinkpad&quot;&gt;Why ThinkPad?&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Used machines are plentiful and cheap&lt;/li&gt;
+&lt;li&gt;Excellent keyboards, tactile feel and quiet&lt;/li&gt;
+&lt;li&gt;Great durability: magnesium roll cage for structural integrity, with high quality plastic body panels&lt;/li&gt;
+&lt;li&gt;Utilitarian design: e.g. indicator LEDs, 7 row keyboard layout on older models&lt;/li&gt;
+&lt;li&gt;Docking stations that easily turns your laptop into a desktop&lt;/li&gt;
+&lt;li&gt;Easy to repair (most models), upgrade &amp;#38; maintain thanks to readily available service manuals for every model, spare parts easy &amp;#38; cheap to obtain&lt;/li&gt;
+&lt;li&gt;Excellent Linux &amp;#38; *BSD support&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;general-recommendation&quot;&gt;General recommendation:&lt;/h2&gt;
+&lt;h3 id=&quot;xx00-series-x200-t400-&quot;&gt;XX00 Series (X200 &amp;#47; T400 )&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Libreboot Support.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;7 Row Classic Keyboard.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;16:10 Aspect Ratio.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;SATA 2 Speed.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;64Bit 2 Core 2 Thread Intel Core 2 Duo CPU.&lt;br/&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;xx20-series-x220-t420-t520-w520&quot;&gt;XX20 Series (X220 &amp;#47;T420 &amp;#47; T520 &amp;#47;  W520)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Coreboot Support.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;7 Row Classic Keyboard (bigger Escape and Delete key).&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;16:9 Screen Aspect Ratio.&lt;/li&gt;
+&lt;li&gt;SATA 3 Speed.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;64Bit 2 Core 4 Thread Intel Core I Gen 2 CPU.&lt;br/&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;xx30-series-x230-t430-t530-w530-my-personal-recommendation&quot;&gt;XX30 Series (X230 &amp;#47; T430 &amp;#47; T530 &amp;#47; W530) [My Personal Recommendation]&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Coreboot Support (can be flashed without external hardware aka software based, see &lt;a href=&quot;https://1vyra.in/&quot;&gt;1vyrain&lt;/a&gt;.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;Modern ThinkPad Keyboard (can be swapped with XX20 series 7 Row Classic Keyboard).&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;16:9 Screen Aspect Ratio.&lt;/li&gt;
+&lt;li&gt;SATA 3 Speed.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;64Bit 2 Core 4 Thread Intel Core I Gen 3 CPU.&lt;br/&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;honorable-mention&quot;&gt;Honorable mention:&lt;/h2&gt;
+&lt;h3 id=&quot;x60-t60-t500&quot;&gt;X60 &amp;#47; T60 &amp;#47; T500&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Libreboot support (cam be flashed without using external hardware).&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;7 Row Classic Keyboard (little bit more compact than X200).&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;4:3 Aspect Ratio (on T60 there is 2 Option aspect ratio).&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;SATA 1 Speed.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;32Bit 2 Core 2 Thread Intel Core Duo CPU (not Core 2 Duo).&lt;br/&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;x61-t61&quot;&gt;X61 &amp;#47; T61&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;X61 is similar as X60, but now with 64Bit CPU.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;unlike T60, T61 only has 16:10 Screen. &lt;/li&gt;
+&lt;li&gt;SATA 1 Speed (but can be patch it to unlock SATA 2 Speed).&lt;br/&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;w700&quot;&gt;W700&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&amp;#8220;THE &lt;strong&gt;CHAD&lt;/strong&gt; Laptop&amp;#8221;.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;Same generation as XX00 Series.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;17&amp;#8221; 16:10 Screen.&lt;br/&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;w700ds&quot;&gt;W700DS&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&amp;#8220;THE &lt;strong&gt;MEGACHAD&lt;/strong&gt; Laptop&amp;#8221;.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;Same as W700 but has W701DS feature that is:&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;Has Integrated Extended Screen.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;Has Integrated Pen Tablet.&lt;br/&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;w701ds&quot;&gt;W701DS&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&amp;#8220;THE &lt;strong&gt;GIGACHAD&lt;/strong&gt; Laptop&amp;#8221;.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;W701DS is same generation as XX10 Series.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;4 Core 8 Thread CPU.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;17&amp;#8221; 16:10 Screen.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;Has integrated extended screen.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;Has integrated pen tablet.&lt;br/&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;t440p-w540&quot;&gt;T440P &amp;#47; W540&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;No dedicated touchpad button (can be swap mod to use T450 touchpad).&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;64Bit 2 Core 4 Thread Intel I series Gen 4 CPU.&lt;br/&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;w540&quot;&gt;W540&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Same like T440P but has bigger size and more power.&lt;br/&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;w541&quot;&gt;W541&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Similar like W540 but has dedicated button touchpad.&lt;br/&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;t480&quot;&gt;T480&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&amp;#8220;The Last Great Modern ThinkPad&amp;#8221;.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;64Bit 4Core 8Thread Intel I series Gen 8 CPU.&lt;br/&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;p50&quot;&gt;P50&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&amp;#8220;THE &lt;strong&gt;MODERN CHAD&lt;/strong&gt; Laptop&amp;#8221;.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;64Bit 4Core 8Thread Intel I series Gen 6.&lt;br/&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;yoga-370&quot;&gt;Yoga 370&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Cheap Modern Touch screen ThinkPad.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;Has a stylus pen.&lt;br/&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr/&gt;
+&lt;h2 id=&quot;reference&quot;&gt;Reference:&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://www.thinkwiki.org/wiki/ThinkWiki&quot;&gt;https:&amp;#47;&amp;#47;www.thinkwiki.org&amp;#47;wiki&amp;#47;ThinkWiki&lt;/a&gt;&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://www.bobble.tech/free-stuff/used-thinkpad-buyers-guide&quot;&gt;https:&amp;#47;&amp;#47;www.bobble.tech&amp;#47;free-stuff&amp;#47;used-thinkpad-buyers-guide&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://boards.4channel.org/g/thread/88542426/tpg-thinkpad-general&quot;&gt;https:&amp;#47;&amp;#47;boards.4channel.org&amp;#47;g&amp;#47;thread&amp;#47;88542426&amp;#47;tpg-thinkpad-general&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://web.archive.org/web/20191208203404/https://contemporary-dad.com/the-best-laptop-for-your-family/&quot;&gt;https:&amp;#47;&amp;#47;web.archive.org&amp;#47;web&amp;#47;20191208203404&amp;#47;https:&amp;#47;&amp;#47;contemporary-dad.com&amp;#47;the-best-laptop-for-your-family&amp;#47;&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://solar.lowtechmagazine.com/2020/12/how-and-why-i-stopped-buying-new-laptops.html&quot;&gt;https:&amp;#47;&amp;#47;solar.lowtechmagazine.com&amp;#47;2020&amp;#47;12&amp;#47;how-and-why-i-stopped-buying-new-laptops.html&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://telegra.ph/Panduan-Singkat-Membeli-ThinkPad-Bekas-12-16&quot;&gt;https:&amp;#47;&amp;#47;telegra.ph&amp;#47;Panduan-Singkat-Membeli-ThinkPad-Bekas-12-16&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://m.kaskus.co.id/thread/58bfc3dbde2cf23c7e8b4570/ltltlt-ibm-lenovo-thinkpad-community-gtgtgt---part-3/&quot;&gt;https:&amp;#47;&amp;#47;m.kaskus.co.id&amp;#47;thread&amp;#47;58bfc3dbde2cf23c7e8b4570&amp;#47;ltltlt-ibm-lenovo-thinkpad-community-gtgtgt---part-3&amp;#47;&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://teddit.net/r/thinkpad&quot;&gt;https:&amp;#47;&amp;#47;teddit.net&amp;#47;r&amp;#47;thinkpad&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://medium.com/@n4ru/the-definitive-t430-modding-guide-3dff3f6a8e2e&quot;&gt;https:&amp;#47;&amp;#47;medium.com&amp;#47;@n4ru&amp;#47;the-definitive-t430-modding-guide-3dff3f6a8e2e&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content></entry>
+<entry><title>Why this website is White and Black and Very Dark Grey</title><link href="https://faustzero.one/post/FZ1-20220914-03x0.html"/><id>https://faustzero.one/post/FZ1-20220914-03x0.html</id><updated>2022-09-14T00:00:00Z</updated><category term="Info"/><content type="html">&lt;p class=&quot;archived&quot;&gt;// archived from fz1.space, written 2022-09-14. kept as-is.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;Date-published: 2022-09-14-03x0
+Tags: #Info
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;h2 id=&quot;the-only-color-use-on-this-website&quot;&gt;The only color use on this website&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;#FFF - aka White&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;#000 - aka Black&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;#111 - aka Very Dark Grey&lt;br/&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;why&quot;&gt;Why&lt;/h2&gt;
+&lt;h3 id=&quot;ux-purpose&quot;&gt;UX purpose&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Black and White are contrast, the color that just work.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;Easy to use, just flip the color to make it contrast.&lt;br/&gt;&lt;/li&gt;
+&lt;li&gt;Accessibility, I know there&amp;#8217;s so many people out there who use display monitor that doesn&amp;#8217;t have (near) perfect color accuracy, however black and white contrast can still just work on those.&lt;br/&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;my-personal-color-livery&quot;&gt;My personal color livery&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;F - Faust&lt;/li&gt;
+&lt;li&gt;0 - Zero&lt;/li&gt;
+&lt;li&gt;1 - One&lt;/li&gt;
+&lt;/ul&gt;
+</content></entry>
 </feed>

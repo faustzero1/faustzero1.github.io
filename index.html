@@ -20,18 +20,15 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preload" href="fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="fz">
 <div class="fz-page">
-<header class="fz-sys"><h1><a href="index.html" style="border:0;background:none;color:inherit">FAUSTZERO.ONE</a></h1>[ <span class="fz-st">v2026.10</span> ]
-&gt; Cloud / DevOps Engineer in training.
-&gt; Iron Lifter.
-&gt; Alpine Linux Operator | INTJ-T
-<span class="fz-cm">// Keep Moving Forward.</span></header>
-<hr class="fz-rule">
-<nav class="fz-nav" aria-label="Site"><a href="index.html" aria-current="page">./index</a> <a href="POST.html">./POST</a> <a href="PROJECT.html">./PROJECT</a> <a href="ABOUT.html">./ABOUT</a> <a href="CONTACT.html">./CONTACT</a></nav>
-<hr class="fz-rule">
+<header class="top"><a class="brand" href="index.html"><img src="img/wordmark-dark.svg" alt="" width="84" height="28">FAUSTZERO.ONE</a>
+<nav class="fz-nav" aria-label="Site"><a href="index.html" aria-current="page">./index</a> <a href="POST.html">./POST</a> <a href="PROJECT.html">./PROJECT</a> <a href="ABOUT.html">./ABOUT</a> <a href="CONTACT.html">./CONTACT</a></nav></header>
 <main>
 <script type="application/ld+json">
 {
@@ -50,26 +47,48 @@
   ]
 }
 </script>
-<div class="home-main">
-<p>Current directory listing...</p>
-<ul class="logs">
-<li><time datetime="2026-12-23">2026-12-23</time><a href="post/2026-12-23-workout-log.html">Workout Log: Tuesday, 2026-12-23</a><span class="cat">WorkoutLogs</span></li>
-<li><time datetime="2026-12-23">2026-12-23</time><a href="post/2026-12-23-minecraft-bedrock-alpine-linux-flatpak.html">How to Install Minecraft Bedrock on Alpine Linux (Flatpak)</a><span class="cat">Linux</span></li>
-<li><time datetime="2026-12-22">2026-12-22</time><a href="post/2026-12-22-workout-log.html">Workout Log: Tuesday, 2026-12-22</a><span class="cat">WorkoutLogs</span></li>
-</ul>
+<div class="hero">
+<div class="fz-sys"><h1>Fauzi Ramadaniza</h1>
+<p>&gt; Junior Cloud / DevOps Engineer.<br>&gt; <a href="https://www.credly.com/badges/46b3914d-924e-444e-988e-1eb0a0b77ce3/">AWS Certified Cloud Practitioner</a>.<br>&gt; Alpine Linux Operator.<br>&gt; Iron Lifter.<br>&gt; Lampung, Indonesia. Open to remote and relocation.</p>
+<p class="fz-cm">// Keep Moving Forward.</p></div>
+<p class="reach"><a href="RESUME.html">Resume</a> <a rel="me" href="https://github.com/faustzero1">GitHub</a> <a rel="me" href="https://www.linkedin.com/in/faustzero1/">LinkedIn</a> <a href="mailto:fauzi@faustzero.one">fauzi@faustzero.one</a></p>
+<pre class="ridge" role="img" aria-label="ASCII mountain ridge with one red slope">         /\
+        /  \
+<b>   /</b>\  /    \
+<b>  /</b>  \/      \
+<b> /</b>    \       \
+<b>/</b>      \       \</pre>
 </div>
+<section class="sec quest"><h2 class="fz-hex"><b>0x01.</b> MAIN QUEST<br><small>what I am building now</small></h2>
+<p class="lead"><a href="PROJECT.html#crc">Cloud Resume Challenge</a> <mark>building</mark></p>
+<p>A resume site on AWS, provisioned with Terraform and shipped through GitHub Actions. Every piece is code I can explain in an interview.</p>
+<p class="stack">AWS | Terraform | GitHub Actions</p></section>
+<section class="sec"><h2 class="fz-hex"><b>0x02.</b> LATEST POSTS<br><small>Linux, cloud and security</small></h2>
+<ul class="logs">
+<li><a href="post/2026-12-23-minecraft-bedrock-alpine-linux-flatpak.html">How to Install Minecraft Bedrock on Alpine Linux (Flatpak)</a> <span class="when"><time datetime="2026-12-23">2026-12-23</time> <span class="cat">Linux</span></span></li>
+<li><a href="post/2026-12-22-busybox-alpine-linux.html">BusyBox on Alpine Linux: One Binary, Many Commands</a> <span class="when"><time datetime="2026-12-22">2026-12-22</time> <span class="cat">Linux</span></span></li>
+<li><a href="post/2026-12-19-empty-root-password-linux-hardening.html">Linux Hardening: Find and Fix an Empty Root Password</a> <span class="when"><time datetime="2026-12-19">2026-12-19</time> <span class="cat">OPSEC</span></span></li>
+<li><a href="post/2026-12-19-metrolist-crackling-pipewire-xruns-linux.html">Fix Metrolist Crackling on Linux: Find PipeWire Xruns With pw-top</a> <span class="when"><time datetime="2026-12-19">2026-12-19</time> <span class="cat">Linux</span></span></li>
+<li><a href="post/2026-12-19-loginctl-reboot-without-sudo-doas.html">Reboot Without sudo or doas Using loginctl on a Minimal Linux Setup</a> <span class="when"><time datetime="2026-12-19">2026-12-19</time> <span class="cat">Linux</span></span></li>
+</ul>
+<p class="more"><a href="POST.html">./POST</a> <span class="fz-cm">all posts</span></p></section>
+<section class="sec"><h2 class="fz-hex"><b>0x03.</b> SHIPPED<br><small>finished and in use</small></h2>
+<dl class="ship">
+<dt><a href="https://workout.faustzero.one">workout</a></dt><dd>A workout log that lives in your browser. One HTML file, no account, no server.</dd>
+<dt><a href="https://github.com/faustzero1/dotfiles">dotfiles</a></dt><dd>My daily driver desktop in one repo: Alpine Linux, dwm, st, tmux, Neovim.</dd>
+<dt><a href="PROJECT.html#site">faustzero.one</a></dt><dd>This site. Built by fzg, a POSIX sh generator.</dd>
+</dl></section>
+<section class="sec"><h2 class="fz-hex"><b>0x04.</b> TRAINING LOG<br><small>gym, not work</small></h2>
+<ul class="logs">
+<li><a href="post/2026-12-23-workout-log.html">Workout Log: Wednesday</a> <span class="when"><time datetime="2026-12-23">2026-12-23</time></span></li>
+<li><a href="post/2026-12-22-workout-log.html">Workout Log: Tuesday</a> <span class="when"><time datetime="2026-12-22">2026-12-22</time></span></li>
+<li><a href="post/2026-12-21-workout-log.html">Workout Log: Monday</a> <span class="when"><time datetime="2026-12-21">2026-12-21</time></span></li>
+</ul>
+<p class="more"><a href="POST.html#training">./POST#training</a> <span class="fz-cm">all sessions</span></p></section>
 </main>
-<hr class="fz-rule">
 <footer class="sig">
-<p>All posts on this website are licensed with:<br>
-Attribution-NonCommercial-ShareAlike 4.0 International <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">(CC-BY-NC-SA-4.0)</a></p>
-<p>This website can be accessed with a browser that has JavaScript Disabled.<br>
-This website can be accessed with a browser that using LibreJS add-on.<br>
-This website can be accessed via Tor Browser and still loads in a second, without any CDN / JavaScript Traps problem.</p>
-<p>If you are using "SmartPhone" or any devices that has Vertical Screen, it just works. Flip it to horizontal for the tactical two-thumb view (make sure you enable Automatic horizontal screen on your phone settings)</p>
-<p>To run this page offline, simply save the page as html | <kbd>CTRL + S</kbd> in most browser.<br>
-To run this whole website offline, simply clone the <a href="https://codeberg.org/faustzero1/pages">repo</a> on your local machine.</p>
 <div class="lockup"><img src="img/lockup-rocky.svg" alt="Mountain ridge with one red flank"><p class="wm">FAUSTZERO.ONE</p><p class="mt">Keep Moving Forward.</p></div>
+<p class="legal"><span>No JavaScript. No trackers.</span> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC-BY-NC-SA-4.0</a> <a href="https://codeberg.org/faustzero1/pages">./source</a> <a href="atom.xml">./atom.xml</a> <a href="COLOPHON.html">./COLOPHON</a></p>
 </footer>
 </div>
 </body>

@@ -16,6 +16,7 @@ set -eu
 
 SRC=_src
 SITE_URL=${SITE_URL:-https://faustzero.one}
+SRC_URL=${SRC_URL:-https://github.com/faustzero1/faustzero1.github.io/blob/master/_src/post}
 SITE_TITLE='FaustZero.One'
 AUTHOR='Fauzi Ramadaniza'
 SITE_DESC='Fauzi Ramadaniza (faustzero1), junior Cloud & DevOps engineer on Alpine Linux. Logs on Linux, cloud, security and the rebuild.'
@@ -165,9 +166,14 @@ build() {
 			esac
 			lowdown -thtml --html-no-skiphtml --html-no-escapehtml "$f" |
 				sed -e 's|<h2\([^>]*\)>\(0x[0-9A-Fa-f]*\.\)|<h2\1><span class="hex">\2</span>|' \
+					-e 's|^\(<h1[^>]*>\)\[[^]]*\] *|\1|' \
 					-e 's|\(Date-published: [0-9-]*\) [0-9][0-9]:[0-9][0-9]|\1|'
-			printf '<p class="back"><a href="../POST.html">&lt;&lt; RETURN TO LOGS</a></p>\n</article></div>\n'
+			printf '<p class="back"><a href="../POST.html">&lt;&lt; RETURN TO LOGS</a> <a href="%s/%s.md">./markdown</a></p>\n</article></div>\n' "$SRC_URL" "$b"
 		} > "$tmp/body"
+		# feed copy of the post: no wrapper, h1 or back link, every relative URL made absolute
+		sed -e '/^<div class="wrap">/d' -e '/^<h1/d' -e '/^<p class="back">/,$d' \
+			-e "s|src=\"\.\./|src=\"$SITE_URL/|g" -e "s|href=\"\.\./|href=\"$SITE_URL/|g" \
+			-e "s|href=\"\([^\":/#]*\.html\)|href=\"$SITE_URL/post/\1|g" "$tmp/body" | esc > "$tmp/$b.feed"
 		ds=$(desc "$f"); [ -n "$ds" ] || ds=$SITE_DESC
 		# share card: img/cover/SLUG.png (1200x630, og:image) + img/cover/dev.to/SLUG.png (1000x420, dev.to cover).
 		# Redrawn only when the post or fzg is newer than the card. "Cover: img/x.png" in a post overrides og:image.
@@ -199,39 +205,50 @@ build() {
 	fi
 
 	sort -t "$TAB" -k5,5r -k2,2r "$tmp/index.tsv" > "$tmp/sorted"
-	row='{ printf "<li><time datetime=\"%s\">%s</time><a href=\"post/%s.html\">%s</a><span class=\"cat\">%s</span></li>\n", $1, $1, $2, e($4), e($3) }'
+	# title first, then date and category
+	row='{ printf "<li><a href=\"post/%s.html\">%s</a> <span class=\"when\"><time datetime=\"%s\">%s</time> <span class=\"cat\">%s</span></span></li>\n", $2, e($4), $1, $1, e($3) }'
+	# training rows: the date is already in the title, so print it once
+	trow='{ t = $4; sub(/, [0-9-]+$/, "", t); printf "<li><a href=\"post/%s.html\">%s</a> <span class=\"when\"><time datetime=\"%s\">%s</time></span></li>\n", $2, e(t), $1, $1 }'
 	fns='function e(s) { gsub(/&/, "\\&amp;", s); gsub(/</, "\\&lt;", s); gsub(/>/, "\\&gt;", s); return s }'
+	# workout logs get their own list, so they never bury the technical posts
+	awk -F'\t' '$3 != "WorkoutLogs"' "$tmp/sorted" > "$tmp/tech"
+	awk -F'\t' '$3 == "WorkoutLogs"' "$tmp/sorted" > "$tmp/gym"
 	# year label: ARCHIVED when every post that year is FZ1-*, VOID when every post has Date-written, else ACTIVE (style.css)
 	awk -F'\t' "$fns"'
 	NR == FNR { y = substr($1, 1, 4); n[y]++; if ($2 ~ /^FZ1-/) a[y]++; if ($6 != "-") v[y]++; next }
-	{ y = substr($1, 1, 4); if (y != py) { if (py != "") print "</ul>"; k = (a[y] == n[y]) ? " arch" : (v[y] == n[y]) ? " void" : ""; print "<h2 class=\"yr" k "\"><span class=\"hex\">" y "</span></h2>"; print "<ul class=\"logs\">"; py = y } }'"$row"' END { if (py != "") print "</ul>" }' "$tmp/sorted" "$tmp/sorted" > "$tmp/all"
+	{ y = substr($1, 1, 4); if (y != py) { if (py != "") print "</ul></section>"; k = (a[y] == n[y]) ? " arch" : (v[y] == n[y]) ? " void" : ""; print "<section class=\"sec\"><h2 class=\"yr" k "\"><span class=\"hex\">" y "</span></h2>"; print "<ul class=\"logs\">"; py = y } }'"$row"' END { if (py != "") print "</ul></section>" }' "$tmp/tech" "$tmp/tech" > "$tmp/all"
 	# void years posts stay out of latest and the feed
 	awk -F'\t' '$6 == "-"' "$tmp/sorted" > "$tmp/live"
-	head -n 3 "$tmp/live" | awk -F'\t' "$fns"' BEGIN { print "<ul class=\"logs\">" } '"$row"' END { print "</ul>" }' > "$tmp/latest"
+	awk -F'\t' "$fns$trow"' ' "$tmp/gym" > "$tmp/gymrows"
+	{ echo '<ul class="logs">'; cat "$tmp/gymrows"; echo '</ul>'; } > "$tmp/gymall"
+	{ echo '<ul class="logs">'; head -n 3 "$tmp/gymrows"; echo '</ul>'; } > "$tmp/training"
+	awk -F'\t' '$3 != "WorkoutLogs"' "$tmp/live" | head -n 5 | awk -F'\t' "$fns"' BEGIN { print "<ul class=\"logs\">" } '"$row"' END { print "</ul>" }' > "$tmp/latest"
 
 	for p in "$SRC"/*.html; do
 		b=${p##*/}; b=${b%.html}
 		case $b in _*) continue ;; esac
 		t=$(sed -n '1s/^<!-- title: \(.*\) -->$/\1/p' "$p"); [ -n "$t" ] || t=$b
-		sed '1{/^<!-- title: /d;}' "$p" | inject POSTS "$tmp/all" | inject LATEST "$tmp/latest" > "$tmp/body"
+		sed '1{/^<!-- title: /d;}' "$p" | inject POSTS "$tmp/all" | inject LATEST "$tmp/latest" | inject TRAINING "$tmp/training" | inject GYM "$tmp/gymall" > "$tmp/body"
 		case $b in index) u="$SITE_URL/" ;; *) u="$SITE_URL/$b.html" ;; esac
-		page "$t" "" "$b" "$tmp/body" "$b.html" "$SITE_DESC" "$u"
+		# 404.html is served at any depth, so its links start from /
+		case $b in 404) r=/ ;; *) r= ;; esac
+		page "$t" "$r" "$b" "$tmp/body" "$b.html" "$SITE_DESC" "$u"
 	done
 
-	# Atom feed, newest 20
+	# Atom feed, newest 20, full posts
 	up=$(head -n 1 "$tmp/live" | cut -f1)
 	{
 		printf '<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
 		printf '<title>%s</title>\n<link href="%s/"/>\n<link rel="self" href="%s/atom.xml"/>\n<id>%s/</id>\n<updated>%sT00:00:00Z</updated>\n<author><name>%s</name></author>\n' \
 			"$SITE_TITLE" "$SITE_URL" "$SITE_URL" "$SITE_URL" "$up" "$AUTHOR"
-		head -n 20 "$tmp/live" | awk -F'\t' -v u="$SITE_URL" "$fns"' { printf "<entry><title>%s</title><link href=\"%s/post/%s.html\"/><id>%s/post/%s.html</id><updated>%sT00:00:00Z</updated><category term=\"%s\"/></entry>\n", e($4), u, $2, u, $2, $1, e($3) }'
+		head -n 20 "$tmp/live" | awk -F'\t' -v u="$SITE_URL" -v t="$tmp" "$fns"' { printf "<entry><title>%s</title><link href=\"%s/post/%s.html\"/><id>%s/post/%s.html</id><updated>%sT00:00:00Z</updated><category term=\"%s\"/><content type=\"html\">", e($4), u, $2, u, $2, $1, e($3); f = t "/" $2 ".feed"; while ((getline l < f) > 0) print l; close(f); print "</content></entry>" }'
 		printf '</feed>\n'
 	} > atom.xml
 
 	# sitemap
 	{
 		printf '<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-		for p in "$SRC"/*.html; do b=${p##*/}; case $b in _*) continue ;; esac; printf '<url><loc>%s/%s</loc></url>\n' "$SITE_URL" "$b"; done
+		for p in "$SRC"/*.html; do b=${p##*/}; case $b in _*|404.html) continue ;; index.html) b= ;; esac; printf '<url><loc>%s/%s</loc></url>\n' "$SITE_URL" "$b"; done
 		awk -F'\t' -v u="$SITE_URL" '{ printf "<url><loc>%s/post/%s.html</loc><lastmod>%s</lastmod></url>\n", u, $2, $1 }' "$tmp/sorted"
 		printf '</urlset>\n'
 	} > sitemap.xml
