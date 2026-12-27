@@ -14,7 +14,7 @@ Tags: #Linux
 &lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; I moved ArtCraft Launcher from Flatpak to my existing Arch Linux Distrobox on Alpine Linux. The launcher downloaded the apps but failed to install them with error 127 because of shell and Polkit issues inside the container. I installed the downloaded Arch packages with pacman instead.&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id=&quot;0x01.-why-distrobox&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x01.&lt;/span&gt; WHY DISTROBOX?&lt;/h2&gt;
-&lt;p&gt;I wanted to try ArtCraft on my ThinkPad X13, mostly PhotoCraft for image editing and FigCraft for interface design.&lt;br/&gt;
+&lt;p&gt;ArtCraft caught my attention as a FOSS alternative to Adobe&amp;#8217;s creative suite and Figma. I wanted to try ArtCraft on my ThinkPad X13, mostly PhotoCraft for image editing and FigCraft for interface design.&lt;br/&gt;
 My daily driver is Alpine Linux with musl, OpenRC, BusyBox and dwm.&lt;/p&gt;
 &lt;p&gt;ArtCraft distributes its launcher in several Linux package formats. I initially downloaded the official Flatpak bundle and installed it with &lt;code&gt;flatpak install&lt;/code&gt;. Along with the launcher came a set of system-wide Flatpak runtimes.&lt;/p&gt;
 &lt;p&gt;I already had an Arch Linux Distrobox container called &lt;code&gt;archbox&lt;/code&gt;, running on rootless Podman. I use it for applications that need a glibc environment. Rather than maintain another set of runtimes for ArtCraft, I decided to reuse it.&lt;/p&gt;

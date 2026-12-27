@@ -11,7 +11,7 @@ Tags: #Linux
 
 ## 0x01. WHY DISTROBOX?
 
-I wanted to try ArtCraft on my ThinkPad X13, mostly PhotoCraft for image editing and FigCraft for interface design.\
+ArtCraft caught my attention as a FOSS alternative to Adobe's creative suite and Figma. I wanted to try ArtCraft on my ThinkPad X13, mostly PhotoCraft for image editing and FigCraft for interface design.\
 My daily driver is Alpine Linux with musl, OpenRC, BusyBox and dwm.
 
 ArtCraft distributes its launcher in several Linux package formats. I initially downloaded the official Flatpak bundle and installed it with `flatpak install`. Along with the launcher came a set of system-wide Flatpak runtimes.
