@@ -4,8 +4,232 @@
 <link href="https://faustzero.one/"/>
 <link rel="self" href="https://faustzero.one/atom.xml"/>
 <id>https://faustzero.one/</id>
-<updated>2026-12-23T00:00:00Z</updated>
+<updated>2026-12-27T00:00:00Z</updated>
 <author><name>Fauzi Ramadaniza</name></author>
+<entry><title>A Lightweight WhatsApp Web Alternative on Alpine Linux: ZapFast</title><link href="https://faustzero.one/post/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox.html"/><id>https://faustzero.one/post/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox.html</id><updated>2026-12-27T00:00:00Z</updated><category term="Linux"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: &lt;time datetime=&quot;2026-12-27&quot;&gt;2026-12-27&lt;/time&gt;
+Tags: #Linux
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; I wanted a lighter alternative to WhatsApp Web that would let me check my messages without sitting through its loading screen. I installed ZapFast, an unofficial native WhatsApp client, in Archbox on Alpine Linux. With oo7 handling the keyring on the host, it opens my existing chats from dmenu after login.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;0x01.-why-whatsapp-web-frustrated-me&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x01.&lt;/span&gt; WHY WHATSAPP WEB FRUSTRATED ME&lt;/h2&gt;
+&lt;p&gt;WhatsApp Web feels unnecessarily bloated on my ThinkPad X13.&lt;br/&gt;
+Every time I opened it, I had to sit through the same &amp;#8220;Loading your chats&amp;#8221; screen. Meanwhile, Telegram Desktop could get me straight into my conversations.&lt;/p&gt;
+&lt;p&gt;Sometimes I just wanted to read one message. I didn&amp;#8217;t want to keep a browser tab open and wait for it to load my chats again.&lt;/p&gt;
+&lt;h2 id=&quot;0x02.-why-i-chose-zapfast&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x02.&lt;/span&gt; WHY I CHOSE ZAPFAST&lt;/h2&gt;
+&lt;p&gt;I started looking for a lightweight WhatsApp client for Linux. I looked at WhoDat first, but ended up choosing ZapFast. I never installed WhoDat, so I can&amp;#8217;t compare their performance.&lt;/p&gt;
+&lt;p&gt;ZapFast is a native Rust application with an egui interface. It connects to WhatsApp as a linked device instead of loading WhatsApp Web in a browser window. That&amp;#8217;s the kind of client I was looking for.&lt;/p&gt;
+&lt;h2 id=&quot;0x03.-running-zapfast-on-alpine-linux&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x03.&lt;/span&gt; RUNNING ZAPFAST ON ALPINE LINUX&lt;/h2&gt;
+&lt;p&gt;I run Alpine Linux with dwm on a ThinkPad X13.&lt;br/&gt;
+Alpine uses musl libc, while the released Linux builds of ZapFast target glibc. The official installer doesn&amp;#8217;t support apk natively.&lt;/p&gt;
+&lt;p&gt;I considered trying gcompat or compiling ZapFast against musl. I didn&amp;#8217;t test either. I already had an Arch Linux container called &lt;code&gt;archbox&lt;/code&gt; for glibc applications, so I used it rather than adding another layer.&lt;/p&gt;
+&lt;p&gt;ZapFast still runs as a native GUI application on my desktop. The executable runs inside the Arch container, not directly against the host&amp;#8217;s musl libc.&lt;/p&gt;
+&lt;p&gt;Enter the existing Arch Distrobox container from the Alpine host:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;distrobox enter archbox
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Inside Archbox, I used the installation command from the official ZapFast project:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;curl -fsSL https:&amp;#47;&amp;#47;zapfast.rocks&amp;#47;install | sh
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The installer configures the project&amp;#8217;s signed package repository and installs ZapFast using the distribution&amp;#8217;s package manager. That means I can update it through pacman along with my other Archbox packages.&lt;/p&gt;
+&lt;p&gt;I kept the package-manager installation instead of using an AppImage. The latter needs a new download for updates and doesn&amp;#8217;t solve the question of native musl compatibility.&lt;/p&gt;
+&lt;p&gt;Start the application from inside Archbox:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;zapfast
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The window opened on my dwm desktop, but I couldn&amp;#8217;t link my phone yet.&lt;/p&gt;
+&lt;h2 id=&quot;0x04.-the-keyring-problem&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x04.&lt;/span&gt; THE KEYRING PROBLEM&lt;/h2&gt;
+&lt;p&gt;The first error was:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-text&quot;&gt;org.freedesktop.DBus.Error.ServiceUnknown:
+The name org.freedesktop.secrets was not provided by any .service files
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox/secret-service-missing.webp&quot; alt=&quot;ZapFast startup fails because org.freedesktop.secrets is unavailable on the session bus&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;ZapFast encrypts its local archive and saves the archive key in the operating system&amp;#8217;s keyring. On Linux, it accesses the keyring through D-Bus Secret Service.&lt;/p&gt;
+&lt;p&gt;I first installed GNOME Keyring on my Alpine host. The password prompts kept coming back, even after I closed ZapFast and tried &lt;code&gt;pkill gnome-keyring&lt;/code&gt;. They kept stealing focus in dwm, so I removed the package.&lt;/p&gt;
+&lt;p&gt;Even uninstalling it left its daemon running in my desktop session. ZapFast now failed to save its archive key:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox/secret-service-api-error.webp&quot; alt=&quot;ZapFast cannot save the archive key because the Secret Service API returns no result&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;After switching to oo7, I ran into another issue: installing just &lt;code&gt;oo7-server&lt;/code&gt; and &lt;code&gt;oo7-pam&lt;/code&gt; on Alpine v3.25 didn&amp;#8217;t install the helper needed to pass my TTY login password to the daemon on a cold boot.&lt;/p&gt;
+&lt;p&gt;The remaining error looked alarming:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-text&quot;&gt;The archive is encrypted but its OS keyring key is missing.
+Restore the original keyring; the archive has not been changed.
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox/archive-key-missing.webp&quot; alt=&quot;ZapFast reports a missing archive key after reboot while the keyring is locked&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;I did not reset the archive. The keyring was locked. Logging in again on TTY2 unlocked oo7 while dwm was still running on TTY1, and my chats came back. The same problem returned after a reboot.&lt;/p&gt;
+&lt;p&gt;The missing helper belonged to the parent oo7 package in Alpine v3.25&amp;#8217;s &lt;code&gt;0.7.3-r0&lt;/code&gt; build. I installed the parent package on the host:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;doas apk add oo7
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;That installed the missing PAM login helper. I rebooted and started dwm normally, with the oo7 daemon already configured in my X session.&lt;/p&gt;
+&lt;p&gt;For the commands, package ownership checks and the PAM troubleshooting, see my &lt;a href=&quot;https://faustzero.one/post/2026-12-27-oo7-gnome-keyring-alpine-linux-pam.html&quot;&gt;oo7 on Alpine Linux post&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;0x05.-my-current-setup&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x05.&lt;/span&gt; MY CURRENT SETUP&lt;/h2&gt;
+&lt;p&gt;I don&amp;#8217;t want to enter Archbox every time I need to check a message.&lt;/p&gt;
+&lt;p&gt;Inside Archbox, I exported the installed binary to my local bin directory:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;distrobox-export --bin &amp;#47;usr&amp;#47;bin&amp;#47;zapfast --export-path ~&amp;#47;.local&amp;#47;bin
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Distrobox creates a wrapper on the host that enters the container and launches the application. As long as &lt;code&gt;~&amp;#47;.local&amp;#47;bin&lt;/code&gt; is in my desktop session&amp;#8217;s PATH, dmenu can find it just like my other commands.&lt;/p&gt;
+&lt;p&gt;Now I can type &lt;code&gt;zapfast&lt;/code&gt; in dmenu and open it directly.&lt;/p&gt;
+&lt;p&gt;After the final reboot, I logged into my TTY, ran &lt;code&gt;startx&lt;/code&gt;, and opened ZapFast.&lt;br/&gt;
+My existing chats appeared without asking me for another password.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox/zapfast-success-redacted.webp&quot; alt=&quot;ZapFast running on Alpine Linux with dwm after the fix; chat content and identities redacted&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;The chat list and conversation contents are redacted in this screenshot.&lt;/p&gt;
+&lt;p&gt;I haven&amp;#8217;t measured startup time or RAM usage against WhatsApp Web, tested a native musl build, or compared it with WhoDat on this laptop. For now, this is the installation I actually use.&lt;/p&gt;
+&lt;p&gt;ZapFast is unofficial and the login screen warns that using it may be against WhatsApp&amp;#8217;s terms of service. I also use Distrobox for compatibility, not as a security sandbox. The app still has access to the host resources shared with the container, including my desktop session bus.&lt;/p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://zapfast.rocks/&quot;&gt;ZapFast&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://zapfast.rocks/download/&quot;&gt;ZapFast downloads and Linux installation options&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://zapfast.rocks/settings-and-files/&quot;&gt;ZapFast settings and files&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://distrobox.it/&quot;&gt;Distrobox&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
+<entry><title>GNOME Keyring Alternative on Alpine Linux: oo7 + PAM Auto-Unlock</title><link href="https://faustzero.one/post/2026-12-27-oo7-gnome-keyring-alpine-linux-pam.html"/><id>https://faustzero.one/post/2026-12-27-oo7-gnome-keyring-alpine-linux-pam.html</id><updated>2026-12-27T00:00:00Z</updated><category term="Linux"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: &lt;time datetime=&quot;2026-12-27&quot;&gt;2026-12-27&lt;/time&gt;
+Tags: #Linux
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; I replaced GNOME Keyring with oo7 on Alpine Linux v3.25 to avoid repeated password prompts in dwm. Installing the parent package with &lt;code&gt;doas apk add oo7&lt;/code&gt; fixed a missing PAM login helper in version 0.7.3-r0. The keyring now unlocks with my normal TTY login.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;I wanted to run &lt;a href=&quot;https://faustzero.one/post/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox.html&quot;&gt;ZapFast&lt;/a&gt;, an unofficial native WhatsApp client, on my ThinkPad X13. The app runs in my Arch Linux Distrobox container, but it needs a keyring on the desktop.&lt;/p&gt;
+&lt;p&gt;This is the error I got when I first opened it:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-text&quot;&gt;org.freedesktop.DBus.Error.ServiceUnknown:
+The name org.freedesktop.secrets was not provided by any .service files
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox/secret-service-missing.webp&quot; alt=&quot;ZapFast startup fails because org.freedesktop.secrets is unavailable on the session bus&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;I run Alpine Linux with dwm and start X manually from a TTY. I don&amp;#8217;t use a display manager. I&amp;#8217;ve omitted transient identifiers and irrelevant lines from the terminal excerpts below.&lt;/p&gt;
+&lt;h2 id=&quot;0x01.-why-i-replaced-gnome-keyring&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x01.&lt;/span&gt; WHY I REPLACED GNOME KEYRING&lt;/h2&gt;
+&lt;p&gt;I tried GNOME Keyring first. It opened a password prompt on ZapFast startup. I dismissed it, but it kept coming back, even after I closed ZapFast.&lt;/p&gt;
+&lt;p&gt;I tried killing the keyring:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;pkill gnome-keyring
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The popup kept appearing and stealing focus in dwm. I couldn&amp;#8217;t even switch to or interact with Firefox normally. All I wanted was to unlock the keyring with the password I was already entering at the TTY.&lt;/p&gt;
+&lt;p&gt;I&amp;#8217;d had enough of the popup spam. Time for exterminatus:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;doas apk del gnome-keyring
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2 id=&quot;0x02.-what-is-oo7&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x02.&lt;/span&gt; WHAT IS OO7?&lt;/h2&gt;
+&lt;p&gt;The Secret Service is a D-Bus interface that desktop apps use to store and retrieve credentials. ZapFast uses it to keep the encryption key for its local chat archive.&lt;/p&gt;
+&lt;p&gt;oo7 is a Rust implementation of the Secret Service with its own daemon. It can replace GNOME Keyring, or a KDE keyring backend that exposes the same interface, for apps that use Secret Service. On Alpine Linux I can run it directly on the host without installing a desktop environment.&lt;/p&gt;
+&lt;p&gt;I wanted a keyring that fits my minimal dwm setup. I haven&amp;#8217;t measured oo7&amp;#8217;s memory usage against GNOME Keyring or KWallet.&lt;/p&gt;
+&lt;p&gt;PAM (Pluggable Authentication Modules) lets oo7 reuse the password from a normal login to unlock the encrypted keyring. The login program needs PAM support, and the keyring password must match the login password for this to work.&lt;/p&gt;
+&lt;h2 id=&quot;0x03.-installing-oo7-on-alpine-linux&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x03.&lt;/span&gt; INSTALLING OO7 ON ALPINE LINUX&lt;/h2&gt;
+&lt;p&gt;My first attempt was to install the server and PAM module separately.&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (Alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; doas apk add oo7-server oo7-pam
+(1/6) Installing oo7-server (0.7.3-r0)
+(2/6) Installing oo7-cli (0.7.3-r0)
+(3/6) Installing oo7-portal (0.7.3-r0)
+(4/6) Installing oo7-portal-openrc (0.7.3-r0)
+(5/6) Installing oo7-server-openrc (0.7.3-r0)
+(6/6) Installing oo7-pam (0.7.3-r0)&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;That package selection is incomplete on Alpine Linux v3.25, as I found out later.&lt;/p&gt;
+&lt;p&gt;I initially ran &lt;code&gt;doas apk add linux-pam util-linux-login&lt;/code&gt; but got an apk conflict between &lt;code&gt;util-linux-login&lt;/code&gt; and the already installed &lt;code&gt;shadow-login&lt;/code&gt;. I checked my existing login program instead:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (Alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; ldd /bin/login | grep pam
+libpam.so.0 =&amp;gt; /usr/lib/libpam.so.0
+libpam_misc.so.0 =&amp;gt; /usr/lib/libpam_misc.so.0&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;The linked libraries confirmed that my existing login program already supports PAM. There was no reason to replace &lt;code&gt;shadow-login&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Alpine keeps these vendor PAM configurations under &lt;code&gt;&amp;#47;usr&amp;#47;lib&amp;#47;pam.d&amp;#47;&lt;/code&gt;. On my system, &lt;code&gt;&amp;#47;etc&amp;#47;pam.d&amp;#47;login&lt;/code&gt; didn&amp;#8217;t exist.&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (Alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; grep -n pam_oo7 /usr/lib/pam.d/login \
+    /usr/lib/pam.d/base-auth \
+    /usr/lib/pam.d/base-session \
+    /etc/pam.d/base-auth \
+    /etc/pam.d/base-session 2&amp;gt;/dev/null
+/usr/lib/pam.d/base-auth:8:-auth optional pam_oo7.so
+/usr/lib/pam.d/base-session:15:-session optional pam_oo7.so auto_start&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;These are the matching lines from my PAM stack. Later I also checked the full session configuration and confirmed that the runtime-directory providers, including &lt;code&gt;pam_elogind.so&lt;/code&gt;, were listed before &lt;code&gt;pam_oo7.so&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;I left the PAM files as they were.&lt;/p&gt;
+&lt;p&gt;I tried to start oo7 inside the current X session. It failed:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (Alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; /usr/libexec/oo7-daemon &amp;amp;
+Error: Zbus(NameTaken)&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;The daemon reported that an instance was already running. ZapFast had also changed its error to:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-text&quot;&gt;Could not save the archive key in the OS keyring:
+Couldn&amp;#39;t access platform storage: SS error: result not returned from SS API
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox/secret-service-api-error.webp&quot; alt=&quot;ZapFast cannot save the archive key because the Secret Service API returns no result&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;A D-Bus &lt;code&gt;ReadAlias&lt;/code&gt; call for the default collection returned the object path &lt;code&gt;&amp;#47;&lt;/code&gt;, and a subsequent attempt to read its &lt;code&gt;Locked&lt;/code&gt; property failed because the login collection did not exist.&lt;/p&gt;
+&lt;p&gt;I had removed GNOME Keyring, so I wanted to know who actually owned the Secret Service name on D-Bus.&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (Alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; pid=$(dbus-send --session --print-reply \
+    --dest=org.freedesktop.DBus \
+    /org/freedesktop/DBus \
+    org.freedesktop.DBus.GetConnectionUnixProcessID \
+    string:org.freedesktop.secrets | awk '/uint32/ {print $2}')
+&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; readlink &quot;/proc/$pid/exe&quot;
+/usr/bin/gnome-keyring-daemon (deleted)&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;There it was.&lt;br/&gt;
+Uninstalling the package had removed the executable from disk, but the process was still alive and owned the D-Bus name.&lt;/p&gt;
+&lt;p&gt;I had even tried &lt;code&gt;oo7-daemon --replace --login&lt;/code&gt; before finding this, and it still returned &lt;code&gt;NameTaken&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;After identifying the stale daemon, I switched to oo7 without restarting dwm. I don&amp;#8217;t remember the exact command I used to terminate the process. If you encounter the same problem, verify the PID first and terminate only the confirmed stale daemon with &lt;code&gt;kill -TERM &quot;$pid&quot;&lt;/code&gt;. Don&amp;#8217;t delete your keyring files.&lt;/p&gt;
+&lt;p&gt;I initialized oo7 using the same password as my Linux login, through the daemon&amp;#8217;s &lt;code&gt;--login&lt;/code&gt; option. Once oo7 took over, ZapFast could open my chats. Getting it to unlock automatically on the next login was a separate problem.&lt;/p&gt;
+&lt;h2 id=&quot;0x04.-getting-pam-auto-unlock-to-work&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x04.&lt;/span&gt; GETTING PAM AUTO-UNLOCK TO WORK&lt;/h2&gt;
+&lt;p&gt;My &lt;code&gt;~&amp;#47;.xinitrc&lt;/code&gt; already starts the entire desktop inside one D-Bus session with &lt;code&gt;dbus-run-session&lt;/code&gt;. I added the daemon at the beginning of that session, before my other desktop programs.&lt;/p&gt;
+&lt;p&gt;The relevant lines look like this:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;exec dbus-run-session sh -c &amp;#39;
+    &amp;#47;usr&amp;#47;libexec&amp;#47;oo7-daemon &amp;#38;
+    # Keep the rest of my existing startup commands here.
+    exec ssh-agent dwm
+&amp;#39;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This is an excerpt, not a replacement for the rest of my existing &lt;code&gt;.xinitrc&lt;/code&gt;. The daemon and dwm inherit the same session bus.&lt;/p&gt;
+&lt;p&gt;I logged out, logged into my TTY and started X again, but ZapFast complained that the archive was encrypted and its key was missing. I checked the default collection&amp;#8217;s lock state using D-Bus:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (Alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; dbus-send --session --print-reply \
+    --dest=org.freedesktop.secrets \
+    /org/freedesktop/secrets/aliases/default \
+    org.freedesktop.DBus.Properties.Get \
+    string:org.freedesktop.Secret.Collection \
+    string:Locked
+   variant       boolean true&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;The collection was locked. A login on TTY2 using my same user account and password unlocked it immediately. When I switched back to dwm on TTY1, I got &lt;code&gt;boolean false&lt;/code&gt; and my chats came back.&lt;/p&gt;
+&lt;p&gt;That workaround told me something useful: the password and PAM module worked when the daemon was already running. The problem was the first login, before the daemon existed.&lt;/p&gt;
+&lt;h2 id=&quot;0x05.-the-missing-login-helper&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x05.&lt;/span&gt; THE MISSING LOGIN HELPER&lt;/h2&gt;
+&lt;p&gt;In oo7 v0.7.3, the PAM module can start a temporary helper called &lt;code&gt;oo7-daemon-login&lt;/code&gt; when the main daemon is not running. The helper holds the login secret in memory and waits for the daemon to retrieve it. Its timeout is 120 seconds.&lt;/p&gt;
+&lt;p&gt;I initially suspected that I was taking too long to run &lt;code&gt;startx&lt;/code&gt;. After a reboot, I started X within that window and the keyring was still locked. ZapFast showed the same archive-key error again.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox/archive-key-missing.webp&quot; alt=&quot;ZapFast reports a missing archive key after reboot while the keyring is locked&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;Then I checked whether the helper actually existed:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (Alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; ls -l /usr/libexec/oo7-daemon*
+-rwxr-xr-x    1 root     root       3987856 Nov 27 17:10 /usr/libexec/oo7-daemon
+&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; ldd /usr/libexec/oo7-daemon-login
+/lib/ld-musl-x86_64.so.1: cannot load /usr/libexec/oo7-daemon-login: No such file or directory&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;The main daemon was there, but the helper was missing.&lt;/p&gt;
+&lt;p&gt;I checked the Alpine package contents and compared the stable build with the Edge revision. In v3.25, the parent package &lt;code&gt;oo7-0.7.3-r0&lt;/code&gt; owns the login helper. In Edge revision &lt;code&gt;0.7.3-r2&lt;/code&gt;, the helper is included in &lt;code&gt;oo7-pam&lt;/code&gt; instead.&lt;/p&gt;
+&lt;p&gt;I had installed only the two subpackages, so the helper never reached my system. This was a packaging issue on v3.25, not a missing PAM configuration.&lt;/p&gt;
+&lt;p&gt;That explains why a second TTY login could unlock an already running daemon, while the initial login couldn&amp;#8217;t hand the password over to it.&lt;/p&gt;
+&lt;p&gt;The fix on v3.25 is to install the parent package:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;doas apk add oo7
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;I didn&amp;#8217;t need to upgrade to Edge, change the PAM stack or store a password in my startup script.&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (Alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; apk info -W /usr/libexec/oo7-daemon-login
+/usr/libexec/oo7-daemon-login is owned by oo7-0.7.3-r0&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;I rebooted, logged in once, ran &lt;code&gt;startx&lt;/code&gt; and opened ZapFast.&lt;br/&gt;
+This time it went straight to my existing chats.&lt;/p&gt;
+&lt;p&gt;I ran the same D-Bus lock-state check again:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (Alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; dbus-send --session --print-reply \
+    --dest=org.freedesktop.secrets \
+    /org/freedesktop/secrets/aliases/default \
+    org.freedesktop.DBus.Properties.Get \
+    string:org.freedesktop.Secret.Collection \
+    string:Locked
+   variant       boolean false&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;I didn&amp;#8217;t need a second TTY login or an additional password prompt. The existing encrypted archive was readable again.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox/zapfast-success-redacted.webp&quot; alt=&quot;ZapFast running on Alpine Linux with dwm after the fix; chat content and identities redacted&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;The chat list and conversation contents are redacted in this screenshot.&lt;/p&gt;
+&lt;p&gt;If you run Alpine Linux v3.25 with the same package revision and use another desktop app that needs Secret Service, check for the login helper before changing anything in PAM. On a fresh setup, start with the parent &lt;code&gt;oo7&lt;/code&gt; package rather than just its server and PAM subpackages.&lt;/p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://docs.rs/crate/oo7-pam/latest&quot;&gt;oo7 PAM module&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://docs.rs/crate/oo7-pam/latest/source/src/socket.rs&quot;&gt;PAM socket and login helper source&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://docs.rs/crate/oo7-daemon/latest/source/src/login.rs&quot;&gt;oo7 login helper source (120-second timeout)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://pkgs.alpinelinux.org/contents?arch=x86_64&amp;amp;branch=v3.25&amp;amp;name=oo7&amp;amp;repo=community&quot;&gt;Alpine v3.25 oo7 package contents&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://pkgs.alpinelinux.org/contents?arch=x86_64&amp;amp;branch=edge&amp;amp;name=oo7-pam&amp;amp;repo=community&quot;&gt;Alpine Edge oo7-pam package contents&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://build.alpinelinux.org/buildlogs/build-3-25-x86_64/community/oo7/oo7-0.7.3-r0.log&quot;&gt;Alpine stable build log (0.7.3-r0)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://build.alpinelinux.org/buildlogs/build-edge-x86_64/community/oo7/oo7-0.7.3-r2.log&quot;&gt;Alpine Edge build log (0.7.3-r2)&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
 <entry><title>Workout Log: Wednesday, 2026-12-23</title><link href="https://faustzero.one/post/2026-12-23-workout-log.html"/><id>https://faustzero.one/post/2026-12-23-workout-log.html</id><updated>2026-12-23T00:00:00Z</updated><category term="WorkoutLogs"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: &lt;time datetime=&quot;2026-12-23&quot;&gt;2026-12-23&lt;/time&gt;
 Tags: #WorkoutLogs
 &lt;/code&gt;&lt;/pre&gt;
@@ -1391,156 +1615,5 @@ Be aware this site run non-free JavaScript (That is might be include Tracker, ma
 use &lt;a href=&quot;https://ublockorigin.com/&quot;&gt;uBlock Origin&lt;/a&gt; to block that malicious content.&lt;br/&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Anyway, I think we should make this kind of program (that is interactive and useful) but with 100% Free Software + Run Offline + small codebase but usable&lt;/p&gt;
-</content></entry>
-<entry><title>ThinkPad Buyer Guide</title><link href="https://faustzero.one/post/FZ1-20220915-01x0.html"/><id>https://faustzero.one/post/FZ1-20220915-01x0.html</id><updated>2022-09-15T00:00:00Z</updated><category term="Resource"/><content type="html">&lt;p class=&quot;archived&quot;&gt;// archived from fz1.space, written 2022-09-15. kept as-is.&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;Date-published: &lt;time datetime=&quot;2022-09-15&quot;&gt;2022-09-15&lt;/time&gt;-01x0
-Tags: #Resource #ThinkPad
-&lt;/code&gt;&lt;/pre&gt;
-&lt;hr/&gt;
-&lt;h2 id=&quot;protips&quot;&gt;ProTips:&lt;/h2&gt;
-&lt;p&gt;Don&amp;#8217;t buy anything OTHER THAN IBM&amp;#47;LENOVO ThinkPad T, X, and W&amp;#47;P Series if you want the Real Business Experience™.&lt;br/&gt;
-Some notes:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;ThinkPad originally was from IBM but bought by Lenovo&lt;/li&gt;
-&lt;li&gt;Earlier Lenovo ThinkPad Gen still use the IBM style design, but after XX30 series they are not use it anymore (which received some flaw especially for those who know Old ThinkPad are always better in Build Quality)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id=&quot;why-thinkpad&quot;&gt;Why ThinkPad?&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;Used machines are plentiful and cheap&lt;/li&gt;
-&lt;li&gt;Excellent keyboards, tactile feel and quiet&lt;/li&gt;
-&lt;li&gt;Great durability: magnesium roll cage for structural integrity, with high quality plastic body panels&lt;/li&gt;
-&lt;li&gt;Utilitarian design: e.g. indicator LEDs, 7 row keyboard layout on older models&lt;/li&gt;
-&lt;li&gt;Docking stations that easily turns your laptop into a desktop&lt;/li&gt;
-&lt;li&gt;Easy to repair (most models), upgrade &amp;#38; maintain thanks to readily available service manuals for every model, spare parts easy &amp;#38; cheap to obtain&lt;/li&gt;
-&lt;li&gt;Excellent Linux &amp;#38; *BSD support&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id=&quot;general-recommendation&quot;&gt;General recommendation:&lt;/h2&gt;
-&lt;h3 id=&quot;xx00-series-x200-t400-&quot;&gt;XX00 Series (X200 &amp;#47; T400 )&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;Libreboot Support.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;7 Row Classic Keyboard.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;16:10 Aspect Ratio.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;SATA 2 Speed.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;64Bit 2 Core 2 Thread Intel Core 2 Duo CPU.&lt;br/&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&quot;xx20-series-x220-t420-t520-w520&quot;&gt;XX20 Series (X220 &amp;#47;T420 &amp;#47; T520 &amp;#47;  W520)&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;Coreboot Support.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;7 Row Classic Keyboard (bigger Escape and Delete key).&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;16:9 Screen Aspect Ratio.&lt;/li&gt;
-&lt;li&gt;SATA 3 Speed.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;64Bit 2 Core 4 Thread Intel Core I Gen 2 CPU.&lt;br/&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&quot;xx30-series-x230-t430-t530-w530-my-personal-recommendation&quot;&gt;XX30 Series (X230 &amp;#47; T430 &amp;#47; T530 &amp;#47; W530) [My Personal Recommendation]&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;Coreboot Support (can be flashed without external hardware aka software based, see &lt;a href=&quot;https://1vyra.in/&quot;&gt;1vyrain&lt;/a&gt;.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;Modern ThinkPad Keyboard (can be swapped with XX20 series 7 Row Classic Keyboard).&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;16:9 Screen Aspect Ratio.&lt;/li&gt;
-&lt;li&gt;SATA 3 Speed.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;64Bit 2 Core 4 Thread Intel Core I Gen 3 CPU.&lt;br/&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id=&quot;honorable-mention&quot;&gt;Honorable mention:&lt;/h2&gt;
-&lt;h3 id=&quot;x60-t60-t500&quot;&gt;X60 &amp;#47; T60 &amp;#47; T500&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;Libreboot support (cam be flashed without using external hardware).&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;7 Row Classic Keyboard (little bit more compact than X200).&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;4:3 Aspect Ratio (on T60 there is 2 Option aspect ratio).&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;SATA 1 Speed.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;32Bit 2 Core 2 Thread Intel Core Duo CPU (not Core 2 Duo).&lt;br/&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&quot;x61-t61&quot;&gt;X61 &amp;#47; T61&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;X61 is similar as X60, but now with 64Bit CPU.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;unlike T60, T61 only has 16:10 Screen. &lt;/li&gt;
-&lt;li&gt;SATA 1 Speed (but can be patch it to unlock SATA 2 Speed).&lt;br/&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&quot;w700&quot;&gt;W700&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&amp;#8220;THE &lt;strong&gt;CHAD&lt;/strong&gt; Laptop&amp;#8221;.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;Same generation as XX00 Series.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;17&amp;#8221; 16:10 Screen.&lt;br/&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&quot;w700ds&quot;&gt;W700DS&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&amp;#8220;THE &lt;strong&gt;MEGACHAD&lt;/strong&gt; Laptop&amp;#8221;.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;Same as W700 but has W701DS feature that is:&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;Has Integrated Extended Screen.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;Has Integrated Pen Tablet.&lt;br/&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&quot;w701ds&quot;&gt;W701DS&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&amp;#8220;THE &lt;strong&gt;GIGACHAD&lt;/strong&gt; Laptop&amp;#8221;.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;W701DS is same generation as XX10 Series.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;4 Core 8 Thread CPU.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;17&amp;#8221; 16:10 Screen.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;Has integrated extended screen.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;Has integrated pen tablet.&lt;br/&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&quot;t440p-w540&quot;&gt;T440P &amp;#47; W540&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;No dedicated touchpad button (can be swap mod to use T450 touchpad).&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;64Bit 2 Core 4 Thread Intel I series Gen 4 CPU.&lt;br/&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&quot;w540&quot;&gt;W540&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;Same like T440P but has bigger size and more power.&lt;br/&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&quot;w541&quot;&gt;W541&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;Similar like W540 but has dedicated button touchpad.&lt;br/&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&quot;t480&quot;&gt;T480&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&amp;#8220;The Last Great Modern ThinkPad&amp;#8221;.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;64Bit 4Core 8Thread Intel I series Gen 8 CPU.&lt;br/&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&quot;p50&quot;&gt;P50&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&amp;#8220;THE &lt;strong&gt;MODERN CHAD&lt;/strong&gt; Laptop&amp;#8221;.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;64Bit 4Core 8Thread Intel I series Gen 6.&lt;br/&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&quot;yoga-370&quot;&gt;Yoga 370&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;Cheap Modern Touch screen ThinkPad.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;Has a stylus pen.&lt;br/&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr/&gt;
-&lt;h2 id=&quot;reference&quot;&gt;Reference:&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&quot;https://www.thinkwiki.org/wiki/ThinkWiki&quot;&gt;https:&amp;#47;&amp;#47;www.thinkwiki.org&amp;#47;wiki&amp;#47;ThinkWiki&lt;/a&gt;&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://www.bobble.tech/free-stuff/used-thinkpad-buyers-guide&quot;&gt;https:&amp;#47;&amp;#47;www.bobble.tech&amp;#47;free-stuff&amp;#47;used-thinkpad-buyers-guide&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://boards.4channel.org/g/thread/88542426/tpg-thinkpad-general&quot;&gt;https:&amp;#47;&amp;#47;boards.4channel.org&amp;#47;g&amp;#47;thread&amp;#47;88542426&amp;#47;tpg-thinkpad-general&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://web.archive.org/web/20191208203404/https://contemporary-dad.com/the-best-laptop-for-your-family/&quot;&gt;https:&amp;#47;&amp;#47;web.archive.org&amp;#47;web&amp;#47;20191208203404&amp;#47;https:&amp;#47;&amp;#47;contemporary-dad.com&amp;#47;the-best-laptop-for-your-family&amp;#47;&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://solar.lowtechmagazine.com/2020/12/how-and-why-i-stopped-buying-new-laptops.html&quot;&gt;https:&amp;#47;&amp;#47;solar.lowtechmagazine.com&amp;#47;2020&amp;#47;12&amp;#47;how-and-why-i-stopped-buying-new-laptops.html&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://telegra.ph/Panduan-Singkat-Membeli-ThinkPad-Bekas-12-16&quot;&gt;https:&amp;#47;&amp;#47;telegra.ph&amp;#47;Panduan-Singkat-Membeli-ThinkPad-Bekas-12-16&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://m.kaskus.co.id/thread/58bfc3dbde2cf23c7e8b4570/ltltlt-ibm-lenovo-thinkpad-community-gtgtgt---part-3/&quot;&gt;https:&amp;#47;&amp;#47;m.kaskus.co.id&amp;#47;thread&amp;#47;58bfc3dbde2cf23c7e8b4570&amp;#47;ltltlt-ibm-lenovo-thinkpad-community-gtgtgt---part-3&amp;#47;&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://teddit.net/r/thinkpad&quot;&gt;https:&amp;#47;&amp;#47;teddit.net&amp;#47;r&amp;#47;thinkpad&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://medium.com/@n4ru/the-definitive-t430-modding-guide-3dff3f6a8e2e&quot;&gt;https:&amp;#47;&amp;#47;medium.com&amp;#47;@n4ru&amp;#47;the-definitive-t430-modding-guide-3dff3f6a8e2e&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-</content></entry>
-<entry><title>Why this website is White and Black and Very Dark Grey</title><link href="https://faustzero.one/post/FZ1-20220914-03x0.html"/><id>https://faustzero.one/post/FZ1-20220914-03x0.html</id><updated>2022-09-14T00:00:00Z</updated><category term="Info"/><content type="html">&lt;p class=&quot;archived&quot;&gt;// archived from fz1.space, written 2022-09-14. kept as-is.&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;Date-published: &lt;time datetime=&quot;2022-09-14&quot;&gt;2022-09-14&lt;/time&gt;-03x0
-Tags: #Info
-&lt;/code&gt;&lt;/pre&gt;
-&lt;hr/&gt;
-&lt;h2 id=&quot;the-only-color-use-on-this-website&quot;&gt;The only color use on this website&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;#FFF - aka White&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;#000 - aka Black&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;#111 - aka Very Dark Grey&lt;br/&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id=&quot;why&quot;&gt;Why&lt;/h2&gt;
-&lt;h3 id=&quot;ux-purpose&quot;&gt;UX purpose&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;Black and White are contrast, the color that just work.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;Easy to use, just flip the color to make it contrast.&lt;br/&gt;&lt;/li&gt;
-&lt;li&gt;Accessibility, I know there&amp;#8217;s so many people out there who use display monitor that doesn&amp;#8217;t have (near) perfect color accuracy, however black and white contrast can still just work on those.&lt;br/&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&quot;my-personal-color-livery&quot;&gt;My personal color livery&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;F - Faust&lt;/li&gt;
-&lt;li&gt;0 - Zero&lt;/li&gt;
-&lt;li&gt;1 - One&lt;/li&gt;
-&lt;/ul&gt;
 </content></entry>
 </feed>

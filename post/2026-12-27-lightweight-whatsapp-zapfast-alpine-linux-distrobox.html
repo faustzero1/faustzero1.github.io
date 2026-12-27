@@ -1,0 +1,134 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Lightweight WhatsApp Web Alternative on Alpine Linux: ZapFast | Fauzi Ramadaniza</title>
+<meta name="description" content="I wanted a lighter alternative to WhatsApp Web that would let me check my messages without sitting through its loading screen. I installed ZapFast, an...">
+<link rel="canonical" href="https://faustzero.one/post/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox.html">
+<meta property="og:title" content="A Lightweight WhatsApp Web Alternative on Alpine Linux: ZapFast | Fauzi Ramadaniza">
+<meta property="og:description" content="I wanted a lighter alternative to WhatsApp Web that would let me check my messages without sitting through its loading screen. I installed ZapFast, an...">
+<meta property="og:url" content="https://faustzero.one/post/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox.html">
+<meta property="og:image" content="https://faustzero.one/img/cover/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="FaustZero.One" href="../atom.xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preload" href="../fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="fz">
+<div class="fz-page">
+<header class="top"><a class="brand" href="../"><img src="../img/wordmark-dark.svg" alt="" width="84" height="28">FAUSTZERO.ONE</a>
+<nav class="fz-nav" aria-label="Site"><a href="../">./index</a> <a href="../POST.html" aria-current="page">./POST</a> <a href="../PROJECT.html">./PROJECT</a> <a href="../ABOUT.html">./ABOUT</a> <a href="../CONTACT.html">./CONTACT</a></nav></header>
+<main>
+<div class="wrap"><article class="read">
+<h1 id="linux-a-lightweight-whatsapp-web-alternative-on-alpine-linux-zapfast">A Lightweight WhatsApp Web Alternative on Alpine Linux: ZapFast</h1>
+<pre><code>Date-published: <time datetime="2026-12-27">2026-12-27</time>
+Tags: #Linux
+</code></pre>
+<hr/>
+<blockquote>
+<p><strong>TL;DR:</strong> I wanted a lighter alternative to WhatsApp Web that would let me check my messages without sitting through its loading screen. I installed ZapFast, an unofficial native WhatsApp client, in Archbox on Alpine Linux. With oo7 handling the keyring on the host, it opens my existing chats from dmenu after login.</p>
+</blockquote>
+<h2 id="0x01.-why-whatsapp-web-frustrated-me"><span class="hex">0x01.</span> WHY WHATSAPP WEB FRUSTRATED ME</h2>
+<p>WhatsApp Web feels unnecessarily bloated on my ThinkPad X13.<br/>
+Every time I opened it, I had to sit through the same &#8220;Loading your chats&#8221; screen. Meanwhile, Telegram Desktop could get me straight into my conversations.</p>
+<p>Sometimes I just wanted to read one message. I didn&#8217;t want to keep a browser tab open and wait for it to load my chats again.</p>
+<h2 id="0x02.-why-i-chose-zapfast"><span class="hex">0x02.</span> WHY I CHOSE ZAPFAST</h2>
+<p>I started looking for a lightweight WhatsApp client for Linux. I looked at WhoDat first, but ended up choosing ZapFast. I never installed WhoDat, so I can&#8217;t compare their performance.</p>
+<p>ZapFast is a native Rust application with an egui interface. It connects to WhatsApp as a linked device instead of loading WhatsApp Web in a browser window. That&#8217;s the kind of client I was looking for.</p>
+<h2 id="0x03.-running-zapfast-on-alpine-linux"><span class="hex">0x03.</span> RUNNING ZAPFAST ON ALPINE LINUX</h2>
+<p>I run Alpine Linux with dwm on a ThinkPad X13.<br/>
+Alpine uses musl libc, while the released Linux builds of ZapFast target glibc. The official installer doesn&#8217;t support apk natively.</p>
+<p>I considered trying gcompat or compiling ZapFast against musl. I didn&#8217;t test either. I already had an Arch Linux container called <code>archbox</code> for glibc applications, so I used it rather than adding another layer.</p>
+<p>ZapFast still runs as a native GUI application on my desktop. The executable runs inside the Arch container, not directly against the host&#8217;s musl libc.</p>
+<p>Enter the existing Arch Distrobox container from the Alpine host:</p>
+<pre><code class="language-sh">distrobox enter archbox
+</code></pre>
+<p>Inside Archbox, I used the installation command from the official ZapFast project:</p>
+<pre><code class="language-sh">curl -fsSL https:&#47;&#47;zapfast.rocks&#47;install | sh
+</code></pre>
+<p>The installer configures the project&#8217;s signed package repository and installs ZapFast using the distribution&#8217;s package manager. That means I can update it through pacman along with my other Archbox packages.</p>
+<p>I kept the package-manager installation instead of using an AppImage. The latter needs a new download for updates and doesn&#8217;t solve the question of native musl compatibility.</p>
+<p>Start the application from inside Archbox:</p>
+<pre><code class="language-sh">zapfast
+</code></pre>
+<p>The window opened on my dwm desktop, but I couldn&#8217;t link my phone yet.</p>
+<h2 id="0x04.-the-keyring-problem"><span class="hex">0x04.</span> THE KEYRING PROBLEM</h2>
+<p>The first error was:</p>
+<pre><code class="language-text">org.freedesktop.DBus.Error.ServiceUnknown:
+The name org.freedesktop.secrets was not provided by any .service files
+</code></pre>
+<p><img src="../img/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox/secret-service-missing.webp" alt="ZapFast startup fails because org.freedesktop.secrets is unavailable on the session bus" width="1920" height="1080" loading="lazy" style="height:auto;border:1px solid #333"></p>
+<p>ZapFast encrypts its local archive and saves the archive key in the operating system&#8217;s keyring. On Linux, it accesses the keyring through D-Bus Secret Service.</p>
+<p>I first installed GNOME Keyring on my Alpine host. The password prompts kept coming back, even after I closed ZapFast and tried <code>pkill gnome-keyring</code>. They kept stealing focus in dwm, so I removed the package.</p>
+<p>Even uninstalling it left its daemon running in my desktop session. ZapFast now failed to save its archive key:</p>
+<p><img src="../img/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox/secret-service-api-error.webp" alt="ZapFast cannot save the archive key because the Secret Service API returns no result" width="1920" height="1080" loading="lazy" style="height:auto;border:1px solid #333"></p>
+<p>After switching to oo7, I ran into another issue: installing just <code>oo7-server</code> and <code>oo7-pam</code> on Alpine v3.25 didn&#8217;t install the helper needed to pass my TTY login password to the daemon on a cold boot.</p>
+<p>The remaining error looked alarming:</p>
+<pre><code class="language-text">The archive is encrypted but its OS keyring key is missing.
+Restore the original keyring; the archive has not been changed.
+</code></pre>
+<p><img src="../img/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox/archive-key-missing.webp" alt="ZapFast reports a missing archive key after reboot while the keyring is locked" width="1920" height="1080" loading="lazy" style="height:auto;border:1px solid #333"></p>
+<p>I did not reset the archive. The keyring was locked. Logging in again on TTY2 unlocked oo7 while dwm was still running on TTY1, and my chats came back. The same problem returned after a reboot.</p>
+<p>The missing helper belonged to the parent oo7 package in Alpine v3.25&#8217;s <code>0.7.3-r0</code> build. I installed the parent package on the host:</p>
+<pre><code class="language-sh">doas apk add oo7
+</code></pre>
+<p>That installed the missing PAM login helper. I rebooted and started dwm normally, with the oo7 daemon already configured in my X session.</p>
+<p>For the commands, package ownership checks and the PAM troubleshooting, see my <a href="2026-12-27-oo7-gnome-keyring-alpine-linux-pam.html">oo7 on Alpine Linux post</a>.</p>
+<h2 id="0x05.-my-current-setup"><span class="hex">0x05.</span> MY CURRENT SETUP</h2>
+<p>I don&#8217;t want to enter Archbox every time I need to check a message.</p>
+<p>Inside Archbox, I exported the installed binary to my local bin directory:</p>
+<pre><code class="language-sh">distrobox-export --bin &#47;usr&#47;bin&#47;zapfast --export-path ~&#47;.local&#47;bin
+</code></pre>
+<p>Distrobox creates a wrapper on the host that enters the container and launches the application. As long as <code>~&#47;.local&#47;bin</code> is in my desktop session&#8217;s PATH, dmenu can find it just like my other commands.</p>
+<p>Now I can type <code>zapfast</code> in dmenu and open it directly.</p>
+<p>After the final reboot, I logged into my TTY, ran <code>startx</code>, and opened ZapFast.<br/>
+My existing chats appeared without asking me for another password.</p>
+<p><img src="../img/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox/zapfast-success-redacted.webp" alt="ZapFast running on Alpine Linux with dwm after the fix; chat content and identities redacted" width="1920" height="1080" loading="lazy" style="height:auto;border:1px solid #333"></p>
+<p>The chat list and conversation contents are redacted in this screenshot.</p>
+<p>I haven&#8217;t measured startup time or RAM usage against WhatsApp Web, tested a native musl build, or compared it with WhoDat on this laptop. For now, this is the installation I actually use.</p>
+<p>ZapFast is unofficial and the login screen warns that using it may be against WhatsApp&#8217;s terms of service. I also use Distrobox for compatibility, not as a security sandbox. The app still has access to the host resources shared with the container, including my desktop session bus.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://zapfast.rocks/">ZapFast</a></li>
+<li><a href="https://zapfast.rocks/download/">ZapFast downloads and Linux installation options</a></li>
+<li><a href="https://zapfast.rocks/settings-and-files/">ZapFast settings and files</a></li>
+<li><a href="https://distrobox.it/">Distrobox</a></li>
+</ul>
+<p>Keep Moving Forward.</p>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="2026-12-27-oo7-gnome-keyring-alpine-linux-pam.html">GNOME Keyring Alternative on Alpine Linux: oo7 + PAM Auto-Unlock</a></li>
+</ul>
+<p class="back"><a href="../POST.html">&lt;&lt; RETURN TO LOGS</a> <a href="https://github.com/faustzero1/faustzero1.github.io/blob/master/_src/post/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox.md">./markdown</a></p>
+</article></div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "A Lightweight WhatsApp Web Alternative on Alpine Linux: ZapFast",
+  "description": "I wanted a lighter alternative to WhatsApp Web that would let me check my messages without sitting through its loading screen. I installed ZapFast, an...",
+  "author": { "@type": "Person", "name": "Fauzi Ramadaniza", "url": "https://faustzero.one/" },
+  "datePublished": "2026-12-27",
+  "image": "https://faustzero.one/img/cover/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox.png",
+  "mainEntityOfPage": "https://faustzero.one/post/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox.html"
+}
+</script>
+</main>
+<footer class="sig">
+<div class="lockup"><img src="../img/lockup-rocky.svg" alt="Mountain ridge with one red flank"><p class="wm">FAUSTZERO.ONE</p><p class="mt">Keep Moving Forward.</p></div>
+<p class="legal"><span>No JavaScript. No trackers.</span> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC-BY-NC-SA-4.0</a> <a href="https://codeberg.org/faustzero1/pages">./source</a> <a href="../atom.xml">./atom.xml</a> <a href="../COLOPHON.html">./COLOPHON</a></p>
+</footer>
+</div>
+</body>
+</html>
