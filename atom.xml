@@ -6,6 +6,140 @@
 <id>https://faustzero.one/</id>
 <updated>2026-12-27T00:00:00Z</updated>
 <author><name>Fauzi Ramadaniza</name></author>
+<entry><title>How I Installed ArtCraft on Alpine Linux with Distrobox</title><link href="https://faustzero.one/post/2026-12-27-artcraft-alpine-linux-distrobox.html"/><id>https://faustzero.one/post/2026-12-27-artcraft-alpine-linux-distrobox.html</id><updated>2026-12-27T00:00:00Z</updated><category term="Linux"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: &lt;time datetime=&quot;2026-12-27&quot;&gt;2026-12-27&lt;/time&gt;
+Tags: #Linux
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; I moved ArtCraft Launcher from Flatpak to my existing Arch Linux Distrobox on Alpine Linux. The launcher downloaded the apps but failed to install them with error 127 because of shell and Polkit issues inside the container. I installed the downloaded Arch packages with pacman instead.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;0x01.-why-distrobox&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x01.&lt;/span&gt; WHY DISTROBOX?&lt;/h2&gt;
+&lt;p&gt;I wanted to try ArtCraft on my ThinkPad X13, mostly PhotoCraft for image editing and FigCraft for interface design.&lt;br/&gt;
+My daily driver is Alpine Linux with musl, OpenRC, BusyBox and dwm.&lt;/p&gt;
+&lt;p&gt;ArtCraft distributes its launcher in several Linux package formats. I initially downloaded the official Flatpak bundle and installed it with &lt;code&gt;flatpak install&lt;/code&gt;. Along with the launcher came a set of system-wide Flatpak runtimes.&lt;/p&gt;
+&lt;p&gt;I already had an Arch Linux Distrobox container called &lt;code&gt;archbox&lt;/code&gt;, running on rootless Podman. I use it for applications that need a glibc environment. Rather than maintain another set of runtimes for ArtCraft, I decided to reuse it.&lt;/p&gt;
+&lt;p&gt;I considered AppImage and the tarball as well. An Arch package made more sense for this setup because pacman tracks the installed files and can manage declared dependencies. With a standalone tarball I would have to manage those files myself, and an AppImage would mean managing another executable separately.&lt;/p&gt;
+&lt;p&gt;I also considered an AUR installation through yay, but dropped the idea before trying it. I didn&amp;#8217;t want to spend time compiling Rust crates when upstream already provided prebuilt packages. An AUR package that repackages a prebuilt binary would be a different option, but I didn&amp;#8217;t verify one.&lt;/p&gt;
+&lt;p&gt;First, I removed the system-wide ArtCraft Flatpak on the Alpine host:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;flatpak uninstall --system ai.storyteller.artcraft-launcher
+flatpak uninstall --system --unused
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Both operations completed successfully. The second command removed six unused runtime refs, including the Freedesktop platform, graphics extensions, locale and additional codecs.&lt;/p&gt;
+&lt;p&gt;My Steam and Minecraft Bedrock Launcher Flatpaks were installed at user scope, so I left them alone. I didn&amp;#8217;t remove the ArtCraft remote itself or uninstall Flatpak.&lt;/p&gt;
+&lt;p&gt;I haven&amp;#8217;t benchmarked the disk footprint, startup time or memory usage of either installation. Reusing Archbox was a packaging decision for my existing setup, not proof that Distrobox is always lighter than Flatpak.&lt;/p&gt;
+&lt;h2 id=&quot;0x02.-installing-the-launcher&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x02.&lt;/span&gt; INSTALLING THE LAUNCHER&lt;/h2&gt;
+&lt;p&gt;I downloaded the prebuilt Arch package for ArtCraft Launcher 0.21.3 from the &lt;a href=&quot;https://getartcraft.com/linux&quot;&gt;official Linux downloads page&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;I could have used the upstream package repository instead, but I didn&amp;#8217;t want to configure another repository and its signing key just for this suite. This means pacman will not automatically fetch new ArtCraft releases from that repository when I run &lt;code&gt;pacman -Syu&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Enter Archbox from the Alpine host:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;distrobox enter archbox
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;From the directory containing the downloaded package, I installed the launcher inside Archbox:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;sudo pacman -U artcraft-launcher-0.21.3-linux-x86_64.pkg.tar.zst
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Unlike building from Rust source, this installs the already compiled package. Pacman handles the package inside Archbox; apk on the Alpine host remains untouched.&lt;/p&gt;
+&lt;p&gt;Still inside Archbox, I exported the launcher binary so I could open it from dmenu:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;distrobox-export --bin &amp;#47;usr&amp;#47;bin&amp;#47;artcraft-launcher --export-path ~&amp;#47;.local&amp;#47;bin
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Distrobox creates a wrapper in my local bin directory that launches the executable inside the container. With that directory in my desktop session&amp;#8217;s PATH, I can run &lt;code&gt;artcraft-launcher&lt;/code&gt; from dmenu.&lt;/p&gt;
+&lt;p&gt;The launcher opened normally. The problem started when I tried to install the apps themselves.&lt;/p&gt;
+&lt;h2 id=&quot;0x03.-troubleshooting-error-127&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x03.&lt;/span&gt; TROUBLESHOOTING ERROR 127&lt;/h2&gt;
+&lt;p&gt;Both PhotoCraft and FigCraft failed with the same message:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-text&quot;&gt;the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-27-artcraft-alpine-linux-distrobox/photocraft-install-error.webp&quot; alt=&quot;ArtCraft Launcher reports installer error 127 while installing PhotoCraft 0.24.6&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-27-artcraft-alpine-linux-distrobox/figcraft-install-error.webp&quot; alt=&quot;FigCraft 0.21.0 fails to install with the same error 127&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;I started by checking whether &lt;code&gt;pkexec&lt;/code&gt; was available inside Archbox. Polkit is used by desktop applications to request authorization for privileged operations; &lt;code&gt;pkexec&lt;/code&gt; runs a program as another user after authorization.&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (Archbox)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; command -v pkexec
+/usr/sbin/pkexec
+&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; pkexec --disable-internal-agent /usr/bin/id
+The value for the SHELL variable was not found in the /etc/shells file
+
+This incident has been reported.
+&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; echo $?
+127
+&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; sudo id
+uid=0(root) gid=0(root) groups=0(root)&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;The executable existed, but it rejected the shell environment before it could request authorization. The exit code matched the launcher&amp;#8217;s error. Meanwhile, sudo worked inside the container.&lt;/p&gt;
+&lt;p&gt;Next, I checked the launcher log. These were the relevant download and failure lines (excerpted; the local home path is shortened):&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (Archbox)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; tail -n 60 ~/.local/share/artcraft-launcher/logs/artcraft-launcher.log
+[2026-12-27T10:17:23Z INFO  artcraft_launcher_native::install] PhotoCraft: download ready (~/.cache/artcraft-launcher/downloads/photocraft-0.24.6-linux-x86_64.pkg.tar.zst), running installer...
+[2026-12-27T10:17:23Z ERROR artcraft_launcher_native::install] PhotoCraft: installation failed: the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+[2026-12-27T10:18:19Z INFO  artcraft_launcher_native::install] FigCraft: download ready (~/.cache/artcraft-launcher/downloads/figcraft-0.21.0-linux-x86_64.pkg.tar.zst), running installer...
+[2026-12-27T10:18:19Z ERROR artcraft_launcher_native::install] FigCraft: installation failed: the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;The downloads had already completed. The failure happened during the system installation, not during the download.&lt;/p&gt;
+&lt;p&gt;I checked the shell variable against the allowed shells inside Archbox:&lt;/p&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (Archbox)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; echo &quot;$SHELL&quot;
+/usr/sbin/sh
+&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; cat /etc/shells
+&lt;span class=&quot;c&quot;&gt;# Pathnames of valid login shells.&lt;/span&gt;
+&lt;span class=&quot;c&quot;&gt;# See shells(5) for details.&lt;/span&gt;
+
+/bin/sh
+/bin/bash
+/bin/rbash
+/usr/bin/sh
+/usr/bin/bash
+/usr/bin/rbash
+/usr/bin/systemd-home-fallback-shell
+&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; SHELL=/bin/bash pkexec --disable-internal-agent /usr/bin/id
+Error getting authority: Error initializing authority: Could not connect: No such file or directory&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;My environment had &lt;code&gt;SHELL=&amp;#47;usr&amp;#47;sbin&amp;#47;sh&lt;/code&gt;, which wasn&amp;#8217;t listed in the container&amp;#8217;s &lt;code&gt;&amp;#47;etc&amp;#47;shells&lt;/code&gt;. Overriding it with &lt;code&gt;&amp;#47;bin&amp;#47;bash&lt;/code&gt; got past the first error, but exposed another one: pkexec could not connect to the Polkit authority.&lt;/p&gt;
+&lt;p&gt;I found a similar error in &lt;a href=&quot;https://github.com/89luca89/distrobox/issues/350&quot;&gt;Distrobox issue #350&lt;/a&gt;, where the maintainer discussed the need for a separate D-Bus setup for Polkit inside a container.&lt;/p&gt;
+&lt;p&gt;By then I had already installed PhotoCraft and FigCraft from the cache, as described in the next section. I still wanted the GUI installation to work, so I tried opening the launcher with the shell override:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;SHELL=&amp;#47;bin&amp;#47;bash &amp;#47;usr&amp;#47;bin&amp;#47;artcraft-launcher
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;WordCraft still failed to install.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-27-artcraft-alpine-linux-distrobox/wordcraft-install-error.webp&quot; alt=&quot;WordCraft 0.22.0 installation still fails after launching ArtCraft with SHELL set to Bash&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;My exported launcher wrapper already looked like this:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;#!&amp;#47;bin&amp;#47;sh
+exec distrobox-enter --name archbox -- \
+    env SHELL=&amp;#47;bin&amp;#47;bash &amp;#47;usr&amp;#47;bin&amp;#47;artcraft-launcher &quot;$@&quot;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The override was already being passed to the launcher inside Archbox. Retrying from the exported launcher didn&amp;#8217;t solve the remaining authorization problem either.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-27-artcraft-alpine-linux-distrobox/launcher-retry-error.webp&quot; alt=&quot;ArtCraft Launcher still reports error 127 when retrying WordCraft from the app catalog&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;At this point I knew that the GUI installer was failing, sudo was working, and the downloaded packages were still in the cache. I didn&amp;#8217;t need to solve the entire Polkit setup to install the apps.&lt;/p&gt;
+&lt;h2 id=&quot;0x04.-installing-from-the-cache&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x04.&lt;/span&gt; INSTALLING FROM THE CACHE&lt;/h2&gt;
+&lt;p&gt;I went back to the terminal inside Archbox and reused the packages downloaded by ArtCraft Launcher:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;cd ~&amp;#47;.cache&amp;#47;artcraft-launcher&amp;#47;downloads
+sudo pacman -U \
+    photocraft-0.24.6-linux-x86_64.pkg.tar.zst \
+    figcraft-0.21.0-linux-x86_64.pkg.tar.zst
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Both installations worked.&lt;br/&gt;
+Pacman installed the prebuilt Arch packages directly through sudo.&lt;/p&gt;
+&lt;p&gt;After the shell override failed with WordCraft, I repeated the same cache-based installation for WordCraft 0.22.0.&lt;/p&gt;
+&lt;p&gt;The launcher had handled the download. I was using the cached package instead of its privileged installation step.&lt;/p&gt;
+&lt;p&gt;For subsequent releases, I can inspect the cache with:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-sh&quot;&gt;ls -lh ~&amp;#47;.cache&amp;#47;artcraft-launcher&amp;#47;downloads&amp;#47;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then install the specific upstream package with &lt;code&gt;sudo pacman -U&lt;/code&gt; from inside Archbox, using its actual filename. The versions above are the ones from this troubleshooting session, not universal filenames for future releases.&lt;/p&gt;
+&lt;h2 id=&quot;0x05.-the-result&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x05.&lt;/span&gt; THE RESULT&lt;/h2&gt;
+&lt;p&gt;ArtCraft Launcher recognized all three apps after the manual installations. PhotoCraft 0.24.6 and FigCraft 0.21.0 now had Open buttons, and WordCraft 0.22.0 showed its installed version.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-27-artcraft-alpine-linux-distrobox/launcher-installed-apps.webp&quot; alt=&quot;ArtCraft Launcher recognizes the installed FigCraft, PhotoCraft and WordCraft packages&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;I opened FigCraft and created a rectangle in a new design file:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-27-artcraft-alpine-linux-distrobox/figcraft-home.webp&quot; alt=&quot;FigCraft home screen running on Alpine Linux with dwm through Archbox&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-27-artcraft-alpine-linux-distrobox/figcraft-canvas.webp&quot; alt=&quot;FigCraft editor with a rectangle on a new design canvas&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;I also opened PhotoCraft and created a blank 1920 by 1080 canvas:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-27-artcraft-alpine-linux-distrobox/photocraft-canvas.webp&quot; alt=&quot;PhotoCraft editor with a blank 1920 by 1080 document running through Archbox&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;I verified WordCraft&amp;#8217;s installation in the launcher, but haven&amp;#8217;t tested its editor yet. I also haven&amp;#8217;t tested every feature or file format in either of the other apps.&lt;/p&gt;
+&lt;p&gt;This isn&amp;#8217;t a complete fix for Polkit, and the graphical installation button still doesn&amp;#8217;t work in my setup.&lt;br/&gt;
+For now, I can use the launcher to browse and download new releases, then install the cached packages through pacman when needed. I haven&amp;#8217;t tested an actual update yet.&lt;/p&gt;
+&lt;p&gt;If I decide that fully automatic updates are worth setting up a separate repository later, I can revisit that option. For now, the applications I wanted are installed in my existing Archbox without compiling them from source or changing my Alpine host&amp;#8217;s authentication setup.&lt;/p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://getartcraft.com/&quot;&gt;ArtCraft&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://getartcraft.com/linux&quot;&gt;ArtCraft Linux downloads&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/storytold/craft-launcher/blob/main/README.md&quot;&gt;ArtCraft Launcher source&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/89luca89/distrobox/issues/350&quot;&gt;Distrobox: Polkit issue #350&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://distrobox.it/usage/distrobox-export/&quot;&gt;Distrobox export documentation&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://man.archlinux.org/man/pkexec.1&quot;&gt;pkexec manual&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://docs.flatpak.org/en/latest/using-flatpak.html&quot;&gt;Using Flatpak&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
 <entry><title>A Lightweight WhatsApp Web Alternative on Alpine Linux: ZapFast</title><link href="https://faustzero.one/post/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox.html"/><id>https://faustzero.one/post/2026-12-27-lightweight-whatsapp-zapfast-alpine-linux-distrobox.html</id><updated>2026-12-27T00:00:00Z</updated><category term="Linux"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: &lt;time datetime=&quot;2026-12-27&quot;&gt;2026-12-27&lt;/time&gt;
 Tags: #Linux
 &lt;/code&gt;&lt;/pre&gt;
@@ -1597,23 +1731,5 @@ ByHarry Guinness - lifehacker article&lt;/li&gt;
 &lt;li&gt;&lt;a href=&quot;https://www.namecheap.com/domains/registration/gtld/space/&quot;&gt;https:&amp;#47;&amp;#47;www.namecheap.com&amp;#47;domains&amp;#47;registration&amp;#47;gtld&amp;#47;space&amp;#47;&lt;/a&gt; - Why choose a .SPACE domain? - namecheap article&lt;/li&gt;
 &lt;li&gt;&lt;a href=&quot;https://www.namecheap.com/blog/https-secure-your-site-and-boost-your-seo/&quot;&gt;https:&amp;#47;&amp;#47;www.namecheap.com&amp;#47;blog&amp;#47;https-secure-your-site-and-boost-your-seo&amp;#47;&lt;/a&gt; - HTTPS: Secure Your Site and Boost Your SEO - namecheap article by Jackie Dana&lt;/li&gt;
 &lt;/ul&gt;
-</content></entry>
-<entry><title>Touch typing - Learn to type Quickly and Efficiently with TypingClub</title><link href="https://faustzero.one/post/FZ1-20220925-02x0.html"/><id>https://faustzero.one/post/FZ1-20220925-02x0.html</id><updated>2022-09-25T00:00:00Z</updated><category term="Resource"/><content type="html">&lt;p class=&quot;archived&quot;&gt;// archived from fz1.space, written 2022-09-25. kept as-is.&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;Date: &lt;time datetime=&quot;2022-09-25&quot;&gt;2022-09-25&lt;/time&gt;-02x0
-Tags: #Resource #Typing #Keyboard
-&lt;/code&gt;&lt;/pre&gt;
-&lt;hr/&gt;
-&lt;h2 id=&quot;typingclub&quot;&gt;TypingClub&lt;/h2&gt;
-&lt;p&gt;&lt;a href=&quot;https://www.typingclub.com/&quot;&gt;https:&amp;#47;&amp;#47;www.typingclub.com&amp;#47;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;A Webapps Website to learn &lt;strong&gt;Touch typing&lt;/strong&gt; for &lt;em&gt;free&lt;/em&gt; (as in Gratis).
-Features:  &lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Interactive UX Gamification
-Play&lt;/li&gt;
-&lt;li&gt;Free (as in Gratis)
-Be aware this site run non-free JavaScript (That is might be include Tracker, malicious CDN). 
-use &lt;a href=&quot;https://ublockorigin.com/&quot;&gt;uBlock Origin&lt;/a&gt; to block that malicious content.&lt;br/&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Anyway, I think we should make this kind of program (that is interactive and useful) but with 100% Free Software + Run Offline + small codebase but usable&lt;/p&gt;
 </content></entry>
 </feed>
