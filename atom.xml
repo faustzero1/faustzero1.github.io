@@ -4,8 +4,32 @@
 <link href="https://faustzero.one/"/>
 <link rel="self" href="https://faustzero.one/atom.xml"/>
 <id>https://faustzero.one/</id>
-<updated>2026-12-27T00:00:00Z</updated>
+<updated>2026-12-29T00:00:00Z</updated>
 <author><name>Fauzi Ramadaniza</name></author>
+<entry><title>Workout Log: Wednesday, 2026-12-29</title><link href="https://faustzero.one/post/2026-12-29-workout-log.html"/><id>https://faustzero.one/post/2026-12-29-workout-log.html</id><updated>2026-12-29T00:00:00Z</updated><category term="WorkoutLogs"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: &lt;time datetime=&quot;2026-12-29&quot;&gt;2026-12-29&lt;/time&gt;
+Tags: #WorkoutLogs
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;workout.faustzero.one&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;🔱 WORKOUT LOG // 2026-12-29 TUE
+GYM v4.3 - W4/4 DELOAD - SQUAT DOMINION
+
+CORE 4/5
+✅ Warm-up - 5 min + ramp sets
+✅ Barbell Back Squat - 2x4-6, heavy
+    80×6  80×6
+✅ Romanian Deadlift - 2x6-8
+    80×8  80×8
+✅ Bulgarian Split Squat - 2x8-12, to failure 🏆PR
+    25×12  25×12
+⬜ Hamstring Curl - 2x10-15, to failure
+
+Notes: not doing the hamstring curl because there is no hamstring curl machine available
+and beside I feels like I'm about to vomit at the end of this gym session
+Streak 2d&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-29-workout-log/gym-1.webp&quot; alt=&quot;Gym at night - 1&quot; width=&quot;1080&quot; height=&quot;1440&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;
+&lt;img src=&quot;https://faustzero.one/img/2026-12-29-workout-log/gym-2.webp&quot; alt=&quot;Gym at night - 2&quot; width=&quot;1080&quot; height=&quot;1440&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
 <entry><title>How I Installed ArtCraft on Alpine Linux with Distrobox</title><link href="https://faustzero.one/post/2026-12-27-artcraft-alpine-linux-distrobox.html"/><id>https://faustzero.one/post/2026-12-27-artcraft-alpine-linux-distrobox.html</id><updated>2026-12-27T00:00:00Z</updated><category term="Linux"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: &lt;time datetime=&quot;2026-12-27&quot;&gt;2026-12-27&lt;/time&gt;
 Tags: #Linux
 &lt;/code&gt;&lt;/pre&gt;
@@ -1702,34 +1726,5 @@ JustWorksRepairing = always
 &lt;h2 id=&quot;0x07.-note-to-self&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x07.&lt;/span&gt; NOTE TO SELF&lt;/h2&gt;
 &lt;p&gt;The log named the broken side in one line, and I went and edited the BlueZ config anyway. Next time Bluetooth audio fails, read the bluetoothd log first, and check the audio side (PipeWire and WirePlumber) before touching &lt;code&gt;main.conf&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;Keep Moving Forward.&lt;/p&gt;
-</content></entry>
-<entry><title>I decide to buy my personal domain (fz1.space)</title><link href="https://faustzero.one/post/FZ1-20221002-01x0.html"/><id>https://faustzero.one/post/FZ1-20221002-01x0.html</id><updated>2022-10-02T00:00:00Z</updated><category term="Info"/><content type="html">&lt;p class=&quot;archived&quot;&gt;// archived from fz1.space, written 2022-10-02. kept as-is.&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;Date-published: &lt;time datetime=&quot;2022-10-02&quot;&gt;2022-10-02&lt;/time&gt;-01x0
-Tags: #Info #Domain #Website #SelfDevelopment
-&lt;/code&gt;&lt;/pre&gt;
-&lt;hr/&gt;
-&lt;h2 id=&quot;why&quot;&gt;Why&lt;/h2&gt;
-&lt;p&gt;As I say before, I don&amp;#8217;t have plan to buy domain.&lt;br/&gt;
-Then I change #SelfDevelopment&lt;br/&gt;
-Getting a personal domain will gain your more Authority and also SEO of your website.&lt;br/&gt;
-And I need that, however the hosting are still on codeberg and I always give the Credit for that (Hosted on Codeberg).  &lt;/p&gt;
-&lt;h2 id=&quot;fz1.space&quot;&gt;fz1.space&lt;/h2&gt;
-&lt;p&gt;Alhamdullilah I get this domain pretty cheap.&lt;br/&gt;
-It&amp;#8217;s the cheapest but also the most the most appealing I get from niagahoster &amp;#47; namecheap.  &lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;15ribu udah dapet domain murmer + URL pendek njir.
---------------------------------------------------
-
-*Filthy Acts at a Reasonable Price
-~Funny Valentine
-&lt;/code&gt;&lt;/pre&gt;
-&lt;hr/&gt;
-&lt;p&gt;Reference:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&quot;https://landchad.net/basic/domain/&quot;&gt;https:&amp;#47;&amp;#47;landchad.net&amp;#47;basic&amp;#47;domain&amp;#47;&lt;/a&gt; - Get a Domain Name - landchad.net article &lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://lifehacker.com/why-its-worth-it-to-purchase-your-own-domain-name-5958893&quot;&gt;https:&amp;#47;&amp;#47;lifehacker.com&amp;#47;why-its-worth-it-to-purchase-your-own-domain-name-5958893&lt;/a&gt; - Why it&amp;#8217;s Worth it to Purchase Your Own Domain Name
-ByHarry Guinness - lifehacker article&lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://www.namecheap.com/domains/registration/gtld/space/&quot;&gt;https:&amp;#47;&amp;#47;www.namecheap.com&amp;#47;domains&amp;#47;registration&amp;#47;gtld&amp;#47;space&amp;#47;&lt;/a&gt; - Why choose a .SPACE domain? - namecheap article&lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://www.namecheap.com/blog/https-secure-your-site-and-boost-your-seo/&quot;&gt;https:&amp;#47;&amp;#47;www.namecheap.com&amp;#47;blog&amp;#47;https-secure-your-site-and-boost-your-seo&amp;#47;&lt;/a&gt; - HTTPS: Secure Your Site and Boost Your SEO - namecheap article by Jackie Dana&lt;/li&gt;
-&lt;/ul&gt;
 </content></entry>
 </feed>
