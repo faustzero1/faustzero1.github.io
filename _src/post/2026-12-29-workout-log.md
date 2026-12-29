@@ -22,7 +22,7 @@ CORE 4/5
 
 Notes: not doing the hamstring curl because there is no hamstring curl machine available
 and beside I feels like I'm about to vomit at the end of this gym session
-Streak 2d</div></div>
+Streak 1d</div></div>
 
 <img src="../img/2026-12-29-workout-log/gym-1.webp" alt="Gym at night - 1" width="1080" height="1440" loading="lazy" style="height:auto;border:1px solid #333">
 <img src="../img/2026-12-29-workout-log/gym-2.webp" alt="Gym at night - 2" width="1080" height="1440" loading="lazy" style="height:auto;border:1px solid #333">
