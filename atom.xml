@@ -4,8 +4,30 @@
 <link href="https://faustzero.one/"/>
 <link rel="self" href="https://faustzero.one/atom.xml"/>
 <id>https://faustzero.one/</id>
-<updated>2026-12-30T00:00:00Z</updated>
+<updated>2026-12-31T00:00:00Z</updated>
 <author><name>Fauzi Ramadaniza</name></author>
+<entry><title>Workout Log: Thursday, 2026-12-31</title><link href="https://faustzero.one/post/2026-12-31-workout-log.html"/><id>https://faustzero.one/post/2026-12-31-workout-log.html</id><updated>2026-12-31T00:00:00Z</updated><category term="WorkoutLogs"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: &lt;time datetime=&quot;2026-12-31&quot;&gt;2026-12-31&lt;/time&gt;
+Tags: #WorkoutLogs
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;workout.faustzero.one&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;🔱 WORKOUT LOG // 2026-12-31 THU
+FIELD v4.3 - W4/4 DELOAD - RING FORGE
+
+CORE 4/5
+✅ Warm-up - 5 min rope + scap work
+✅ Ring Dip - 2x6-10, to failure
+    bw×10  bw×10
+✅ Ring Row / Ring Arc Row - 2x8-12, to failure
+    bw×12  bw×12
+✅ Ring Pull-Up / Ring Chin-Up - 2x5-8, to failure
+    bw×5  bw×4
+⬜ Ring Curl + Ring Triceps Extension - 2x8-15, to failure
+
+BW: 74.3 kg
+Streak 3d&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-29-workout-log/ring.webp&quot; alt=&quot;ring workout&quot; width=&quot;1080&quot; height=&quot;1440&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
 <entry><title>Workout Log: Wednesday, 2026-12-30</title><link href="https://faustzero.one/post/2026-12-30-workout-log.html"/><id>https://faustzero.one/post/2026-12-30-workout-log.html</id><updated>2026-12-30T00:00:00Z</updated><category term="WorkoutLogs"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: &lt;time datetime=&quot;2026-12-30&quot;&gt;2026-12-30&lt;/time&gt;
 Tags: #WorkoutLogs
 &lt;/code&gt;&lt;/pre&gt;
@@ -1476,96 +1498,6 @@ distrobox enter archbox
 &lt;li&gt;&lt;a href=&quot;https://manpages.debian.org/unstable/libpam-elogind/pam_elogind.8.en.html&quot;&gt;pam_elogind(8)&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href=&quot;https://metrolist.cc&quot;&gt;Metrolist&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
-</content></entry>
-<entry><title>My offline password manager setup: KeePassXC + KeePassDX</title><link href="https://faustzero.one/post/2026-12-15-keepassxc-offline-password-manager.html"/><id>https://faustzero.one/post/2026-12-15-keepassxc-offline-password-manager.html</id><updated>2026-12-15T00:00:00Z</updated><category term="Security"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: &lt;time datetime=&quot;2026-12-15&quot;&gt;2026-12-15&lt;/time&gt;
-Tags: #Security
-&lt;/code&gt;&lt;/pre&gt;
-&lt;hr/&gt;
-&lt;h2 id=&quot;0x01.-one-file&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x01.&lt;/span&gt; ONE FILE&lt;/h2&gt;
-&lt;p&gt;All my passwords live in one encrypted &lt;code&gt;.kdbx&lt;/code&gt; file. On my laptop (Alpine Linux, ThinkPad X13) I open it with KeePassXC. On my Android phone I open the same file with KeePassDX.&lt;/p&gt;
-&lt;p&gt;No account to create, no vault sitting on someone else&amp;#8217;s server, no subscription. $0.&lt;/p&gt;
-&lt;h2 id=&quot;0x02.-why-local&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x02.&lt;/span&gt; WHY LOCAL&lt;/h2&gt;
-&lt;p&gt;In February 2026, researchers from ETH Zurich tested cloud password managers under one assumption: the server is already controlled by an attacker. They found 12 attack scenarios in Bitwarden, 7 in LastPass and 6 in Dashlane (&lt;a href=&quot;https://www.paubox.com/blog/vulnerabilities-found-in-major-password-managers-expose-user-vaults&quot;&gt;source&lt;/a&gt;).&lt;/p&gt;
-&lt;p&gt;A local file removes that whole class of attack. There is no server to take over.&lt;/p&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th&gt;&lt;/th&gt;
-&lt;th&gt;Google PM&lt;/th&gt;
-&lt;th&gt;Bitwarden&lt;/th&gt;
-&lt;th&gt;KeePassXC&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;Server&lt;/td&gt;
-&lt;td&gt;Google&amp;#8217;s&lt;/td&gt;
-&lt;td&gt;Bitwarden&amp;#8217;s&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;none&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Account&lt;/td&gt;
-&lt;td&gt;Google account&lt;/td&gt;
-&lt;td&gt;required&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;not needed&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Open source&lt;/td&gt;
-&lt;td&gt;no&lt;/td&gt;
-&lt;td&gt;yes&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;yes&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Price&lt;/td&gt;
-&lt;td&gt;$0&lt;/td&gt;
-&lt;td&gt;free, paid Premium&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;$0&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Format&lt;/td&gt;
-&lt;td&gt;CSV export&lt;/td&gt;
-&lt;td&gt;CSV &amp;#47; JSON export&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;KDBX, open format&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;Bitwarden is still a good choice if you need to share a vault with family or a team. For one person, a file is enough.&lt;/p&gt;
-&lt;h2 id=&quot;0x03.-install&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x03.&lt;/span&gt; INSTALL&lt;/h2&gt;
-&lt;pre&gt;&lt;code&gt;doas apk add keepassxc                    # Alpine
-sudo apt install keepassxc                # Debian &amp;#47; Ubuntu
-sudo pacman -S keepassxc                  # Arch
-winget install KeePassXCTeam.KeePassXC    # Windows
-brew install --cask keepassxc             # macOS
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;On Android: KeePassDX from F-Droid or the Play Store. My install is KeePassXC 2.8.0, about 9 MB.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-15-keepassxc/term.webp&quot; alt=&quot;Terminal on Alpine: keepassxc --version shows KeePassXC 2.8.0, apk info shows 9032 KiB installed&quot; width=&quot;903&quot; height=&quot;309&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
-&lt;h2 id=&quot;0x04.-my-setup&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x04.&lt;/span&gt; MY SETUP&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;code&gt;Database → New Database&lt;/code&gt;. Save it in a folder that is easy to back up.&lt;/li&gt;
-&lt;li&gt;Keep the defaults: KDBX 4, AES-256, Argon2d. Mine runs 128 MiB of memory, 4 threads, and the 1-second benchmark. Unlocking takes me about a second, and every guess costs an attacker about that much too.&lt;/li&gt;
-&lt;li&gt;Master password: a passphrase of 5+ random words.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-15-keepassxc/enc.webp&quot; alt=&quot;KeePassXC encryption settings: KDBX 4, AES 256-bit, Argon2d, 17 transform rounds, 128 MiB memory, 4 threads&quot; width=&quot;1035&quot; height=&quot;510&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-15-keepassxc/cred.webp&quot; alt=&quot;KeePassXC database credentials: password set, no key file, no challenge-response&quot; width=&quot;875&quot; height=&quot;368&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
-&lt;p&gt;Coming from Chrome or Bitwarden? Export a CSV, then &lt;code&gt;Database → Import&lt;/code&gt;. Delete the CSV afterwards.&lt;/p&gt;
-&lt;p&gt;To be honest about the gap: I&amp;#8217;m still on a master password only. A key file or a YubiKey is my next upgrade.&lt;/p&gt;
-&lt;h2 id=&quot;0x05.-sync-optional&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x05.&lt;/span&gt; SYNC (OPTIONAL)&lt;/h2&gt;
-&lt;p&gt;Laptop only? Skip this part.&lt;/p&gt;
-&lt;p&gt;I copy the &lt;code&gt;.kdbx&lt;/code&gt; file to my phone by hand and open it in KeePassDX with the same master password. The rule that keeps it sane: edit on one device only. The phone is for reading and autofill.&lt;/p&gt;
-&lt;p&gt;If you edit on both by accident, use &lt;code&gt;Database → Merge from Database&lt;/code&gt; instead of overwriting the file. Want it automatic: Syncthing over LAN, or the Remote Sync feature that is new in KeePassXC 2.8.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-15-keepassxc/phone.webp&quot; alt=&quot;KeePassDX on Android showing the vault groups, entry list cropped out&quot; width=&quot;540&quot; height=&quot;708&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333;width:min(100%,300px)&quot;&gt;&lt;/p&gt;
-&lt;h2 id=&quot;0x06.-opsec&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x06.&lt;/span&gt; OPSEC&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;Forget the master password and the vault is gone for good. No server means no reset button.&lt;/li&gt;
-&lt;li&gt;Back up the &lt;code&gt;.kdbx&lt;/code&gt; file to two different places. The contents stay encrypted.&lt;/li&gt;
-&lt;li&gt;Turn on auto-lock: &lt;code&gt;Settings → Security&lt;/code&gt;, lock databases after inactivity.&lt;/li&gt;
-&lt;li&gt;Don&amp;#8217;t screenshot your entries. KeePassDX blocks screenshots unless Screenshot mode is on.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id=&quot;0x07.-more-than-passwords&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x07.&lt;/span&gt; MORE THAN PASSWORDS&lt;/h2&gt;
-&lt;p&gt;Built in, no premium tier: TOTP codes inside entries, browser autofill through KeePassXC-Browser, passkeys, an SSH agent (plus key generation since 2.8), and Secret Service to replace gnome-keyring.&lt;/p&gt;
-&lt;p&gt;One caveat on TOTP: keeping 2FA codes in the same file as the passwords is convenient, but if the vault leaks, both go with it. For your most critical accounts, keep 2FA somewhere else.&lt;/p&gt;
-&lt;p&gt;Download: &lt;a href=&quot;https://keepassxc.org/download&quot;&gt;keepassxc.org&lt;/a&gt;. Android: &lt;a href=&quot;https://www.keepassdx.com&quot;&gt;keepassdx.com&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Keep Moving Forward.&lt;/p&gt;
 </content></entry>
 </feed>
