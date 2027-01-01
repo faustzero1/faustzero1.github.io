@@ -1,4 +1,4 @@
-# [WorkoutLogs] Workout Log: Wednesday, 2026-12-29
+# [WorkoutLogs] Workout Log: Tuesday, 2026-12-29
 
 ```
 Date-published: 2026-12-29 21:57
