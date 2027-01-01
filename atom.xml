@@ -4,8 +4,25 @@
 <link href="https://faustzero.one/"/>
 <link rel="self" href="https://faustzero.one/atom.xml"/>
 <id>https://faustzero.one/</id>
-<updated>2026-12-31T00:00:00Z</updated>
+<updated>2027-01-01T00:00:00Z</updated>
 <author><name>Fauzi Ramadaniza</name></author>
+<entry><title>Workout Log: Friday, 2027-01-01</title><link href="https://faustzero.one/post/2027-01-01-workout-log.html"/><id>https://faustzero.one/post/2027-01-01-workout-log.html</id><updated>2027-01-01T00:00:00Z</updated><category term="WorkoutLogs"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: &lt;time datetime=&quot;2027-01-01&quot;&gt;2027-01-01&lt;/time&gt;
+Tags: #WorkoutLogs
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr/&gt;
+&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;workout.faustzero.one&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;🔱 WORKOUT LOG // 2027-01-01 FRI
+FIELD v4.3 - W4/4 DELOAD - COMPILE
+
+CORE 1/1
+✅ Easy walk - 20-30 min
+
+BW: 75.5 kg
+Streak 4d - CORE CLEAR&lt;div&gt;&lt;/div&gt;
+&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2027-01-01-workout-log/1.webp&quot; alt=&quot;outside&quot; width=&quot;1080&quot; height=&quot;1440&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;
+&lt;img src=&quot;https://faustzero.one/img/2027-01-01-workout-log/2.webp&quot; alt=&quot;outside&quot; width=&quot;1080&quot; height=&quot;1440&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;
+&lt;img src=&quot;https://faustzero.one/img/2027-01-01-workout-log/3.webp&quot; alt=&quot;outside&quot; width=&quot;1080&quot; height=&quot;1440&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
+&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
+</content></entry>
 <entry><title>Workout Log: Thursday, 2026-12-31</title><link href="https://faustzero.one/post/2026-12-31-workout-log.html"/><id>https://faustzero.one/post/2026-12-31-workout-log.html</id><updated>2026-12-31T00:00:00Z</updated><category term="WorkoutLogs"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: &lt;time datetime=&quot;2026-12-31&quot;&gt;2026-12-31&lt;/time&gt;
 Tags: #WorkoutLogs
 &lt;/code&gt;&lt;/pre&gt;
@@ -1329,175 +1346,6 @@ Cloning into 'dotfiles'...
 &lt;p&gt;The passphrase stays on the key too. Without it, anyone who copies &lt;code&gt;~&amp;#47;.ssh&amp;#47;id_ed25519&lt;/code&gt; can push as me.&lt;/p&gt;
 &lt;h2 id=&quot;0x07.-note-to-self&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x07.&lt;/span&gt; NOTE TO SELF&lt;/h2&gt;
 &lt;p&gt;Before editing config, check whether the process that should do the job is running at all. Here that check was one &lt;code&gt;echo $SSH_AUTH_SOCK&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;Keep Moving Forward.&lt;/p&gt;
-</content></entry>
-<entry><title>Fix distrobox no sound on Alpine Linux: pactl connection refused</title><link href="https://faustzero.one/post/2026-12-15-distrobox-no-sound-alpine-linux.html"/><id>https://faustzero.one/post/2026-12-15-distrobox-no-sound-alpine-linux.html</id><updated>2026-12-15T00:00:00Z</updated><category term="Linux"/><content type="html">&lt;pre&gt;&lt;code&gt;Date-published: &lt;time datetime=&quot;2026-12-15&quot;&gt;2026-12-15&lt;/time&gt;
-Date-updated: &lt;time datetime=&quot;2026-12-17&quot;&gt;2026-12-17&lt;/time&gt;
-Tags: #Linux
-&lt;/code&gt;&lt;/pre&gt;
-&lt;hr/&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; Inside my archbox distrobox on Alpine Linux, &lt;code&gt;pactl info&lt;/code&gt; failed with &lt;code&gt;Connection refused&lt;/code&gt;. Rootless podman&amp;#8217;s pause process kept a mount namespace from before &lt;code&gt;&amp;#47;run&amp;#47;user&amp;#47;1000&lt;/code&gt; got its tmpfs, so the box saw an empty directory. &lt;code&gt;podman system migrate&lt;/code&gt; resets it. If migrate then fails with &lt;code&gt;newuidmap: write to uid_map failed&lt;/code&gt;, look for duplicate lines in &lt;code&gt;&amp;#47;etc&amp;#47;subuid&lt;/code&gt; and &lt;code&gt;&amp;#47;etc&amp;#47;subgid&lt;/code&gt;.&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h2 id=&quot;0x01.-symptom&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x01.&lt;/span&gt; SYMPTOM&lt;/h2&gt;
-&lt;p&gt;My laptop runs Alpine Linux, which ships musl instead of glibc. Most AppImages are built against glibc and won&amp;#8217;t start on Alpine as they are. Mine run inside &lt;code&gt;archbox&lt;/code&gt;, an Arch Linux container I run with distrobox on rootless podman, and their windows still open in my dwm session like any other app.&lt;/p&gt;
-&lt;p&gt;Tonight a GUI AppImage refused to open inside archbox. Its log included &lt;code&gt;Invalid MIT-MAGIC-COOKIE-1 key&lt;/code&gt; and &lt;code&gt;Missing X server or $DISPLAY&lt;/code&gt;. Once I got it open, it had no sound. Two separate problems: the first took five minutes, the second took most of the evening.&lt;/p&gt;
-&lt;h2 id=&quot;0x02.-x11-i-renamed-my-laptop&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x02.&lt;/span&gt; X11: I RENAMED MY LAPTOP&lt;/h2&gt;
-&lt;p&gt;I had recently renamed the host from &lt;code&gt;fz1&lt;/code&gt; to &lt;code&gt;x13&lt;/code&gt; in &lt;code&gt;&amp;#47;etc&amp;#47;hostname&lt;/code&gt; and &lt;code&gt;&amp;#47;etc&amp;#47;hosts&lt;/code&gt;. On Alpine my prompt now reads &lt;code&gt;x13 ~ $&lt;/code&gt;. To capture the bug for this post, I took away the fix for a minute and ran &lt;code&gt;xdpyinfo&lt;/code&gt;, a tiny X client, inside archbox:&lt;/p&gt;
-&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;archbox&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; hostname
-fz1
-&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; xauth list
-F01/unix:0  MIT-MAGIC-COOKIE-1  [redacted]
-fz1/unix:0  MIT-MAGIC-COOKIE-1  [redacted]
-x13/unix:0  MIT-MAGIC-COOKIE-1  [redacted]
-&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; xdpyinfo &gt;/dev/null
-Invalid MIT-MAGIC-COOKIE-1 key
-xdpyinfo:  unable to open display &quot;:0&quot;.&lt;/div&gt;&lt;/div&gt;
-&lt;p&gt;Every &lt;code&gt;startx&lt;/code&gt; writes a fresh cookie to &lt;code&gt;~&amp;#47;.Xauthority&lt;/code&gt;, filed under the current hostname. Entries from older sessions stay in the file, which is why it still holds entries for &lt;code&gt;fz1&lt;/code&gt; and &lt;code&gt;F01&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;Podman sets a container&amp;#8217;s hostname once, when the container is created, so archbox is still &lt;code&gt;fz1&lt;/code&gt;. An X client picks the entry for its own hostname. Archbox reads my shared home, takes &lt;code&gt;fz1&amp;#47;unix:0&lt;/code&gt;, sends a cookie from a session that no longer exists, and the X server turns it away.&lt;/p&gt;
-&lt;p&gt;The fix is one line in &lt;code&gt;~&amp;#47;.xinitrc&lt;/code&gt;, before &lt;code&gt;exec dwm&lt;/code&gt;:&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;xhost +si:localuser:$USER
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;It lets processes running as my user connect to X. Other users and network clients still get refused. Rebuilding archbox would also fix it, but then I&amp;#8217;d have to reinstall everything inside it.&lt;/p&gt;
-&lt;h2 id=&quot;0x03.-audio-wrong-turns-first&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x03.&lt;/span&gt; AUDIO: WRONG TURNS FIRST&lt;/h2&gt;
-&lt;p&gt;Desktop apps in archbox play sound through the PulseAudio API. On my setup that means &lt;code&gt;pipewire-pulse&lt;/code&gt; on Alpine, and archbox connects to its socket at &lt;code&gt;&amp;#47;run&amp;#47;user&amp;#47;1000&amp;#47;pulse&amp;#47;native&lt;/code&gt;. Inside archbox:&lt;/p&gt;
-&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;archbox&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; ls $XDG_RUNTIME_DIR/pulse/native
-ls: cannot access '/run/user/1000/pulse/native': Permission denied
-&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; pactl info
-XDG_RUNTIME_DIR (/run/user/1000) is not owned by us (uid 1000), but by uid 65534! (This could e.g. happen if you try to connect to a non-root PulseAudio as a root user, over the native protocol. Don't do that.)
-Connection failure: Connection refused
-pa_context_connect() failed: Connection refused&lt;/div&gt;&lt;/div&gt;
-&lt;p&gt;On Alpine, &lt;code&gt;pipewire&lt;/code&gt;, &lt;code&gt;wireplumber&lt;/code&gt; and &lt;code&gt;pipewire-pulse&lt;/code&gt; were all running, and &lt;code&gt;&amp;#47;run&amp;#47;user&amp;#47;1000&lt;/code&gt; belonged to me. Inside archbox the same path belonged to uid 65534, &lt;code&gt;nobody&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;Before I found the real cause I went through three guesses:&lt;/p&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th&gt;Guess&lt;/th&gt;
-&lt;th&gt;Why it was wrong&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;The box&amp;#8217;s UID mapping is broken&lt;/td&gt;
-&lt;td&gt;&lt;code&gt;uid_map&lt;/code&gt; maps 1000 to 1000. The mapping is fine&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;The box is stale, restart it&lt;/td&gt;
-&lt;td&gt;I restarted archbox at 18:28. Nothing changed&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Route audio over TCP instead&lt;/td&gt;
-&lt;td&gt;It would have hidden the problem without explaining it. I didn&amp;#8217;t apply it&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;The output that ruled out the first guess also pointed at the real problem:&lt;/p&gt;
-&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;archbox&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; id
-uid=1000(fz1) gid=1000(fz1) groups=1000(fz1),65534(nobody)
-&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; cat /proc/self/uid_map
-         0          1       1000
-      1000          0          1
-      1001       1001      64536
-&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; ls -ldn /run/user/1000
-drwx------ 2 65534 65534 40 Dec 13 21:45 /run/user/1000&lt;/div&gt;&lt;/div&gt;
-&lt;p&gt;The second line of &lt;code&gt;uid_map&lt;/code&gt; passes my UID straight through. The directory is the odd one: empty (size 40, two links), and dated two days earlier.&lt;/p&gt;
-&lt;h2 id=&quot;0x04.-root-cause&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x04.&lt;/span&gt; ROOT CAUSE&lt;/h2&gt;
-&lt;p&gt;Next question: is this even the same directory? Compare inode numbers from both sides.&lt;/p&gt;
-&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; stat -c %i /run/user/1000
-1&lt;/div&gt;&lt;/div&gt;
-&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;archbox&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;fz1 ~ $&lt;/span&gt; stat -c %i /run/user/1000
-2234&lt;/div&gt;&lt;/div&gt;
-&lt;p&gt;Inode 1 is the root of a filesystem. On Alpine, &lt;code&gt;&amp;#47;run&amp;#47;user&amp;#47;1000&lt;/code&gt; is a tmpfs mounted on top of a plain directory, and &lt;code&gt;findmnt&lt;/code&gt; confirmed it. Archbox sees inode 2234: the plain directory underneath the mount, owned by root. Host root isn&amp;#8217;t mapped inside a rootless container, so it shows up as 65534.&lt;/p&gt;
-&lt;p&gt;Why archbox sees the wrong layer:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;The first time rootless podman runs, it starts a pause process. That process holds the user and mount namespaces every container joins, and it stays alive until something kills it. Restarting a container doesn&amp;#8217;t touch it.&lt;/li&gt;
-&lt;li&gt;My pause process got its mount namespace before the tmpfs was mounted on &lt;code&gt;&amp;#47;run&amp;#47;user&amp;#47;1000&lt;/code&gt;.&lt;/li&gt;
-&lt;li&gt;On a systemd distro, &lt;code&gt;&amp;#47;&lt;/code&gt; is a shared mount, so a new mount on the host also shows up in namespaces that already exist. Alpine runs OpenRC, mounts stay private, and the pause process kept its old view.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;&lt;code&gt;podman unshare&lt;/code&gt; runs a command inside that namespace, which makes it easy to check:&lt;/p&gt;
-&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; podman unshare stat -c %i /run/user/1000
-2234&lt;/div&gt;&lt;/div&gt;
-&lt;p&gt;Same 2234. The host sees the tmpfs, podman&amp;#8217;s namespace sees the empty directory under it.&lt;/p&gt;
-&lt;p&gt;My guess for why sound used to work: on earlier boots, podman first ran after the tmpfs was already in place.&lt;/p&gt;
-&lt;h2 id=&quot;0x05.-fix&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x05.&lt;/span&gt; FIX&lt;/h2&gt;
-&lt;pre&gt;&lt;code&gt;podman system migrate
-distrobox enter archbox
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;&lt;code&gt;podman system migrate&lt;/code&gt; stops every running container and the pause process (&lt;a href=&quot;https://docs.podman.io/en/latest/markdown/podman-system-migrate.1.html&quot;&gt;man page&lt;/a&gt;). The next podman command builds a fresh namespace, and this one sees the tmpfs. &lt;code&gt;pactl info&lt;/code&gt; connected, and the sound came back.&lt;/p&gt;
-&lt;p&gt;Here is Metrolist, a free and open source YouTube Music client (&lt;a href=&quot;https://metrolist.cc&quot;&gt;metrolist.cc&lt;/a&gt;), running from archbox in my dwm session with sound:&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://faustzero.one/img/2026-12-15-distrobox/metrolist.webp&quot; alt=&quot;Metrolist home screen running inside archbox on Alpine, with the dwm status bar on top showing the track that is playing&quot; width=&quot;1280&quot; height=&quot;720&quot; loading=&quot;lazy&quot; style=&quot;height:auto;border:1px solid #333&quot;&gt;&lt;/p&gt;
-&lt;p&gt;The command exists for other jobs: applying changes to &lt;code&gt;&amp;#47;etc&amp;#47;subuid&lt;/code&gt;, or moving containers to a new OCI runtime. Resetting the namespace is a side effect, and the side effect was what I needed. It also stops every other box. My &lt;code&gt;webbox&lt;/code&gt; went down with archbox and I started it again.&lt;/p&gt;
-&lt;h3 id=&quot;update-2026-12-16-migrate-broke-podman&quot;&gt;UPDATE (2026-12-16): migrate broke podman&lt;/h3&gt;
-&lt;p&gt;A day later the sound was gone again, so I ran the same fix. This time podman itself fell over:&lt;/p&gt;
-&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; podman system migrate
-stopped f26ae77c0fd6409cbf6d53a0db0e0d4092e68c825bccc209da3766d4b421854e
-WARN[0010] StopSignal SIGTERM failed to stop container webbox in 10 seconds, resorting to SIGKILL
-stopped df9d7ccbc7042348234d78d9de36cab01c5ece5e84816bf4663a8d2bdb9f4e5f
-&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; distrobox enter archbox
-ERRO[0000] running `/usr/bin/newuidmap 2555 0 1000 1 1 100000 65536 65537 100000 65536`: newuidmap: write to uid_map failed: Invalid argument
-Error: fatal error, invalid internal status, unable to create a new pause process: cannot set up namespace using &quot;/usr/bin/newuidmap&quot;: exit status 1. Try running &quot;/usr/bin/podman system migrate&quot; and if that doesn't work reboot to recover
-Create it now, out of image registry.fedoraproject.org/fedora-toolbox:latest? [Y/n]:&lt;/div&gt;&lt;/div&gt;
-&lt;p&gt;Answer &lt;code&gt;n&lt;/code&gt; to that last question. Archbox still exists. Distrobox only asks because podman couldn&amp;#8217;t start, so it thinks the box is gone.&lt;/p&gt;
-&lt;p&gt;The &lt;code&gt;newuidmap&lt;/code&gt; arguments come in groups of three: container ID, host ID, count. The first group maps root in the box to my user (1000 to 1000, count 1). The other two both map to host IDs 100000 and up, 65536 of them each. Two ranges over the same host IDs is an overlap, and the kernel refuses it with &lt;code&gt;Invalid argument&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;Podman builds those ranges from &lt;code&gt;&amp;#47;etc&amp;#47;subuid&lt;/code&gt; and &lt;code&gt;&amp;#47;etc&amp;#47;subgid&lt;/code&gt;, and each file should have one line for my user. Mine had two each:&lt;/p&gt;
-&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; cat /etc/subuid /etc/subgid
-fz1:100000:65536
-fz1:100000:65536
-fz1:100000:65536
-fz1:100000:6553&lt;/div&gt;&lt;/div&gt;
-&lt;p&gt;The last line is also one digit short: &lt;code&gt;6553&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;My shell history showed who did it. Me:&lt;/p&gt;
-&lt;div class=&quot;fz-pane&quot; style=&quot;margin:0 0 var(--space-2)&quot;&gt;&lt;div class=&quot;fz-pane-title&quot;&gt;x13 (alpine host)&lt;/div&gt;&lt;div class=&quot;fz-pane-body&quot;&gt;&lt;span class=&quot;p&quot;&gt;x13 ~ $&lt;/span&gt; grep -n -E 'subuid|subgid|usermod' ~/.ash_history ~/.*_history 2&amp;gt;/dev/null
-/home/fz1/.ash_history:3028:echo &quot;$USER:100000:65536&quot; | doas tee -a /etc/subuid /etc/subgid
-&lt;span class=&quot;c&quot;&gt;# the rest of the matches are from this debugging session&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;p&gt;&lt;code&gt;tee -a&lt;/code&gt; appends, so running a setup step like that on a system that already has the line gives you a second one. It stayed hidden because the old pause process had read the files before the extra lines landed. &lt;code&gt;podman system migrate&lt;/code&gt; killed that process, and the new one read the broken files.&lt;/p&gt;
-&lt;p&gt;The fix is one line per file, then migrate again:&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;doas sh -c &amp;#39;echo fz1:100000:65536 &amp;#62; &amp;#47;etc&amp;#47;subuid; echo fz1:100000:65536 &amp;#62; &amp;#47;etc&amp;#47;subgid&amp;#39;
-grep -c . &amp;#47;etc&amp;#47;subuid &amp;#47;etc&amp;#47;subgid
-podman system migrate
-distrobox enter archbox
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;The &lt;code&gt;grep -c&lt;/code&gt; should print 1 for each file. After that, archbox started and &lt;code&gt;pactl info&lt;/code&gt; connected again.&lt;/p&gt;
-&lt;h2 id=&quot;0x06.-will-it-come-back&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x06.&lt;/span&gt; WILL IT COME BACK&lt;/h2&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th&gt;Event&lt;/th&gt;
-&lt;th&gt;Run &lt;code&gt;podman system migrate&lt;/code&gt; again?&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;code&gt;apk upgrade&lt;/code&gt;&lt;/td&gt;
-&lt;td&gt;No&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Hostname change&lt;/td&gt;
-&lt;td&gt;No. That only broke X11, already fixed&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Reboot&lt;/td&gt;
-&lt;td&gt;Only if podman runs before the tmpfs lands on &lt;code&gt;&amp;#47;run&amp;#47;user&amp;#47;1000&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Log out of every session and log back in&lt;/td&gt;
-&lt;td&gt;Probably yes, see below&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;code&gt;migrate&lt;/code&gt; fails with &lt;code&gt;newuidmap ... Invalid argument&lt;/code&gt;&lt;/td&gt;
-&lt;td&gt;Fix &lt;code&gt;&amp;#47;etc&amp;#47;subuid&lt;/code&gt; and &lt;code&gt;&amp;#47;etc&amp;#47;subgid&lt;/code&gt; first, then run it&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;The second time, on the 16th, I didn&amp;#8217;t reboot. I only left dwm and my shell, and the sound died anyway.&lt;/p&gt;
-&lt;p&gt;elogind runs on this laptop. According to the &lt;code&gt;pam_elogind&lt;/code&gt; man page, it creates &lt;code&gt;&amp;#47;run&amp;#47;user&amp;#47;$UID&lt;/code&gt; (or mounts it as a fresh tmpfs) when a user logs in for the first time, and removes it when that user&amp;#8217;s last session ends. If that is what happens here, a full logout gives the host a new tmpfs while podman keeps its old view, and the box loses sound again. I haven&amp;#8217;t confirmed that elogind is the one mounting it, though. My &lt;code&gt;&amp;#47;etc&amp;#47;pam.d&lt;/code&gt; has no &lt;code&gt;pam_elogind&lt;/code&gt; line, so this is still a guess I need to test.&lt;/p&gt;
-&lt;p&gt;If you get &lt;code&gt;Permission denied&lt;/code&gt; on &lt;code&gt;&amp;#47;run&amp;#47;user&amp;#47;1000&lt;/code&gt; inside a distrobox, compare the inode of that path from the host and from the box before you change anything. That one check would have saved me most of the first evening.&lt;/p&gt;
-&lt;h2 id=&quot;0x07.-references&quot;&gt;&lt;span class=&quot;hex&quot;&gt;0x07.&lt;/span&gt; REFERENCES&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&quot;https://docs.podman.io/en/latest/markdown/podman-system-migrate.1.html&quot;&gt;podman-system-migrate(1)&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://manpages.debian.org/unstable/libpam-elogind/pam_elogind.8.en.html&quot;&gt;pam_elogind(8)&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://metrolist.cc&quot;&gt;Metrolist&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
 &lt;p&gt;Keep Moving Forward.&lt;/p&gt;
 </content></entry>
 </feed>
